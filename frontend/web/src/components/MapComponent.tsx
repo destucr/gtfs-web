@@ -19,6 +19,7 @@ import api from '../api';
 import { Stop, Route, Trip, ShapePoint, TripStop } from '../types';
 import { RouteSign } from './RouteSign';
 import 'leaflet/dist/leaflet.css';
+import protobuf from 'protobufjs';
 
 const busStopIcon = L.divIcon({
     className: 'custom-bus-stop',
@@ -32,6 +33,26 @@ const busStopIcon = L.divIcon({
     "></div>`,
     iconSize: [12, 12],
     iconAnchor: [6, 6]
+});
+
+const vehicleIcon = L.divIcon({
+    className: 'custom-vehicle',
+    html: `<div style="
+        width: 24px; 
+        height: 24px; 
+        background: #007AFF; 
+        border: 3px solid white; 
+        border-radius: 50%; 
+        box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+    ">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+    </div>`,
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
 });
 
 const MapController: React.FC<{ focusedPoints: [number, number][] | null }> = ({ focusedPoints }) => {
@@ -57,6 +78,7 @@ const MapComponent: React.FC = () => {
     const [routes, setRoutes] = useState<Route[]>([]);
     const [trips, setTrips] = useState<Trip[]>([]);
     const [shapes, setShapes] = useState<Record<string, [number, number][]>>({});
+    const [vehicles, setVehicles] = useState<any[]>([]);
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedRouteId, setSelectedRouteId] = useState<number | null>(null);
     const [selectedStop, setSelectedStop] = useState<Stop | null>(null);
@@ -66,6 +88,18 @@ const MapComponent: React.FC = () => {
     const [isDarkMode, setIsDarkMode] = useState(false);
     const [loading, setLoading] = useState(true);
     const [systemStatus, setSystemStatus] = useState<'online' | 'offline'>('online');
+    const [protoRoot, setProtoRoot] = useState<protobuf.Root | null>(null);
+
+    // Load Proto Definition
+    useEffect(() => {
+        protobuf.load('/src/gtfs-realtime.proto', (err, root) => {
+            if (err) {
+                console.error('Failed to load proto', err);
+                return;
+            }
+            setProtoRoot(root as protobuf.Root);
+        });
+    }, []);
 
     const fetchStopSchedule = async (stopId: number) => {
         setScheduleLoading(true);
@@ -91,6 +125,48 @@ const MapComponent: React.FC = () => {
             setScheduleError(null);
         }
     }, [selectedStop]);
+
+    const fetchRealtime = async () => {
+        if (!protoRoot) return;
+
+        try {
+            const response = await api.get('/realtime/vehicles', { responseType: 'arraybuffer' });
+            const FeedMessage = protoRoot.lookupType('transit_realtime.FeedMessage');
+            const message = FeedMessage.decode(new Uint8Array(response.data));
+            const object = FeedMessage.toObject(message, {
+                enums: String,
+                longs: String,
+                bytes: String,
+                defaults: true,
+                arrays: true,
+                objects: true,
+                oneofs: true
+            });
+
+            if (object.entity) {
+                const vehicleEntities = object.entity
+                    .filter((e: any) => e.vehicle)
+                    .map((e: any) => ({
+                        id: e.id,
+                        lat: e.vehicle.position.latitude,
+                        lon: e.vehicle.position.longitude,
+                        tripId: e.vehicle.trip?.tripId,
+                        bearing: e.vehicle.position.bearing
+                    }));
+                setVehicles(vehicleEntities);
+            }
+        } catch (e) {
+            console.error('Realtime fetch failed', e);
+        }
+    };
+
+    useEffect(() => {
+        if (protoRoot) {
+            fetchRealtime();
+            const interval = setInterval(fetchRealtime, 3000);
+            return () => clearInterval(interval);
+        }
+    }, [protoRoot]);
 
     const fetchData = async () => {
         try {
@@ -343,6 +419,14 @@ const MapComponent: React.FC = () => {
                         eventHandlers={{
                             click: () => setSelectedStop(stop)
                         }}
+                    />
+                ))}
+
+                {vehicles.map(vehicle => (
+                    <Marker
+                        key={vehicle.id}
+                        position={[vehicle.lat, vehicle.lon]}
+                        icon={vehicleIcon}
                     />
                 ))}
             </MapContainer>
