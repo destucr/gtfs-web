@@ -15,11 +15,14 @@ const COLORS = {
 
 const BusStopIcon = L.divIcon({
   className: 'custom-stop-icon',
-  html: `<div style="width: 16px; height: 16px; background-color: ${COLORS.orange}; border: 2px solid white; border-radius: 9999px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); display: flex; align-items: center; justify-content: center;">
-            <div style="width: 4px; height: 4px; background-color: white; border-radius: 9999px;"></div>
+  html: `<div style="width: 20px; height: 20px; background-color: ${COLORS.orange}; border: 2px solid white; border-radius: 9999px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); display: flex; align-items: center; justify-content: center; color: white;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s1-1.33 1-4c0-3.33-2.67-5-6-5H8c-3.33 0-6 1.67-6 5 0 2.67 1 4 1 4h3"/>
+                <circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>
+            </svg>
           </div>`,
-  iconSize: [16, 16],
-  iconAnchor: [8, 8]
+  iconSize: [20, 20],
+  iconAnchor: [10, 10]
 });
 
 const MapController: React.FC = () => {
@@ -211,7 +214,12 @@ const UnifiedMap: React.FC = () => {
               className: 'relative',
               html: `<div style="display: flex; align-items: center; justify-content: center; width: 24px; height: 24px;">
                         <div style="position: absolute; width: 24px; height: 24px; background-color: rgba(0,122,255,0.3); border-radius: 9999px; animation: leaflet-ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;"></div>
-                        <div style="width: 12px; height: 12px; background-color: ${COLORS.blue}; border: 2px solid white; border-radius: 9999px; box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1); position: relative; z-index: 10;"></div>
+                        <div style="width: 20px; height: 20px; background-color: ${COLORS.blue}; border: 2px solid white; border-radius: 9999px; box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1); position: relative; z-index: 10; display: flex; align-items: center; justify-content: center; color: white;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s1-1.33 1-4c0-3.33-2.67-5-6-5H8c-3.33 0-6 1.67-6 5 0 2.67 1 4 1 4h3"/>
+                                <circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>
+                            </svg>
+                        </div>
                      </div>
                      <style>
                       @keyframes leaflet-ping {

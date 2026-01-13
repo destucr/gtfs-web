@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useCallback, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-    Globe, MapPin, Route as RouteIcon, Database,
+    Globe, MapPin, Bus, Database,
     ShieldCheck, ArrowUpDown, Filter, ChevronRight,
     Clock, RotateCcw, Hash
 } from 'lucide-react';
@@ -186,7 +186,7 @@ export const Dashboard: React.FC<DashboardProps> = () => {
                     {[
                         { label: 'Operators', type: 'agencies', count: stats.agencies.length, icon: Globe },
                         { label: 'Stops', type: 'stops', count: stats.stops.length, icon: MapPin },
-                        { label: 'Routes', type: 'routes', count: stats.routes.length, icon: RouteIcon },
+                        { label: 'Routes', type: 'routes', count: stats.routes.length, icon: Bus },
                         { label: 'Trips', type: 'trips', count: stats.trips.length, icon: Hash },
                     ].map(item => (
                         <div
@@ -243,7 +243,7 @@ export const Dashboard: React.FC<DashboardProps> = () => {
                 {/* Stats Grid */}
                 <div className="p-4 grid grid-cols-4 gap-4 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/30 dark:bg-zinc-800/20 shrink-0">
                     <StatCard label="Network Coverage" val={stats.stops.length} icon={Globe} sub="Total Stops" onClick={() => navigate('/stops')} />
-                    <StatCard label="Active Services" val={stats.routes.length} icon={RouteIcon} sub="Routes Online" onClick={() => navigate('/routes')} />
+                    <StatCard label="Active Services" val={stats.routes.length} icon={Bus} sub="Routes Online" onClick={() => navigate('/routes')} />
                     <StatCard label="Total Schedule" val={stats.trips.length} icon={Database} sub="Trip Entries" onClick={() => navigate('/trips')} />
                     <StatCard label="Data Integrity" val={integrityScore} icon={ShieldCheck} sub="Health Score" onClick={() => { }} />
                 </div>
