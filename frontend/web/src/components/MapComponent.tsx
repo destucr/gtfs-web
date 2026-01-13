@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { MapContainer, TileLayer, Marker, Polyline, useMap, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
 import { Search, Sun, Moon, Target, Locate, X, Loader2 } from 'lucide-react';
@@ -19,20 +19,116 @@ import api from '../api';
 import { Stop, Route, Trip, ShapePoint, TripStop } from '../types';
 import { RouteSign } from './RouteSign';
 import 'leaflet/dist/leaflet.css';
+import protobuf from 'protobufjs';
 
 const busStopIcon = L.divIcon({
     className: 'custom-bus-stop',
     html: `<div style="
-        width: 12px; 
-        height: 12px; 
+        width: 20px; 
+        height: 20px; 
         background: #FF9500; 
         border: 2px solid white; 
         border-radius: 50%; 
         box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-    "></div>`,
-    iconSize: [12, 12],
-    iconAnchor: [6, 6]
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+    ">
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s1-1.33 1-4c0-3.33-2.67-5-6-5H8c-3.33 0-6 1.67-6 5 0 2.67 1 4 1 4h3"/>
+            <circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>
+        </svg>
+    </div>`,
+    iconSize: [20, 20],
+    iconAnchor: [10, 10]
 });
+
+const vehicleIcon = (bearing: number) => L.divIcon({
+    className: 'custom-vehicle',
+    html: `<div style="
+        width: 28px; 
+        height: 28px; 
+        background: #007AFF; 
+        border: 2px solid white; 
+        border-radius: 50%; 
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        transition: transform 0.2s ease;
+        transform: rotate(${bearing}deg);
+    ">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s1-1.33 1-4c0-3.33-2.67-5-6-5H8c-3.33 0-6 1.67-6 5 0 2.67 1 4 1 4h3"/>
+            <circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>
+        </svg>
+    </div>`,
+    iconSize: [28, 28],
+    iconAnchor: [14, 14]
+});
+
+// New Component for Smooth Animation
+const AnimatedVehicleMarker = ({ vehicle }: { vehicle: any }) => {
+    const markerRef = useRef<L.Marker>(null);
+    const requestRef = useRef<number>();
+    
+    // Store previous states
+    const prevPos = useRef<[number, number]>([vehicle.lat, vehicle.lon]);
+    const prevBearing = useRef<number>(vehicle.bearing || 0);
+
+    useEffect(() => {
+        const marker = markerRef.current;
+        if (!marker) return;
+
+        const startLat = prevPos.current[0];
+        const startLon = prevPos.current[1];
+        const targetLat = vehicle.lat;
+        const targetLon = vehicle.lon;
+
+        // Animate bearing smoothly (handles 350 -> 10 deg wrap-around)
+        let targetBearing = vehicle.bearing || 0;
+        let startBearing = prevBearing.current;
+        
+        if (Math.abs(targetBearing - startBearing) > 180) {
+            if (targetBearing > startBearing) startBearing += 360;
+            else targetBearing += 360;
+        }
+
+        if (startLat === targetLat && startLon === targetLon) return;
+
+        const startTime = performance.now();
+        const duration = 3000; // Matches poll interval
+
+        const animate = (time: number) => {
+            const elapsed = time - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+
+            const newLat = startLat + (targetLat - startLat) * progress;
+            const newLon = startLon + (targetLon - startLon) * progress;
+            const newBearing = startBearing + (targetBearing - startBearing) * progress;
+
+            marker.setLatLng([newLat, newLon]);
+            marker.setIcon(vehicleIcon(newBearing % 360));
+            
+            prevPos.current = [newLat, newLon];
+            prevBearing.current = newBearing % 360;
+
+            if (progress < 1) {
+                requestRef.current = requestAnimationFrame(animate);
+            }
+        };
+
+        requestRef.current = requestAnimationFrame(animate);
+
+        return () => {
+            if (requestRef.current) cancelAnimationFrame(requestRef.current);
+        };
+    }, [vehicle.lat, vehicle.lon, vehicle.bearing]);
+
+    return <Marker ref={markerRef} position={[vehicle.lat, vehicle.lon]} icon={vehicleIcon(vehicle.bearing || 0)} />;
+};
 
 const MapController: React.FC<{ focusedPoints: [number, number][] | null }> = ({ focusedPoints }) => {
     const map = useMap();
@@ -57,6 +153,7 @@ const MapComponent: React.FC = () => {
     const [routes, setRoutes] = useState<Route[]>([]);
     const [trips, setTrips] = useState<Trip[]>([]);
     const [shapes, setShapes] = useState<Record<string, [number, number][]>>({});
+    const [vehicles, setVehicles] = useState<any[]>([]);
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedRouteId, setSelectedRouteId] = useState<number | null>(null);
     const [selectedStop, setSelectedStop] = useState<Stop | null>(null);
@@ -66,6 +163,18 @@ const MapComponent: React.FC = () => {
     const [isDarkMode, setIsDarkMode] = useState(false);
     const [loading, setLoading] = useState(true);
     const [systemStatus, setSystemStatus] = useState<'online' | 'offline'>('online');
+    const [protoRoot, setProtoRoot] = useState<protobuf.Root | null>(null);
+
+    // Load Proto Definition
+    useEffect(() => {
+        protobuf.load('/src/gtfs-realtime.proto', (err, root) => {
+            if (err) {
+                console.error('Failed to load proto', err);
+                return;
+            }
+            setProtoRoot(root as protobuf.Root);
+        });
+    }, []);
 
     const fetchStopSchedule = async (stopId: number) => {
         setScheduleLoading(true);
@@ -91,6 +200,48 @@ const MapComponent: React.FC = () => {
             setScheduleError(null);
         }
     }, [selectedStop]);
+
+    const fetchRealtime = async () => {
+        if (!protoRoot) return;
+
+        try {
+            const response = await api.get('/realtime/vehicles', { responseType: 'arraybuffer' });
+            const FeedMessage = protoRoot.lookupType('transit_realtime.FeedMessage');
+            const message = FeedMessage.decode(new Uint8Array(response.data));
+            const object = FeedMessage.toObject(message, {
+                enums: String,
+                longs: String,
+                bytes: String,
+                defaults: true,
+                arrays: true,
+                objects: true,
+                oneofs: true
+            });
+
+            if (object.entity) {
+                const vehicleEntities = object.entity
+                    .filter((e: any) => e.vehicle)
+                    .map((e: any) => ({
+                        id: e.id,
+                        lat: e.vehicle.position.latitude,
+                        lon: e.vehicle.position.longitude,
+                        tripId: e.vehicle.trip?.tripId,
+                        bearing: e.vehicle.position.bearing
+                    }));
+                setVehicles(vehicleEntities);
+            }
+        } catch (e) {
+            console.error('Realtime fetch failed', e);
+        }
+    };
+
+    useEffect(() => {
+        if (protoRoot) {
+            fetchRealtime();
+            const interval = setInterval(fetchRealtime, 3000);
+            return () => clearInterval(interval);
+        }
+    }, [protoRoot]);
 
     const fetchData = async () => {
         try {
@@ -343,6 +494,13 @@ const MapComponent: React.FC = () => {
                         eventHandlers={{
                             click: () => setSelectedStop(stop)
                         }}
+                    />
+                ))}
+
+                {vehicles.map(vehicle => (
+                    <AnimatedVehicleMarker
+                        key={vehicle.id}
+                        vehicle={vehicle}
                     />
                 ))}
             </MapContainer>

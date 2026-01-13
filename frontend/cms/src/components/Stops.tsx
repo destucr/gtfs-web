@@ -303,7 +303,12 @@ const Stops: React.FC = () => {
                     className: '',
                     html: `<div style="display: flex; align-items: center; justify-content: center; width: 24px; height: 24px;">
                             <div style="position: absolute; width: 24px; height: 24px; background-color: rgba(249,115,22,0.3); border-radius: 9999px; animation: leaflet-ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;"></div>
-                            <div style="width: 10px; height: 10px; background-color: #F97316; border: 1px solid white; border-radius: 9999px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); position: relative; z-index: 10;"></div>
+                            <div style="width: 20px; height: 20px; background-color: #F97316; border: 2px solid white; border-radius: 9999px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); position: relative; z-index: 10; display: flex; align-items: center; justify-content: center; color: white;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s1-1.33 1-4c0-3.33-2.67-5-6-5H8c-3.33 0-6 1.67-6 5 0 2.67 1 4 1 4h3"/>
+                                    <circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>
+                                </svg>
+                            </div>
                         </div>`,
                     iconSize: [24, 24], iconAnchor: [12, 12]
                 }) : undefined

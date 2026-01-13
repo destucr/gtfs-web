@@ -4,7 +4,7 @@ import {
     LayoutDashboard,
     Globe,
     MapPin,
-    Route as RouteIcon,
+    Bus,
     Database,
     Settings,
     Box
@@ -18,7 +18,7 @@ const Navigation: React.FC = () => {
         { type: 'divider' },
         { path: '/agencies', label: 'Agencies', icon: Globe },
         { path: '/stops', label: 'Stops', icon: MapPin },
-        { path: '/routes', label: 'Routes', icon: RouteIcon },
+        { path: '/routes', label: 'Routes', icon: Bus },
         { path: '/trips', label: 'Trips', icon: Database },
         { type: 'divider' },
         { path: '/settings', label: 'Settings', icon: Settings },
