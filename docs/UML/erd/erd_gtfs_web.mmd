@@ -1,0 +1,62 @@
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '13px', 'primaryColor': '#f5f5f5', 'primaryBorderColor': '#333', 'lineColor': '#333', 'attributeBackgroundColorEven': '#f9f9f9', 'attributeBackgroundColorOdd': '#ffffff'}}}%%
+erDiagram
+    Agency {
+        string id PK "ID operator"
+        string name  "Nama operator"
+        string url   "Website"
+        string timezone "Zona waktu"
+    }
+    Route {
+        string id PK        "ID rute"
+        string agency_id FK "Ref Agency"
+        string short_name   "Nama singkat"
+        string long_name    "Nama lengkap"
+        string color        "Warna hex"
+        string text_color   "Warna teks"
+        int    route_type   "Tipe GTFS"
+    }
+    Stop {
+        string  id PK   "ID halte"
+        string  name    "Nama halte"
+        float64 lat     "Lintang WGS84"
+        float64 lon     "Bujur WGS84"
+    }
+    Trip {
+        string id PK         "ID perjalanan"
+        string route_id FK   "Ref Route"
+        string service_id    "ID kalender layanan"
+        int    direction_id  "0=pergi, 1=pulang"
+        string headsign      "Tanda tujuan"
+        string shape_id      "Ref shape"
+    }
+    TripStop {
+        uint   id PK          "ID"
+        string trip_id FK     "Ref Trip"
+        string stop_id FK     "Ref Stop"
+        int    sequence       "Urutan halte"
+        string arrival_time   "Waktu tiba HH:MM:SS"
+        string departure_time "Waktu berangkat"
+    }
+    ShapePoint {
+        uint    id PK      "ID"
+        string  shape_id   "Grup shape"
+        float64 lat        "Lintang"
+        float64 lon        "Bujur"
+        int     sequence   "Urutan titik"
+    }
+    ActivityLog {
+        uint   id PK        "ID"
+        string timestamp    "Waktu UTC"
+        string action       "Deskripsi aksi"
+        string details      "Detail tambahan"
+    }
+    Setting {
+        string key PK   "Kunci pengaturan"
+        string value    "Nilai"
+    }
+
+    Agency  ||--o{ Route      : "mengoperasikan"
+    Route   ||--o{ Trip       : "memiliki"
+    Trip    ||--o{ TripStop   : "memuat"
+    Stop    ||--o{ TripStop   : "dikunjungi oleh"
+    Trip    }o--o{ ShapePoint : "mengikuti (shape_id)"

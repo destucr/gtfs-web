@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="900" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+
+    <mxCell id="2" value="Entity Relationship Diagram — GTFS-Web" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="300" y="15" width="700" height="30" as="geometry" />
+    </mxCell>
+
+    <!-- Agency -->
+    <mxCell id="E1" value="Agency" style="swimlane;startSize=30;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="50" y="60" width="200" height="150" as="geometry" />
+    </mxCell>
+    <mxCell id="E1a1" value="🔑 id : VARCHAR (PK)" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E1">
+      <mxGeometry x="0" y="30" width="200" height="25" as="geometry" />
+    </mxCell>
+    <mxCell id="E1a2" value="name : VARCHAR" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E1">
+      <mxGeometry x="0" y="55" width="200" height="25" as="geometry" />
+    </mxCell>
+    <mxCell id="E1a3" value="url : VARCHAR" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E1">
+      <mxGeometry x="0" y="80" width="200" height="25" as="geometry" />
+    </mxCell>
+    <mxCell id="E1a4" value="timezone : VARCHAR" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E1">
+      <mxGeometry x="0" y="105" width="200" height="25" as="geometry" />
+    </mxCell>
+
+    <!-- Route -->
+    <mxCell id="E2" value="Route" style="swimlane;startSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="330" y="60" width="220" height="200" as="geometry" />
+    </mxCell>
+    <mxCell id="E2a1" value="🔑 id : VARCHAR (PK)" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E2">
+      <mxGeometry x="0" y="30" width="220" height="25" as="geometry" />
+    </mxCell>
+    <mxCell id="E2a2" value="🔗 agency_id : VARCHAR (FK)" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E2">
+      <mxGeometry x="0" y="55" width="220" height="25" as="geometry" />
+    </mxCell>
+    <mxCell id="E2a3" value="short_name : VARCHAR" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E2">
+      <mxGeometry x="0" y="80" width="220" height="25" as="geometry" />
+    </mxCell>
+    <mxCell id="E2a4" value="long_name : VARCHAR" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E2">
+      <mxGeometry x="0" y="105" width="220" height="25" as="geometry" />
+    </mxCell>
+    <mxCell id="E2a5" value="color : VARCHAR (hex)" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E2">
+      <mxGeometry x="0" y="130" width="220" height="25" as="geometry" />
+    </mxCell>
+    <mxCell id="E2a6" value="route_type : INT (GTFS)" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E2">
+      <mxGeometry x="0" y="155" width="220" height="25" as="geometry" />
+    </mxCell>
+
+    <!-- Trip -->
+    <mxCell id="E3" value="Trip" style="swimlane;startSize=30;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="630" y="60" width="220" height="200" as="geometry" />
+    </mxCell>
+    <mxCell id="E3a1" value="🔑 id : VARCHAR (PK)" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E3">
+      <mxGeometry x="0" y="30" width="220" height="25" as="geometry" />
+    </mxCell>
+    <mxCell id="E3a2" value="🔗 route_id : VARCHAR (FK)" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E3">
+      <mxGeometry x="0" y="55" width="220" height="25" as="geometry" />
+    </mxCell>
+    <mxCell id="E3a3" value="service_id : VARCHAR" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E3">
+      <mxGeometry x="0" y="80" width="220" height="25" as="geometry" />
+    </mxCell>
+    <mxCell id="E3a4" value="direction_id : INT (0/1)" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize:10;" vertex="1" parent="E3">
+      <mxGeometry x="0" y="105" width="220" height="25" as="geometry" />
+    </mxCell>
+    <mxCell id="E3a5" value="headsign : VARCHAR" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E3">
+      <mxGeometry x="0" y="130" width="220" height="25" as="geometry" />
+    </mxCell>
+    <mxCell id="E3a6" value="shape_id : VARCHAR (ref)" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E3">
+      <mxGeometry x="0" y="155" width="220" height="25" as="geometry" />
+    </mxCell>
+
+    <!-- Stop -->
+    <mxCell id="E4" value="Stop" style="swimlane;startSize=30;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="50" y="310" width="200" height="150" as="geometry" />
+    </mxCell>
+    <mxCell id="E4a1" value="🔑 id : VARCHAR (PK)" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E4">
+      <mxGeometry x="0" y="30" width="200" height="25" as="geometry" />
+    </mxCell>
+    <mxCell id="E4a2" value="name : VARCHAR" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E4">
+      <mxGeometry x="0" y="55" width="200" height="25" as="geometry" />
+    </mxCell>
+    <mxCell id="E4a3" value="lat : FLOAT8 (WGS84)" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E4">
+      <mxGeometry x="0" y="80" width="200" height="25" as="geometry" />
+    </mxCell>
+    <mxCell id="E4a4" value="lon : FLOAT8 (WGS84)" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E4">
+      <mxGeometry x="0" y="105" width="200" height="25" as="geometry" />
+    </mxCell>
+
+    <!-- TripStop -->
+    <mxCell id="E5" value="TripStop&#xa;(stop_times)" style="swimlane;startSize=30;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="330" y="360" width="230" height="200" as="geometry" />
+    </mxCell>
+    <mxCell id="E5a1" value="🔑 id : UINT (PK, auto)" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E5">
+      <mxGeometry x="0" y="30" width="230" height="25" as="geometry" />
+    </mxCell>
+    <mxCell id="E5a2" value="🔗 trip_id : VARCHAR (FK)" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E5">
+      <mxGeometry x="0" y="55" width="230" height="25" as="geometry" />
+    </mxCell>
+    <mxCell id="E5a3" value="🔗 stop_id : VARCHAR (FK)" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E5">
+      <mxGeometry x="0" y="80" width="230" height="25" as="geometry" />
+    </mxCell>
+    <mxCell id="E5a4" value="sequence : INT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E5">
+      <mxGeometry x="0" y="105" width="230" height="25" as="geometry" />
+    </mxCell>
+    <mxCell id="E5a5" value="arrival_time : VARCHAR" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E5">
+      <mxGeometry x="0" y="130" width="230" height="25" as="geometry" />
+    </mxCell>
+    <mxCell id="E5a6" value="departure_time : VARCHAR" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E5">
+      <mxGeometry x="0" y="155" width="230" height="25" as="geometry" />
+    </mxCell>
+
+    <!-- ShapePoint -->
+    <mxCell id="E6" value="ShapePoint" style="swimlane;startSize=30;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="630" y="360" width="220" height="175" as="geometry" />
+    </mxCell>
+    <mxCell id="E6a1" value="🔑 id : UINT (PK, auto)" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E6">
+      <mxGeometry x="0" y="30" width="220" height="25" as="geometry" />
+    </mxCell>
+    <mxCell id="E6a2" value="shape_id : VARCHAR (grup)" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E6">
+      <mxGeometry x="0" y="55" width="220" height="25" as="geometry" />
+    </mxCell>
+    <mxCell id="E6a3" value="lat : FLOAT8" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E6">
+      <mxGeometry x="0" y="80" width="220" height="25" as="geometry" />
+    </mxCell>
+    <mxCell id="E6a4" value="lon : FLOAT8" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E6">
+      <mxGeometry x="0" y="105" width="220" height="25" as="geometry" />
+    </mxCell>
+    <mxCell id="E6a5" value="sequence : INT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E6">
+      <mxGeometry x="0" y="130" width="220" height="25" as="geometry" />
+    </mxCell>
+
+    <!-- ActivityLog -->
+    <mxCell id="E7" value="ActivityLog" style="swimlane;startSize=30;fillColor=#f5f5f5;strokeColor=#666;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="50" y="600" width="200" height="150" as="geometry" />
+    </mxCell>
+    <mxCell id="E7a1" value="🔑 id : UINT (PK, auto)" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E7">
+      <mxGeometry x="0" y="30" width="200" height="25" as="geometry" />
+    </mxCell>
+    <mxCell id="E7a2" value="timestamp : TIMESTAMP" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E7">
+      <mxGeometry x="0" y="55" width="200" height="25" as="geometry" />
+    </mxCell>
+    <mxCell id="E7a3" value="action : VARCHAR" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E7">
+      <mxGeometry x="0" y="80" width="200" height="25" as="geometry" />
+    </mxCell>
+    <mxCell id="E7a4" value="details : TEXT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E7">
+      <mxGeometry x="0" y="105" width="200" height="25" as="geometry" />
+    </mxCell>
+
+    <!-- Setting -->
+    <mxCell id="E8" value="Setting" style="swimlane;startSize=30;fillColor=#f5f5f5;strokeColor=#666;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="330" y="620" width="200" height="110" as="geometry" />
+    </mxCell>
+    <mxCell id="E8a1" value="🔑 key : VARCHAR (PK)" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E8">
+      <mxGeometry x="0" y="30" width="200" height="25" as="geometry" />
+    </mxCell>
+    <mxCell id="E8a2" value="value : TEXT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=5;fontSize=10;" vertex="1" parent="E8">
+      <mxGeometry x="0" y="55" width="200" height="25" as="geometry" />
+    </mxCell>
+
+    <!-- Relationships (edges) -->
+    <!-- Agency 1..* Route -->
+    <mxCell id="r1" value="1 mengoperasikan *" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=ERmany;startArrow=ERone;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="E1" target="E2">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <!-- Route 1..* Trip -->
+    <mxCell id="r2" value="1 memiliki *" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=ERmany;startArrow=ERone;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="E2" target="E3">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <!-- Trip 1..* TripStop -->
+    <mxCell id="r3" value="1 memuat *" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=ERmany;startArrow=ERone;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="E3" target="E5">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <!-- Stop 1..* TripStop -->
+    <mxCell id="r4" value="1 dikunjungi *" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=ERmany;startArrow=ERone;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="E4" target="E5">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <!-- Trip *..* ShapePoint via shape_id -->
+    <mxCell id="r5" value="mengikuti&#xa;(via shape_id)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=ERmany;startArrow=ERmanyToMany;dashed=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="E3" target="E6">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Legend -->
+    <mxCell id="leg" value="Keterangan:&#xa;🔑 = Primary Key&#xa;🔗 = Foreign Key&#xa;--- = Relasi konvensi (tidak FK fisik)" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;fillColor=#f5f5f5;strokeColor=#666;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="950" y="600" width="230" height="80" as="geometry" />
+    </mxCell>
+
+  </root>
+</mxGraphModel>

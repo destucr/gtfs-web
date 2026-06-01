@@ -1,0 +1,54 @@
+@startuml activity_ekspor_gtfs
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 11
+skinparam ActivityBorderColor #333333
+skinparam ActivityBackgroundColor #EAF4FB
+skinparam ActivityBorderThickness 1.5
+skinparam ActivityDiamondBackgroundColor #FFF9C4
+skinparam ActivityDiamondBorderColor #B8860B
+skinparam ActivityStartColor #000000
+skinparam ActivityEndColor #000000
+skinparam ArrowColor #444444
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #FFFDE7
+skinparam NoteBorderColor #AAAAAA
+skinparam BackgroundColor #FFFFFF
+skinparam shadowing false
+
+title <size:13><b>Activity Diagram — Ekspor Bundle GTFS</b></size>
+
+start
+
+:Pengelola klik tombol "Ekspor Bundle GTFS" di CMS;
+:Kirim GET /api/export/gtfs ke backend;
+:Backend query semua tabel:\nagencies, routes, stops, trips, trip_stops, shape_points;
+:Transformasi data ke format CSV sesuai GTFS Static;
+
+fork
+  :Buat agency.txt;
+fork again
+  :Buat stops.txt;
+fork again
+  :Buat routes.txt;
+fork again
+  :Buat trips.txt;
+fork again
+  :Buat stop_times.txt;
+fork again
+  :Buat shapes.txt;
+fork again
+  :Buat calendar.txt;
+end fork
+
+:Kompres semua berkas menjadi gtfs_export.zip\n(menggunakan archive/zip Go);
+
+if (Bundle valid?) then (Ya)
+  :Kirim HTTP Response\nContent-Type: application/zip;
+  :Browser mengunduh file ZIP secara otomatis;
+  :Pengelola menggunakan bundle untuk validasi\natau upload ke platform pihak ketiga;
+else (Tidak)
+  :Return HTTP 500 — pesan error ke CMS;
+endif
+
+stop
+@enduml

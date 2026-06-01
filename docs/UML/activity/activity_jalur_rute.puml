@@ -1,0 +1,62 @@
+@startuml activity_jalur_rute
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 11
+skinparam ActivityBorderColor #333333
+skinparam ActivityBackgroundColor #EAF4FB
+skinparam ActivityBorderThickness 1.5
+skinparam ActivityDiamondBackgroundColor #FFF9C4
+skinparam ActivityDiamondBorderColor #B8860B
+skinparam ActivityStartColor #000000
+skinparam ActivityEndColor #000000
+skinparam ArrowColor #444444
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #FFFDE7
+skinparam NoteBorderColor #AAAAAA
+skinparam BackgroundColor #FFFFFF
+skinparam shadowing false
+
+title <size:13><b>Activity Diagram — Menggambar Jalur Rute (Road-Snapping)</b></size>
+
+start
+
+:Pengelola membuka Route Studio di CMS;
+:Pilih rute, aktifkan mode gambar jalur;
+
+if (Road-Snapping aktif?) then (Ya)
+  :Pengguna klik titik di peta;
+  :Kirim waypoints ke OSRM API;
+  if (OSRM berhasil?) then (Ya)
+    :Terima koordinat mengikuti geometri jalan;
+  else (Gagal)
+    :Fallback: gunakan garis lurus antar titik;
+  endif
+else (Tidak)
+  :Pengguna klik titik di peta;
+  :Tambah koordinat klik langsung ke shape points;
+endif
+
+:Tambah koordinat ke daftar shape points;
+:Render ulang polyline di peta dengan warna rute;
+
+if (Lanjut menggambar?) then (Ya)
+  note right
+    Ulangi proses
+    klik titik
+  end note
+  goto loop
+else (Tidak)
+endif
+
+if (Simpan sekarang?) then (Manual)
+  :Klik tombol Simpan;
+else (Otomatis)
+  :Auto-save setelah debounce timeout;
+endif
+
+:Kirim POST /api/shapes\n{ shape_id, points: [...] } ke backend;
+note right: HTTP request ke\nbackend API
+:Backend bulk-insert ShapePoints ke PostgreSQL;
+:Respons 200 — jalur tersimpan;
+
+stop
+@enduml

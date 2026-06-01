@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="1300" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+
+    <mxCell id="2" value="Activity Diagram — Perhitungan Jadwal Kaskade" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="150" y="15" width="650" height="30" as="geometry" />
+    </mxCell>
+
+    <!-- Start -->
+    <mxCell id="10" value="Mulai" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#000000;fontColor=#ffffff;strokeColor=#000000;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="460" y="60" width="60" height="60" as="geometry" />
+    </mxCell>
+
+    <mxCell id="11" value="Penjadwal membuka halaman pengelolaan Trip" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="350" y="150" width="280" height="50" as="geometry" />
+    </mxCell>
+
+    <mxCell id="12" value="Pilih trip yang akan dijadwalkan" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="350" y="230" width="280" height="50" as="geometry" />
+    </mxCell>
+
+    <mxCell id="13" value="Ubah waktu tiba/berangkat pada Halte ke-N" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="350" y="310" width="280" height="50" as="geometry" />
+    </mxCell>
+
+    <mxCell id="14" value="Hitung selisih waktu&#xa;delta = waktu_baru − waktu_lama" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="350" y="390" width="280" height="55" as="geometry" />
+    </mxCell>
+
+    <mxCell id="15" value="Inisialisasi i = N + 1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="350" y="475" width="280" height="45" as="geometry" />
+    </mxCell>
+
+    <!-- Decision: masih ada halte? -->
+    <mxCell id="16" value="i ≤ jumlah&#xa;halte?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="410" y="545" width="160" height="80" as="geometry" />
+    </mxCell>
+
+    <mxCell id="17" value="Ambil data Halte ke-i" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="650" y="555" width="210" height="50" as="geometry" />
+    </mxCell>
+
+    <mxCell id="18" value="waktu_tiba[i] =&#xa;waktu_berangkat[i-1] + durasi_perjalanan[i]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="640" y="635" width="230" height="55" as="geometry" />
+    </mxCell>
+
+    <mxCell id="19" value="waktu_berangkat[i] =&#xa;waktu_tiba[i] + durasi_berhenti[i]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="640" y="720" width="230" height="55" as="geometry" />
+    </mxCell>
+
+    <mxCell id="19b" value="Perbarui state React untuk halte ke-i" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="640" y="805" width="230" height="50" as="geometry" />
+    </mxCell>
+
+    <mxCell id="19c" value="i = i + 1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="640" y="885" width="230" height="40" as="geometry" />
+    </mxCell>
+
+    <mxCell id="20" value="Semua waktu halte diperbarui di state" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="350" y="700" width="280" height="50" as="geometry" />
+    </mxCell>
+
+    <mxCell id="21" value="Tampilkan waktu baru di antarmuka pengguna" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="350" y="780" width="280" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- Decision: Simpan? -->
+    <mxCell id="22" value="Simpan&#xa;perubahan?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="410" y="860" width="160" height="80" as="geometry" />
+    </mxCell>
+
+    <mxCell id="23" value="PUT /api/trips/:id/stops&#xa;{ stops: [...array lengkap] }" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="350" y="970" width="280" height="55" as="geometry" />
+    </mxCell>
+
+    <mxCell id="24" value="Backend simpan dalam transaksi database (GORM)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="350" y="1055" width="280" height="50" as="geometry" />
+    </mxCell>
+
+    <mxCell id="25" value="Catat ActivityLog: &quot;Trip updated&quot;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="350" y="1135" width="280" height="45" as="geometry" />
+    </mxCell>
+
+    <mxCell id="26" value="Respons 200 — konfirmasi tersimpan" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="350" y="1210" width="280" height="45" as="geometry" />
+    </mxCell>
+
+    <!-- End -->
+    <mxCell id="99" value="Selesai" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#000000;fontColor=#ffffff;strokeColor=#000000;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="460" y="1285" width="60" height="60" as="geometry" />
+    </mxCell>
+
+    <!-- Edges -->
+    <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="10" target="11" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="11" target="12" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="12" target="13" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="13" target="14" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="14" target="15" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="15" target="16" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e7" value="Ya" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="16" target="17" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="17" target="18" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="18" target="19" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="19" target="19b" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="19b" target="19c" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="19c" target="16" parent="1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="940" y="905"/><mxPoint x="940" y="585"/></Array></mxGeometry></mxCell>
+    <mxCell id="e13" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="16" target="20" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e14" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="20" target="21" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e15" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="21" target="22" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e16" value="Ya" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="22" target="23" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e17" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="23" target="24" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e18" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="24" target="25" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e19" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="25" target="26" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e20" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="26" target="99" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e21" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="22" target="99" parent="1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="220" y="900"/><mxPoint x="220" y="1315"/></Array></mxGeometry></mxCell>
+  </root>
+</mxGraphModel>

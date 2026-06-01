@@ -1,0 +1,33 @@
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '13px', 'actorBkg': '#f0f0f0', 'actorBorder': '#333', 'activationBorderColor': '#333', 'activationBkgColor': '#e8e8e8', 'noteBkgColor': '#fffde7', 'noteBorderColor': '#aaa'}}}%%
+sequenceDiagram
+    actor PD as Pengelola Data
+    participant CMS as CMS Dashboard<br/>(React + Axios)
+    participant BE as Backend API<br/>(Go + Gin)
+    participant DB as PostgreSQL
+    participant OSRM as OSRM API<br/>(Eksternal)
+
+    Note over PD,DB: Alur 1 — Membuat Rute Baru
+    PD->>CMS: Klik "Tambah Rute",<br/>isi nama dan warna
+    CMS->>BE: POST /api/routes<br/>{ id, short_name, color, ... }
+    BE->>DB: INSERT INTO routes
+    DB-->>BE: Route tersimpan
+    BE->>DB: INSERT INTO activity_logs<br/>"Created Route X"
+    BE-->>CMS: 200 { route }
+    CMS-->>PD: Rute baru muncul<br/>di daftar dan peta
+
+    Note over PD,OSRM: Alur 2 — Menggambar Jalur Rute (Shape)
+    PD->>CMS: Klik titik di peta<br/>(mode gambar aktif)
+    alt Road-Snapping Aktif
+        CMS->>OSRM: GET /route/v1/driving/{waypoints}
+        OSRM-->>CMS: Koordinat mengikuti geometri jalan
+    else Road-Snapping Nonaktif
+        Note over CMS: Pakai koordinat klik langsung
+    end
+    CMS->>CMS: Tambah titik ke shape points,<br/>render ulang polyline
+
+    PD->>CMS: Klik "Simpan Jalur"
+    CMS->>BE: POST /api/shapes<br/>{ shape_id, points: [...] }
+    BE->>DB: DELETE lama + bulk INSERT<br/>shape_points baru (transaksi)
+    DB-->>BE: ShapePoints tersimpan
+    BE-->>CMS: 200
+    CMS-->>PD: Konfirmasi jalur tersimpan

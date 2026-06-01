@@ -1,0 +1,31 @@
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '13px', 'actorBkg': '#f0f0f0', 'actorBorder': '#333', 'activationBorderColor': '#333', 'activationBkgColor': '#e8e8e8', 'noteBkgColor': '#fffde7', 'noteBorderColor': '#aaa'}}}%%
+sequenceDiagram
+    participant SE as Simulation Engine<br/>(Go Goroutine)
+    participant DB as PostgreSQL
+    participant MEM as In-Memory<br/>Vehicle State
+    participant BE as Backend API<br/>(Go + Gin)
+    participant WV as Web Viewer<br/>(React)
+    participant MAP as Peta Leaflet
+
+    Note over SE,MEM: Siklus Simulasi — Setiap 60 Detik
+    loop Setiap 60 detik
+        SE->>DB: SELECT trips + shape_points<br/>untuk trip aktif
+        DB-->>SE: Data rute dan titik jalur
+        SE->>SE: Interpolasi posisi tiap kendaraan<br/>berdasarkan waktu dalam siklus
+        SE->>SE: Hitung bearing (sudut arah)<br/>berdasarkan segmen jalur
+        SE->>MEM: Perbarui posisi & bearing<br/>setiap kendaraan
+    end
+
+    Note over WV,MAP: Siklus Konsumsi — Setiap 5 Detik
+    loop Setiap 5 detik
+        WV->>BE: GET /api/realtime/vehicles
+        BE->>MEM: Baca posisi kendaraan terkini
+        MEM-->>BE: Map [trip_id → {lat, lon, bearing}]
+        BE->>BE: Bangun FeedMessage (protobuf)<br/>sesuai GTFS Realtime 2.0
+        BE-->>WV: Respons protobuf binary<br/>Content-Type: application/x-protobuf
+        WV->>WV: Decode protobuf<br/>menggunakan protobufjs
+        WV->>WV: Bandingkan posisi baru vs lama,<br/>hitung vektor interpolasi
+        WV->>MAP: Animasi ikon kendaraan<br/>(lerp interpolation per frame)
+        WV->>MAP: Rotasi ikon ke sudut bearing
+        MAP-->>WV: Peta diperbarui
+    end

@@ -1,0 +1,64 @@
+@startuml use_case_diagram
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 11
+skinparam ActorBorderColor #333333
+skinparam ActorBackgroundColor #FFFFFF
+skinparam UsecaseBorderColor #555555
+skinparam UsecaseBackgroundColor #FFFDE7
+skinparam UsecaseFontSize 11
+skinparam ActorFontSize 11
+skinparam ArrowColor #444444
+skinparam ArrowThickness 1.2
+skinparam PackageBorderColor #666666
+skinparam PackageBorderThickness 1.5
+skinparam PackageBackgroundColor #F8F8F8
+skinparam PackageFontSize 12
+skinparam PackageFontStyle bold
+skinparam RectangleBorderColor #555555
+skinparam RectangleBorderThickness 2
+skinparam BackgroundColor #FFFFFF
+skinparam shadowing false
+
+left to right direction
+
+actor "Pengelola Data\n(Dinas Perhubungan)" as PD
+actor "Penumpang\n(Publik)" as PP
+
+rectangle "Sistem GTFS-Web" {
+
+  package "CMS Dashboard" {
+    usecase "Kelola Operator / Agency" as UC1
+    usecase "Kelola Rute" as UC2
+    usecase "Gambar Jalur Rute (Road-Snapping)" as UC3
+    usecase "Kelola Halte" as UC4
+    usecase "Kelola Trip & Jadwal" as UC5
+    usecase "Ekspor Bundle GTFS" as UC6
+    usecase "Lihat Audit Log" as UC7
+    usecase "Atur Pengaturan Sistem" as UC8
+  }
+
+  package "Web Viewer Publik" {
+    usecase "Lihat Semua Rute di Peta" as UC9
+    usecase "Lihat Detail Rute" as UC10
+    usecase "Cari Rute & Halte" as UC11
+    usecase "Lihat Posisi Kendaraan Real-Time" as UC12
+    usecase "Ganti Tema Tampilan" as UC13
+  }
+}
+
+PD --> UC1
+PD --> UC2
+PD --> UC3
+PD --> UC4
+PD --> UC5
+PD --> UC6
+PD --> UC7
+PD --> UC8
+
+PP --> UC9
+PP --> UC10
+PP --> UC11
+PP --> UC12
+PP --> UC13
+
+@enduml

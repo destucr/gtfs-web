@@ -1,0 +1,24 @@
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '13px', 'primaryColor': '#f0f0f0', 'primaryBorderColor': '#333', 'lineColor': '#333'}}}%%
+flowchart TD
+    Start([Mulai])
+    Start --> A["Penjadwal membuka\nhalaman pengelolaan Trip"]
+    A --> B["Pilih trip yang\nakan dijadwalkan"]
+    B --> C["Ubah waktu tiba/berangkat\npada Halte ke-N"]
+    C --> D["Hitung selisih waktu\ndelta = waktu_baru − waktu_lama"]
+    D --> E["Tetapkan indeks iterasi\ni = N + 1"]
+    E --> F{i ≤ jumlah\nhalte?}
+    F -- Ya --> G["Ambil data Halte ke-i"]
+    G --> H["waktu_tiba[i] =\nwaktu_berangkat[i-1] + durasi_perjalanan[i]"]
+    H --> I["waktu_berangkat[i] =\nwaktu_tiba[i] + durasi_berhenti[i]"]
+    I --> J["Perbarui state React\nuntuk halte ke-i"]
+    J --> K["i = i + 1"]
+    K --> F
+    F -- Tidak --> L["Semua waktu halte\ndiperbarui di state"]
+    L --> M["Tampilkan waktu baru\ndi antarmuka pengguna"]
+    M --> N{Simpan\nperubahan?}
+    N -- Ya --> O["PUT /api/trips/:id/stops\n{ stops: [...array lengkap] }"]
+    O --> P["Backend simpan dalam\ntransaksi database (GORM)"]
+    P --> Q["Catat ActivityLog:\nTrip updated"]
+    Q --> R["Respons 200 —\nkonfirmasi tersimpan"]
+    R --> End([Selesai])
+    N -- Tidak --> End

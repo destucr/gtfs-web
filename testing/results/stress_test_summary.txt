@@ -1,0 +1,29 @@
+=== STRESS TEST SUMMARY — GTFS-Web API ===
+Tool   : k6 v1.7.1
+Date   : 2026-06-02
+Stages : 25→50→75→100→150→200→0 VU (7 fase, masing-masing 30 detik)
+
+Endpoints diuji:
+  1. GET /api/routes
+  2. GET /api/realtime/vehicles
+
+THRESHOLDS             STATUS
+─────────────────────────────────────────
+p(95) http_req_duration  ✓  26.90 ms  (threshold: < 5000 ms)
+error rate               ✓  0.00%     (threshold: < 10%)
+
+HASIL
+─────────────────────────────────────────
+Total requests         : 59120
+Requests per second    : 280.90 req/s
+Peak concurrent VU     : 200
+Checks passed          : 100% (59120/59120)
+Failed checks          : 0
+
+Response Time (semua endpoint, semua fase):
+  avg=3.45ms  min=0.24ms  med=0.74ms  p90=4.55ms  p95=26.90ms  max=57.37ms
+
+KESIMPULAN: Sistem LULUS stress test hingga 200 pengguna bersamaan
+tanpa satu pun error. p95 tetap di bawah 27ms — jauh di bawah
+threshold 5 detik. Tidak ditemukan titik kegagalan (breaking point)
+pada rentang pengujian 0-200 VU.
