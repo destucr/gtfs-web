@@ -31,7 +31,7 @@ const Navigation: React.FC = () => {
                 <div className="w-7 h-7 bg-blue-600 rounded-sm flex items-center justify-center text-white shrink-0">
                     <Box size={16} strokeWidth={3} />
                 </div>
-                <span className="ml-3 font-bold text-zinc-900 dark:text-zinc-100 opacity-0 group-hover/sidebar:opacity-100 transition-opacity duration-200 whitespace-nowrap text-sm">
+                <span className="ml-3 font-semibold text-zinc-900 dark:text-zinc-100 opacity-0 group-hover/sidebar:opacity-100 transition-opacity duration-200 whitespace-nowrap text-sm">
                     GTFS Manager
                 </span>
             </div>
@@ -65,7 +65,7 @@ const Navigation: React.FC = () => {
                             </span>
 
                             {/* Tooltip (hidden when sidebar is expanded) */}
-                            <div className="absolute left-full ml-3 px-2 py-1 bg-zinc-800 text-white text-[10px] font-bold rounded-sm opacity-0 group-hover:group-hover/sidebar:opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap z-[100] border border-zinc-700 shadow-xl transition-opacity">
+                            <div className="absolute left-full ml-3 px-2 py-1 bg-zinc-800 text-white text-[10px] font-medium rounded-sm opacity-0 group-hover:group-hover/sidebar:opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap z-[100] border border-zinc-700 shadow-xl transition-opacity">
                                 {item.label}
                             </div>
                         </NavLink>

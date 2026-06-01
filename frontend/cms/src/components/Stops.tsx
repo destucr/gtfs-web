@@ -367,7 +367,7 @@ const Stops: React.FC = () => {
                         </div>
                     </div>
                     <div className="space-y-2">
-                        <div className="flex items-center justify-between px-1"><h3 className="text-[8px] font-bold text-zinc-400 uppercase tracking-widest">Link to Route</h3>{focusedRouteId && <button onClick={() => setFocusedRouteId(null)} className="text-[8px] font-bold text-rose-500 hover:underline uppercase">Clear</button>}</div>
+                        <div className="flex items-center justify-between px-1"><h3 className="text-xs text-zinc-400">Link to route</h3>{focusedRouteId && <button onClick={() => setFocusedRouteId(null)} className="text-xs text-rose-500 hover:underline">Clear</button>}</div>
                         <div className="flex flex-wrap gap-1.5">
                             {routes.map(r => (
                                 <div key={r.id} className="flex items-center bg-white dark:bg-zinc-800 rounded-sm border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors duration-75 overflow-hidden">
@@ -397,7 +397,7 @@ const Stops: React.FC = () => {
             {selectedStop && (
                 <motion.div drag dragMomentum={false} onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)} className={`absolute top-6 z-[3000] w-[320px] bg-white dark:bg-zinc-800 rounded-sm shadow-2xl border border-zinc-200 dark:border-zinc-800 flex flex-col transition-all duration-500 pointer-events-auto ${quickMode && !isHovered ? 'opacity-20 pointer-events-none scale-95 blur-sm' : 'opacity-100'}`} style={{ right: 24, height: isCollapsed ? 'auto' : 'calc(100vh - 120px)' }} initial={{ opacity: 0, x: 20 }} animate={{ opacity: (quickMode && !isHovered ? 0.2 : 1), x: 0 }}>
                     <div className="p-3 flex items-center justify-between shrink-0 cursor-move border-b border-zinc-100 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/50">
-                        <div className="flex items-center gap-2.5 flex-1 min-w-0"><div className="w-7 h-7 rounded-sm flex items-center justify-center bg-orange-500 text-white shrink-0"><MapPin size={14} /></div><div className="min-w-0"><h2 className="text-xs font-bold tracking-tight truncate leading-none mb-0.5 dark:text-zinc-100">{formData.name || 'New Stop'}</h2><p className="text-[8px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest truncate">Stop Details</p></div></div>
+                        <div className="flex items-center gap-2.5 flex-1 min-w-0"><div className="w-7 h-7 rounded-sm flex items-center justify-center bg-orange-500 text-white shrink-0"><MapPin size={14} /></div><div className="min-w-0"><h2 className="text-xs font-semibold tracking-tight truncate leading-none mb-0.5 dark:text-zinc-100">{formData.name || 'New stop'}</h2><p className="text-[10px] text-zinc-400 dark:text-zinc-500 truncate">Stop details</p></div></div>
                         <div className="flex items-center gap-0.5"><button onClick={() => setIsCollapsed(!isCollapsed)} className="p-1.5 hover:bg-zinc-200 dark:hover:bg-zinc-700 rounded-sm text-zinc-400">{isCollapsed ? <Maximize2 size={14} /> : <Minimize2 size={14} />}</button><button onClick={() => setSelectedStop(null)} className="p-1.5 hover:bg-zinc-200 dark:hover:bg-zinc-700 rounded-sm text-zinc-400 transition-all hover:rotate-90"><X size={16} /></button></div>
                     </div>
                     {!isCollapsed && (
@@ -408,7 +408,7 @@ const Stops: React.FC = () => {
                                         <button
                                             key={tab}
                                             onClick={() => setActiveTab(tab)}
-                                            className={`flex-1 py-1.5 rounded-sm text-[9px] font-bold uppercase transition-all duration-75 ${activeTab === tab ? 'bg-white dark:bg-zinc-700 border border-zinc-200 dark:border-zinc-600 text-blue-600' : 'text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'}`}
+                                            className={`flex-1 py-1.5 rounded-sm text-xs font-medium transition-all duration-75 ${activeTab === tab ? 'bg-white dark:bg-zinc-700 border border-zinc-200 dark:border-zinc-600 text-blue-600' : 'text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'}`}
                                         >
                                             {tab === 'info' ? 'Details' : 'Links'}
                                         </button>
@@ -419,7 +419,7 @@ const Stops: React.FC = () => {
                                 {activeTab === 'info' && (
                                     <form onSubmit={handleSave} className="space-y-4 animate-in fade-in duration-300">
                                         <div>
-                                            <label className="text-[8px] font-bold uppercase mb-1 block text-zinc-400 dark:text-zinc-500">Name</label>
+                                            <label className="text-xs text-zinc-500 dark:text-zinc-400 mb-1 block">Name</label>
                                             <div className="relative">
                                                 <input className="hig-input pr-8" value={formData.name} onChange={e => setFormData({ ...formData, name: e.target.value })} required />
                                                 {isNaming && <Loader2 size={12} className="animate-spin absolute right-2 top-2 text-blue-600" />}
@@ -427,20 +427,20 @@ const Stops: React.FC = () => {
                                         </div>
                                         <div className="grid grid-cols-2 gap-3">
                                             <div>
-                                                <label className="text-[8px] font-bold uppercase mb-1 block text-zinc-400 dark:text-zinc-500">Lat</label>
+                                                <label className="text-xs text-zinc-500 dark:text-zinc-400 mb-1 block">Latitude</label>
                                                 <input type="number" step="any" className="hig-input font-mono" value={formData.lat} onChange={e => setFormData({ ...formData, lat: parseFloat(e.target.value) })} required />
                                             </div>
                                             <div>
-                                                <label className="text-[8px] font-bold uppercase mb-1 block text-zinc-400 dark:text-zinc-500">Lon</label>
+                                                <label className="text-xs text-zinc-500 dark:text-zinc-400 mb-1 block">Longitude</label>
                                                 <input type="number" step="any" className="hig-input font-mono" value={formData.lon} onChange={e => setFormData({ ...formData, lon: parseFloat(e.target.value) })} required />
                                             </div>
                                         </div>
                                         <div className="p-3 bg-zinc-50 dark:bg-zinc-800 rounded-sm border border-zinc-100 dark:border-zinc-800 text-center">
-                                            <p className="text-[9px] text-zinc-400 dark:text-zinc-500 font-bold uppercase tracking-tight">Drag marker on map to move.</p>
+                                            <p className="text-xs text-zinc-400 dark:text-zinc-500">Drag the marker on the map to reposition.</p>
                                         </div>
                                         {selectedStop.id !== 0 && (
                                             <div className="pt-4 mt-4 border-t border-zinc-100 dark:border-zinc-800">
-                                                <button type="button" onClick={() => { if (window.confirm('Delete record?')) api.delete(`/stops/${selectedStop.id}`).then(() => { fetchInitialData(); setSelectedStop(null); }); }} className="w-full py-2 text-[8px] font-bold text-rose-500/60 hover:text-rose-600 uppercase tracking-[0.2em] transition-colors">Delete Record</button>
+                                                <button type="button" onClick={() => { if (window.confirm('Delete record?')) api.delete(`/stops/${selectedStop.id}`).then(() => { fetchInitialData(); setSelectedStop(null); }); }} className="w-full py-2 text-xs text-rose-500/70 hover:text-rose-600 transition-colors">Delete stop</button>
                                             </div>
                                         )}
                                     </form>
@@ -448,11 +448,11 @@ const Stops: React.FC = () => {
                                 {activeTab === 'bindings' && (
                                     <div className="space-y-2 animate-in fade-in duration-300">
                                         <div className="px-1 mb-2">
-                                            <h3 className="text-[8px] font-bold text-zinc-400 uppercase tracking-widest">Select routes to link</h3>
+                                            <h3 className="text-xs text-zinc-400">Select routes to link</h3>
                                         </div>
                                         {selectedStop.id === 0 ? (
                                             <div className="p-4 text-center border border-dashed border-zinc-200 dark:border-zinc-800 rounded-sm">
-                                                <p className="text-[10px] text-zinc-400 font-bold uppercase">Save stop first to link routes</p>
+                                                <p className="text-xs text-zinc-400">Save the stop first before linking routes.</p>
                                             </div>
                                         ) : (
                                             <div className="space-y-1">
@@ -484,8 +484,8 @@ const Stops: React.FC = () => {
                                 )}
                             </div>
                             <div className="p-4 bg-zinc-50 dark:bg-zinc-800 border-t border-zinc-100 dark:border-zinc-800 sticky bottom-0 flex justify-center shadow-none">
-                                <button onClick={() => handleSave()} disabled={!isDirty || activeTab === 'bindings'} className="w-full py-2 bg-blue-600 text-white rounded-sm font-bold text-[10px] flex items-center justify-center gap-2 hover:bg-blue-700 transition-all duration-75 disabled:opacity-30 active:scale-95 tracking-widest uppercase shadow-none">
-                                    <Save size={14} /> Sync Stop
+                                <button onClick={() => handleSave()} disabled={!isDirty || activeTab === 'bindings'} className="w-full py-2 bg-blue-600 text-white rounded-sm font-medium text-sm flex items-center justify-center gap-2 hover:bg-blue-700 transition-all duration-75 disabled:opacity-30 active:scale-95 shadow-none">
+                                    <Save size={14} /> Save stop
                                 </button>
                             </div>
                         </>

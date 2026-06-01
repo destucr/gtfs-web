@@ -27,10 +27,10 @@ function frame(page) {
   const page = await ctx.newPage();
   page.setDefaultTimeout(60000);
 
-  // ── 4.11  Dashboard / Inventaris Rute ──────────────────────────────────
+  // ── 4.11  Dashboard / Overview ──────────────────────────────────────────
   process.stdout.write('  4.11 Dashboard CMS... ');
-  await page.goto('http://localhost:5173/#/routes', { waitUntil: 'networkidle' });
-  await page.waitForTimeout(2000);
+  await page.goto('http://localhost:5173/', { waitUntil: 'networkidle' });
+  await page.waitForTimeout(2500);
   await frame(page);
   await page.screenshot({ path: path.join(OUTPUT_DIR, 'gambar_4.11_dashboard_cms.png') });
   console.log('✓');

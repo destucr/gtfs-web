@@ -22,7 +22,7 @@ export const SidebarHeader: React.FC<SidebarHeaderProps> = ({ title, Icon, onBac
             <Icon size={16} />
           </div>
         )}
-        <h1 className="text-sm font-bold tracking-tight text-zinc-900 dark:text-zinc-100 uppercase">{title}</h1>
+        <h1 className="text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">{title}</h1>
       </div>
       <div className="flex items-center gap-2">
         {actions}
