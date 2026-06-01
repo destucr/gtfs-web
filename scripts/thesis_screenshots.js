@@ -35,15 +35,16 @@ function frame(page) {
   await page.screenshot({ path: path.join(OUTPUT_DIR, 'gambar_4.11_dashboard_cms.png') });
   console.log('✓');
 
-  // ── 4.12  Route Studio – jalur dengan shape ─────────────────────────────
-  process.stdout.write('  4.12 Route Studio (Path)... ');
+  // ── 4.12  Route Studio – rute dengan jalur tergambar ───────────────────
+  process.stdout.write('  4.12 Route Studio (drawn path)... ');
   await page.goto('http://localhost:5173/#/routes', { waitUntil: 'networkidle' });
   await page.waitForTimeout(1500);
   const routeCard = await page.$('[class*="cursor-pointer"]');
   if (routeCard) {
     await routeCard.click();
     await page.waitForTimeout(1500);
-    await page.click('button:has-text("Path")').catch(() => {});
+    // Details tab shows the route path drawn on map + info panel
+    await page.click('button:has-text("Details")').catch(() => {});
     await page.waitForTimeout(2500);
   }
   await frame(page);
