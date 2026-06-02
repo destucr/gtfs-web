@@ -1,0 +1,44 @@
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '13px', 'actorBkg': '#f0f0f0', 'actorBorder': '#333', 'activationBorderColor': '#333', 'activationBkgColor': '#e8e8e8', 'noteBkgColor': '#fffde7', 'noteBorderColor': '#aaa'}}}%%
+sequenceDiagram
+    actor PNP as Penumpang
+    participant WV as Web Viewer<br/>(React)
+    participant BE as Backend API<br/>(Go + Gin)
+    participant DB as PostgreSQL
+    participant MAP as Peta Leaflet
+
+    Note over PNP,MAP: Alur 1 — Muat Semua Rute di Peta
+    PNP->>WV: Buka URL Web Viewer di browser
+    WV->>MAP: Inisialisasi peta Leaflet<br/>dengan tile layer default
+    MAP-->>WV: Peta siap ditampilkan
+    WV->>BE: GET /api/routes
+    BE->>DB: SELECT routes, shape_points<br/>ORDER BY route_id
+    DB-->>BE: Daftar rute beserta geometri
+    BE-->>WV: 200 { routes: [{ id, short_name,<br/>color, shape_points }, ...] }
+    WV->>MAP: Render polyline setiap rute<br/>dengan warna rute masing-masing
+    MAP-->>WV: Polyline ditampilkan di peta
+    WV-->>PNP: Semua rute terlihat di peta
+
+    Note over PNP,MAP: Alur 2 — Klik Rute di Peta
+    PNP->>MAP: Klik polyline rute di peta
+    MAP-->>WV: Event click: { route_id }
+    WV->>WV: Sorot polyline rute yang dipilih<br/>(weight lebih tebal, opacity 1.0)
+    WV->>WV: Redup (fade) polyline rute lain<br/>(opacity 0.2)
+    WV-->>PNP: Rute terpilih ter-highlight
+
+    Note over PNP,MAP: Extend ke UCS-11 — Detail Rute
+    WV->>BE: GET /api/routes/{id}/detail
+    BE->>DB: SELECT route + trip_stops + stop_times
+    DB-->>BE: Data detail rute
+    BE-->>WV: 200 { route, stops, schedule }
+    WV-->>PNP: Panel detail rute ditampilkan
+
+    Note over PNP,MAP: Alur 3 — Fokus / Unfokus Rute
+    PNP->>WV: Klik ikon fokus pada panel rute
+    WV->>MAP: Sembunyikan semua polyline selain rute fokus
+    WV->>MAP: Sesuaikan zoom ke batas polyline rute
+    MAP-->>WV: Tampilan fokus aktif
+    WV-->>PNP: Hanya rute yang dipilih terlihat
+    PNP->>WV: Klik rute yang difokus untuk melepas
+    WV->>MAP: Tampilkan kembali semua polyline rute
+    MAP-->>WV: Tampilan normal dikembalikan
+    WV-->>PNP: Semua rute terlihat kembali

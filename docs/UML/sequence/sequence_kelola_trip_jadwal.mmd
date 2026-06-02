@@ -1,0 +1,42 @@
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '13px', 'actorBkg': '#f0f0f0', 'actorBorder': '#333', 'activationBorderColor': '#333', 'activationBkgColor': '#e8e8e8', 'noteBkgColor': '#fffde7', 'noteBorderColor': '#aaa'}}}%%
+sequenceDiagram
+    actor PD as Pengelola Data
+    participant CMS as CMS Dashboard<br/>(React + Axios)
+    participant BE as Backend API<br/>(Go + Gin)
+    participant DB as PostgreSQL
+
+    Note over PD,DB: Alur 1 — Buat Trip Baru
+    PD->>CMS: Buka halaman Trip,<br/>klik "Tambah Trip"
+    PD->>CMS: Isi nama trip, pilih rute,<br/>pilih hari operasi
+    CMS->>BE: POST /api/trips<br/>{ route_id, trip_headsign, service_days }
+    BE->>DB: INSERT INTO trips
+    DB-->>BE: Trip tersimpan
+    BE->>DB: INSERT INTO activity_logs<br/>"Created Trip: [nama]"
+    BE-->>CMS: 201 { trip }
+    CMS-->>PD: Trip baru muncul di daftar
+
+    Note over PD,DB: Alur 2 — Tambah Halte ke Trip
+    PD->>CMS: Pilih trip, klik "Tambah Halte ke Trip"
+    PD->>CMS: Pilih halte dari daftar dan tentukan urutan
+    CMS->>BE: POST /api/trip_stops<br/>{ trip_id, stop_id, stop_sequence }
+    BE->>DB: INSERT INTO trip_stops<br/>{ trip_id, stop_id, stop_sequence }
+    DB-->>BE: Trip stop tersimpan
+    BE->>DB: INSERT INTO activity_logs<br/>"Added stop to Trip: [trip_id]"
+    BE-->>CMS: 201 { trip_stop }
+    CMS-->>PD: Halte muncul di daftar urutan trip
+
+    Note over PD,DB: Alur 3 — Set Jadwal dengan Kaskade
+    PD->>CMS: Ubah waktu berangkat<br/>pada Halte pertama (ke-1)
+    CMS->>CMS: Hitung delta = waktu_baru - waktu_lama
+    CMS->>CMS: Iterasi halte ke-2 hingga ke-N:<br/>waktu[i] = waktu[i-1] + durasi_perjalanan[i]
+    CMS-->>PD: Tampilkan pratinjau jadwal baru<br/>untuk semua halte (belum disimpan)
+    PD->>CMS: Klik "Simpan Jadwal"
+    CMS->>BE: PUT /api/trips/{id}/stops<br/>{ stops: [{ stop_id, arrival_time, departure_time }, ...] }
+    BE->>DB: BEGIN TRANSACTION
+    BE->>DB: Bulk UPDATE stop_times<br/>untuk semua halte dalam trip
+    DB-->>BE: Rows updated: N
+    BE->>DB: INSERT INTO activity_logs<br/>"Updated schedule for Trip: [id]"
+    BE->>DB: COMMIT
+    DB-->>BE: Transaksi berhasil
+    BE-->>CMS: 200 { stops: [...] }
+    CMS-->>PD: Jadwal diperbarui dan ditampilkan

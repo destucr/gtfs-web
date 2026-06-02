@@ -1,0 +1,71 @@
+@startuml activity_kelola_operator
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 11
+skinparam ActivityBorderColor #333333
+skinparam ActivityBackgroundColor #EAF4FB
+skinparam ActivityBorderThickness 1.5
+skinparam ActivityDiamondBackgroundColor #FFF9C4
+skinparam ActivityDiamondBorderColor #B8860B
+skinparam ActivityStartColor #000000
+skinparam ActivityEndColor #000000
+skinparam ArrowColor #444444
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #FFFDE7
+skinparam NoteBorderColor #AAAAAA
+skinparam BackgroundColor #FFFFFF
+skinparam shadowing false
+
+title <size:13><b>Activity Diagram — Kelola Operator/Agency (UCS-01)</b></size>
+
+start
+
+:Pengelola Data membuka menu Operators di CMS;
+:Sistem menampilkan daftar operator yang tersedia;
+
+if (Pilih aksi?) then (Tambah)
+  :Klik tombol "Tambah Operator";
+  :Isi formulir: nama, URL, timezone;
+  if (Nama operator sudah ada?) then (Ya)
+    :Tampilkan pesan error:\n"Nama operator sudah terdaftar";
+    note right
+      Validasi duplikasi
+      dilakukan di backend
+    end note
+    stop
+  else (Tidak)
+    :Kirim POST /api/agencies\n{ name, url, timezone };
+    :Backend INSERT ke tabel agencies;
+    :Backend INSERT ke activity_logs\n"Created Agency: [nama]";
+    :Respons 201 — operator baru ditambahkan;
+    :Daftar operator diperbarui di CMS;
+  endif
+else if (Pilih aksi?) then (Ubah)
+  :Pilih operator dari daftar;
+  :Sistem mengisi formulir dengan data saat ini;
+  :Pengelola memodifikasi nama / URL / timezone;
+  if (Nama operator sudah ada?) then (Ya)
+    :Tampilkan pesan error:\n"Nama operator sudah terdaftar";
+    stop
+  else (Tidak)
+    :Kirim PUT /api/agencies/{id}\n{ name, url, timezone };
+    :Backend UPDATE tabel agencies;
+    :Backend INSERT ke activity_logs\n"Updated Agency: [nama]";
+    :Respons 200 — data operator diperbarui;
+    :Daftar operator diperbarui di CMS;
+  endif
+else (Hapus)
+  :Pilih operator dari daftar;
+  :Tampilkan dialog konfirmasi penghapusan;
+  if (Pengelola mengkonfirmasi?) then (Ya)
+    :Kirim DELETE /api/agencies/{id};
+    :Backend DELETE dari tabel agencies;
+    :Backend INSERT ke activity_logs\n"Deleted Agency: [nama]";
+    :Respons 200 — operator dihapus;
+    :Daftar operator diperbarui di CMS;
+  else (Batal)
+    :Kembali ke daftar operator;
+  endif
+endif
+
+stop
+@enduml

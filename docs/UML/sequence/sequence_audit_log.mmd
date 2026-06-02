@@ -1,0 +1,38 @@
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '13px', 'actorBkg': '#f0f0f0', 'actorBorder': '#333', 'activationBorderColor': '#333', 'activationBkgColor': '#e8e8e8', 'noteBkgColor': '#fffde7', 'noteBorderColor': '#aaa'}}}%%
+sequenceDiagram
+    actor ADM as Administrator
+    participant CMS as CMS Dashboard<br/>(React + Axios)
+    participant BE as Backend API<br/>(Go + Gin)
+    participant DB as PostgreSQL
+
+    Note over ADM,DB: Alur 1 — Lihat Daftar Log Aktivitas
+    ADM->>CMS: Membuka menu Activity Log
+    CMS->>BE: GET /api/activity-logs?page=1&limit=50
+    BE->>DB: SELECT * FROM activity_logs<br/>ORDER BY created_at DESC<br/>LIMIT 50 OFFSET 0
+    DB-->>BE: Daftar 50 entri log terbaru
+    BE-->>CMS: 200 { logs: [...], total: N, page: 1 }
+    CMS-->>ADM: Tabel log ditampilkan:<br/>timestamp, aktor, jenis operasi, entitas
+
+    Note over ADM,DB: Alur 2 — Filter Log Berdasarkan Jenis Operasi
+    ADM->>CMS: Pilih "CREATE" dari dropdown filter jenis
+    CMS->>BE: GET /api/activity-logs?type=CREATE&page=1&limit=50
+    BE->>DB: SELECT * FROM activity_logs<br/>WHERE operation_type = 'CREATE'<br/>ORDER BY created_at DESC<br/>LIMIT 50 OFFSET 0
+    DB-->>BE: Daftar log CREATE
+    BE-->>CMS: 200 { logs: [...], total: M }
+    CMS-->>ADM: Tabel diperbarui dengan log CREATE saja
+
+    Note over ADM,DB: Alur 3 — Filter Log Berdasarkan Rentang Tanggal
+    ADM->>CMS: Isi tanggal mulai dan tanggal akhir,<br/>klik "Terapkan Filter"
+    CMS->>BE: GET /api/activity-logs<br/>?from=2025-01-01&to=2025-01-31&page=1&limit=50
+    BE->>DB: SELECT * FROM activity_logs<br/>WHERE created_at BETWEEN ? AND ?<br/>ORDER BY created_at DESC
+    DB-->>BE: Daftar log dalam rentang tanggal
+    BE-->>CMS: 200 { logs: [...], total: K }
+    CMS-->>ADM: Tabel diperbarui dengan log rentang tanggal
+
+    Note over ADM,DB: Alur 4 — Navigasi Halaman
+    ADM->>CMS: Klik tombol "Halaman 2"
+    CMS->>BE: GET /api/activity-logs?page=2&limit=50
+    BE->>DB: SELECT * FROM activity_logs<br/>ORDER BY created_at DESC<br/>LIMIT 50 OFFSET 50
+    DB-->>BE: Daftar log halaman 2
+    BE-->>CMS: 200 { logs: [...], page: 2 }
+    CMS-->>ADM: Tabel diperbarui dengan halaman berikutnya

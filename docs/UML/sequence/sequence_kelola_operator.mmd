@@ -1,0 +1,43 @@
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '13px', 'actorBkg': '#f0f0f0', 'actorBorder': '#333', 'activationBorderColor': '#333', 'activationBkgColor': '#e8e8e8', 'noteBkgColor': '#fffde7', 'noteBorderColor': '#aaa'}}}%%
+sequenceDiagram
+    actor PD as Pengelola Data
+    participant CMS as CMS Dashboard<br/>(React + Axios)
+    participant BE as Backend API<br/>(Go + Gin)
+    participant DB as PostgreSQL
+
+    Note over PD,DB: Alur 1 — Tambah Operator Baru
+    PD->>CMS: Klik "Tambah Operator",<br/>isi nama, URL, timezone
+    CMS->>BE: POST /api/agencies<br/>{ name, url, timezone }
+    BE->>DB: SELECT COUNT(*) FROM agencies<br/>WHERE name = ?
+    DB-->>BE: count = 0 (nama belum ada)
+    BE->>DB: INSERT INTO agencies
+    DB-->>BE: Agency tersimpan
+    BE->>DB: INSERT INTO activity_logs<br/>"Created Agency: [nama]"
+    BE-->>CMS: 201 { agency }
+    CMS-->>PD: Operator baru muncul di daftar
+
+    Note over PD,DB: Alur 1b — Tambah Gagal (Nama Duplikat)
+    PD->>CMS: Isi nama yang sudah ada
+    CMS->>BE: POST /api/agencies<br/>{ name, url, timezone }
+    BE->>DB: SELECT COUNT(*) FROM agencies<br/>WHERE name = ?
+    DB-->>BE: count = 1 (duplikat)
+    BE-->>CMS: 409 { error: "Nama operator sudah terdaftar" }
+    CMS-->>PD: Tampilkan pesan error duplikasi
+
+    Note over PD,DB: Alur 2 — Ubah Operator
+    PD->>CMS: Pilih operator, ubah data,<br/>klik "Simpan"
+    CMS->>BE: PUT /api/agencies/{id}<br/>{ name, url, timezone }
+    BE->>DB: UPDATE agencies SET ... WHERE id = ?
+    DB-->>BE: Rows affected: 1
+    BE->>DB: INSERT INTO activity_logs<br/>"Updated Agency: [nama]"
+    BE-->>CMS: 200 { agency }
+    CMS-->>PD: Data operator diperbarui di daftar
+
+    Note over PD,DB: Alur 3 — Hapus Operator
+    PD->>CMS: Pilih operator, klik "Hapus",<br/>konfirmasi dialog
+    CMS->>BE: DELETE /api/agencies/{id}
+    BE->>DB: DELETE FROM agencies WHERE id = ?
+    DB-->>BE: Rows affected: 1
+    BE->>DB: INSERT INTO activity_logs<br/>"Deleted Agency: [nama]"
+    BE-->>CMS: 200 { message: "Operator berhasil dihapus" }
+    CMS-->>PD: Operator dihapus dari daftar

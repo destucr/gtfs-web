@@ -1,0 +1,43 @@
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '13px', 'actorBkg': '#f0f0f0', 'actorBorder': '#333', 'activationBorderColor': '#333', 'activationBkgColor': '#e8e8e8', 'noteBkgColor': '#fffde7', 'noteBorderColor': '#aaa'}}}%%
+sequenceDiagram
+    actor PNP as Penumpang
+    participant WV as Web Viewer<br/>(React)
+    participant LS as localStorage<br/>(Browser)
+    participant MAP as Peta Leaflet
+
+    Note over PNP,MAP: Inisialisasi — Muat Preferensi Tema
+    PNP->>WV: Buka Web Viewer di browser
+    WV->>LS: Baca { theme: "light" | "dark" }
+    LS-->>WV: Nilai tema tersimpan
+    alt Tema tersimpan "dark"
+        WV->>WV: Tambah class "dark" ke root HTML
+        WV->>MAP: Muat tile layer tema gelap<br/>(CartoDB Dark Matter)
+    else Tema tersimpan "light" atau tidak ada
+        WV->>WV: Gunakan tema terang (default)
+        WV->>MAP: Muat tile layer tema terang<br/>(OpenStreetMap Standard)
+    end
+    WV-->>PNP: Web Viewer tampil sesuai preferensi
+
+    Note over PNP,MAP: Alur 1 — Switch ke Dark Mode
+    PNP->>WV: Klik ikon bulan (toggle ke Dark Mode)
+    WV->>LS: Baca currentTheme
+    LS-->>WV: "light"
+    WV->>WV: Tambah class "dark" ke root elemen HTML
+    WV->>MAP: Hapus tile layer terang
+    WV->>MAP: Muat tile layer gelap<br/>(CartoDB Dark Matter URL)
+    MAP-->>WV: Tile layer gelap siap
+    WV->>LS: Simpan { theme: "dark" }
+    LS-->>WV: Tersimpan
+    WV-->>PNP: Antarmuka berubah ke tema gelap
+
+    Note over PNP,MAP: Alur 2 — Switch ke Light Mode
+    PNP->>WV: Klik ikon matahari (toggle ke Light Mode)
+    WV->>LS: Baca currentTheme
+    LS-->>WV: "dark"
+    WV->>WV: Hapus class "dark" dari root elemen HTML
+    WV->>MAP: Hapus tile layer gelap
+    WV->>MAP: Muat tile layer terang<br/>(OpenStreetMap Standard URL)
+    MAP-->>WV: Tile layer terang siap
+    WV->>LS: Simpan { theme: "light" }
+    LS-->>WV: Tersimpan
+    WV-->>PNP: Antarmuka berubah ke tema terang

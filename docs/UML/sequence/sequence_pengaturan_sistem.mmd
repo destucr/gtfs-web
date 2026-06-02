@@ -1,0 +1,48 @@
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '13px', 'actorBkg': '#f0f0f0', 'actorBorder': '#333', 'activationBorderColor': '#333', 'activationBkgColor': '#e8e8e8', 'noteBkgColor': '#fffde7', 'noteBorderColor': '#aaa'}}}%%
+sequenceDiagram
+    actor ADM as Administrator
+    participant CMS as CMS Dashboard<br/>(React + Axios)
+    participant LS as localStorage<br/>(Browser)
+    participant MAP as Peta Leaflet
+
+    Note over ADM,MAP: Inisialisasi — Muat Pengaturan Tersimpan
+    ADM->>CMS: Buka aplikasi CMS
+    CMS->>LS: Baca konfigurasi: theme, mapProvider,<br/>autosaveDelay, compactLayout
+    LS-->>CMS: Nilai konfigurasi saat ini
+    CMS-->>ADM: Antarmuka CMS dimuat sesuai konfigurasi
+
+    Note over ADM,MAP: Alur 1 — Ubah Map Provider
+    ADM->>CMS: Membuka menu Settings
+    ADM->>CMS: Pilih penyedia peta baru dari dropdown
+    CMS->>CMS: Validasi URL tile provider
+    alt URL valid
+        CMS->>LS: Simpan { mapProvider: "URL baru" }
+        LS-->>CMS: Tersimpan
+        CMS->>MAP: Hapus tile layer lama,<br/>muat tile layer baru dengan URL terpilih
+        MAP-->>CMS: Tile layer baru dimuat
+        CMS-->>ADM: Peta diperbarui dengan provider baru
+    else URL tidak valid
+        CMS-->>ADM: Tampilkan error:<br/>"URL penyedia peta tidak valid"
+    end
+
+    Note over ADM,MAP: Alur 2 — Toggle Dark Mode
+    ADM->>CMS: Klik toggle Dark Mode
+    CMS->>LS: Baca { theme: "light" | "dark" }
+    LS-->>CMS: Nilai tema saat ini
+    alt Tema saat ini Light
+        CMS->>CMS: Tambah class "dark" ke root HTML
+        CMS->>MAP: Ganti tile layer ke CartoDB Dark Matter
+        CMS->>LS: Simpan { theme: "dark" }
+    else Tema saat ini Dark
+        CMS->>CMS: Hapus class "dark" dari root HTML
+        CMS->>MAP: Ganti tile layer ke OpenStreetMap Standard
+        CMS->>LS: Simpan { theme: "light" }
+    end
+    CMS-->>ADM: Tema antarmuka berubah seketika
+
+    Note over ADM,MAP: Alur 3 — Ubah Autosave Delay
+    ADM->>CMS: Geser slider autosave delay ke nilai baru
+    CMS->>CMS: Validasi nilai (100–5000 ms)
+    CMS->>LS: Simpan { autosaveDelay: N }
+    LS-->>CMS: Tersimpan
+    CMS-->>ADM: Debounce timer autosave diperbarui
