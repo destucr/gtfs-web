@@ -1,0 +1,57 @@
+@startuml use_case_cms
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 11
+skinparam ActorBorderColor #333333
+skinparam ActorBackgroundColor #FFFFFF
+skinparam ActorFontSize 11
+skinparam UsecaseBorderColor #555555
+skinparam UsecaseBackgroundColor #FFFDE7
+skinparam UsecaseFontSize 11
+skinparam ArrowColor #444444
+skinparam ArrowThickness 1.2
+skinparam PackageBorderColor #5577AA
+skinparam PackageBorderThickness 1.5
+skinparam PackageBackgroundColor #F0F4FF
+skinparam RectangleBorderColor #555555
+skinparam RectangleBorderThickness 2
+skinparam BackgroundColor #FFFFFF
+skinparam shadowing false
+
+left to right direction
+
+title Use Case Diagram — CMS Dashboard (Pengelola Data)
+
+actor "Pengelola Data\n(Dinas Perhubungan)" as PD
+
+rectangle "CMS Dashboard — Sistem GTFS-Web" {
+
+  package "Manajemen Data Transit" {
+    usecase "Kelola Operator / Agency" as UC1
+    usecase "Kelola Rute" as UC2
+    usecase "Kelola Halte" as UC3
+    usecase "Kelola Trip & Jadwal" as UC4
+  }
+
+  package "GIS & Integrasi" {
+    usecase "Gambar Jalur Rute\n(Road-Snapping)" as UC5
+    usecase "Ekspor Bundle GTFS" as UC6
+  }
+
+  package "Administrasi Sistem" {
+    usecase "Lihat Audit Log" as UC7
+    usecase "Atur Pengaturan Sistem" as UC8
+  }
+
+  UC2 ..> UC5 : <<include>>
+}
+
+PD --> UC1
+PD --> UC2
+PD --> UC3
+PD --> UC4
+PD --> UC5
+PD --> UC6
+PD --> UC7
+PD --> UC8
+
+@enduml
