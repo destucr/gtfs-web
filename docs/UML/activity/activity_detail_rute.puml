@@ -10,39 +10,30 @@ skinparam ActivityStartColor #000000
 skinparam ActivityEndColor #000000
 skinparam ArrowColor #444444
 skinparam ArrowThickness 1.2
-skinparam NoteBackgroundColor #FFFDE7
-skinparam NoteBorderColor #AAAAAA
+skinparam ArrowFontSize 10
 skinparam BackgroundColor #FFFFFF
 skinparam shadowing false
 
 title <size:13><b>Activity Diagram — Lihat Detail Rute (UCS-11)</b></size>
 
-note left
-  Dipicu oleh UCS-09
-  (klik rute di peta)
-  atau UCS-10
-  (pilih hasil pencarian)
-end note
-
 start
 
-:Penumpang mengklik rute di peta\natau memilih rute dari hasil pencarian;
-:Kirim GET /api/routes/{id} ke backend;
-:Backend SELECT route + trip_stops + stop_times\nuntuk rute yang dipilih;
-:Respons 200 — data detail rute;
-:Sistem menampilkan panel samping dengan:\n- Nama rute (short_name, long_name)\n- Warna rute\n- Daftar halte yang dilalui\n- Jadwal keberangkatan;
-:Sorot polyline rute yang dipilih;
-:Redup (fade) semua polyline rute lain;
+:Penumpang memilih rute atau halte
+pada peta atau hasil pencarian;
 
-if (Penumpang mengklik halte dalam daftar?) then (Ya)
-  :Peta melakukan pan ke koordinat halte;
-  :Marker halte diperbesar dan di-highlight;
+if (Data jadwal tersedia?) then (Ya)
+  :Sistem menampilkan detail rute
+(nama, warna, halte, jadwal);
 else (Tidak)
+  :Sistem menampilkan detail rute
+dan daftar halte tanpa jadwal;
 endif
 
-if (Penumpang menutup panel detail?) then (Ya)
-  :Panel samping ditutup;
-  :Semua polyline rute dikembalikan ke tampilan normal;
+:Sistem menyorot rute terpilih
+dan memudarkan rute lain;
+
+if (Penumpang memilih halte?) then (Ya)
+  :Sistem menampilkan lokasi halte pada peta;
 else (Tidak)
 endif
 

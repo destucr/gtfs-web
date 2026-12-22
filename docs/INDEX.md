@@ -2,7 +2,7 @@
 
 **Project**: GTFS-Web  
 **Methodology**: Extreme Programming (XP)  
-**Last Updated**: 2026-05-30
+**Last Updated**: 2026-11-03
 
 ---
 
@@ -17,6 +17,9 @@
 | [USE_CASES.md](USE_CASES.md) | End-to-end use case scenarios (main and alternative flows) |
 | [ERD.md](ERD.md) | Entity Relationship Diagram — all database entities, columns, and relationships |
 | [DATA_FLOW.md](DATA_FLOW.md) | Data flow diagrams for all major operations (CRUD, export, realtime, cascade) |
+| [GUIDE.md#api-collection-bruno](GUIDE.md#api-collection-bruno) | Bruno collection in `bruno/` with every backend endpoint, environment and test |
+| [GUIDE.md#black-box-test-api](GUIDE.md#black-box-test-api) | `testing/scripts/blackbox_test.sh`: API-level acceptance tests for Tabel 4.21 |
+| [UAT.md](UAT.md) | Draft User Acceptance Test: participants, task sheet, SUS questionnaire, interview, where it goes in the thesis |
 
 ---
 
@@ -24,7 +27,7 @@
 
 **Backend API**: `http://localhost:8080/api`  
 **CMS Dashboard**: `http://localhost:5173`  
-**Web Viewer**: `http://localhost:3000`
+**Web Viewer**: `http://localhost:3001`
 
 ---
 
@@ -34,7 +37,7 @@ Whenever a code change affects any of the items below, the corresponding documen
 
 | Change Type | Update Required |
 |------------|----------------|
-| New API endpoint or changed endpoint signature | `PRD.md` (FR section) + `DATA_FLOW.md` |
+| New API endpoint or changed endpoint signature | `PRD.md` (FR section) + `DATA_FLOW.md` + `bruno/` collection |
 | New database model, column, or relationship | `ERD.md` |
 | New user-facing feature | `USER_STORIES.md` + `ACCEPTANCE_CRITERIA.md` |
 | New use case or changed workflow | `USE_CASES.md` |

@@ -10,8 +10,7 @@ skinparam ActivityStartColor #000000
 skinparam ActivityEndColor #000000
 skinparam ArrowColor #444444
 skinparam ArrowThickness 1.2
-skinparam NoteBackgroundColor #FFFDE7
-skinparam NoteBorderColor #AAAAAA
+skinparam ArrowFontSize 10
 skinparam BackgroundColor #FFFFFF
 skinparam shadowing false
 
@@ -19,49 +18,18 @@ title <size:13><b>Activity Diagram — Atur Pengaturan Sistem (UCS-08)</b></size
 
 start
 
-:Administrator membuka menu Settings di CMS;
-:Sistem membaca konfigurasi saat ini\ndari localStorage;
-:Formulir pengaturan ditampilkan dengan\nnilai konfigurasi terkini;
+:Administrator membuka menu Settings;
+:Sistem menampilkan halaman pengaturan;
+:Administrator mengubah preferensi sistem
+(penyedia peta, delay autosave, layout);
 
-if (Pilih pengaturan yang diubah?) then (Map Provider)
-  :Pilih penyedia peta dari daftar\n(OpenStreetMap / CartoDB / lainnya);
-  if (URL tile provider valid?) then (Ya)
-    :Simpan konfigurasi map provider ke localStorage;
-    :Sistem memuat ulang tile layer peta\ndengan URL baru;
-  else (Tidak)
-    :Tampilkan pesan error:\n"URL penyedia peta tidak valid";
-  endif
-else if (Pilih pengaturan yang diubah?) then (Dark Mode)
-  :Klik toggle Dark Mode;
-  :Sistem memeriksa tema saat ini;
-  if (Tema saat ini?) then (Light)
-    :Tambahkan class "dark" ke root elemen HTML;
-    :Ganti tile layer peta ke tema gelap;
-  else (Dark)
-    :Hapus class "dark" dari root elemen HTML;
-    :Ganti tile layer peta ke tema terang;
-  endif
-  :Simpan preferensi tema ke localStorage;
-else if (Pilih pengaturan yang diubah?) then (Autosave Delay)
-  :Atur nilai delay autosave (ms)\nmenggunakan slider atau input angka;
-  if (Nilai delay valid (100–5000 ms)?) then (Ya)
-    :Simpan nilai autosave delay ke localStorage;
-    :Debounce timer autosave diperbarui;
-  else (Tidak)
-    :Tampilkan pesan error:\n"Nilai delay tidak dalam rentang yang valid";
-  endif
-else (Compact Layout)
-  :Klik toggle Compact Layout;
-  :Tambah / hapus class "compact" dari antarmuka CMS;
-  :Simpan preferensi layout ke localStorage;
+if (Konfigurasi valid?) then (Ya)
+  :Sistem menyimpan konfigurasi;
+  :Sistem memperbarui tampilan CMS;
+else (Tidak)
+  :Sistem mempertahankan konfigurasi lama;
+  :Sistem menampilkan pesan kesalahan;
 endif
-
-:Perubahan diterapkan ke antarmuka secara langsung;
-note right
-  Semua pengaturan disimpan
-  di localStorage — tidak
-  memerlukan request ke backend
-end note
 
 stop
 @enduml

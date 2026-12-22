@@ -8,9 +8,9 @@ flowchart LR
         subgraph CMS["CMS Dashboard"]
             direction TB
             UC1(["Kelola Operator / Agency"])
-            UC2(["Kelola Rute"])
-            UC3(["Gambar Jalur Rute\n(Road-Snapping)"])
-            UC4(["Kelola Halte"])
+            UC2(["Kelola Halte"])
+            UC3(["Kelola Rute"])
+            UC4(["Gambar Jalur Rute\n(Road-Snapping)"])
             UC5(["Kelola Trip & Jadwal"])
             UC6(["Ekspor Bundle GTFS"])
             UC7(["Lihat Audit Log"])
@@ -19,12 +19,15 @@ flowchart LR
         subgraph WEB["Web Viewer Publik"]
             direction TB
             UC9(["Lihat Semua Rute di Peta"])
-            UC10(["Lihat Detail Rute"])
-            UC11(["Cari Rute & Halte"])
+            UC10(["Cari Rute & Halte"])
+            UC11(["Lihat Detail Rute"])
             UC12(["Lihat Posisi Kendaraan\nReal-Time"])
-            UC13(["Ganti Tema Tampilan"])
         end
     end
+
+    UC3 -.->|include| UC4
+    UC9 -.->|extend| UC11
+    UC10 -.->|extend| UC11
 
     PD --> UC1
     PD --> UC2
@@ -38,4 +41,3 @@ flowchart LR
     PP --> UC10
     PP --> UC11
     PP --> UC12
-    PP --> UC13

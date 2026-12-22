@@ -2,7 +2,7 @@
 
 **Project**: GTFS-Web  
 **Methodology**: Extreme Programming (XP)  
-**Last Updated**: 2026-05-26
+**Last Updated**: 2026-11-03
 
 Stories are sized in XP story points (1 = half day, 2 = one day, 3 = two days).
 
@@ -201,7 +201,7 @@ Stories are sized in XP story points (1 = half day, 2 = one day, 3 = two days).
 **I want to** switch between light and dark map themes,  
 **So that** the map is comfortable to read at night.  
 **Story Points**: 1  
-**Status**: Done
+**Status**: Removed (2026-11-03) — dark mode was taken out of the Web Viewer and the CMS; both always use the light theme.
 
 ---
 
@@ -216,7 +216,7 @@ Stories are sized in XP story points (1 = half day, 2 = one day, 3 = two days).
 
 ### US-26 — Application Settings
 **As an** Administrator,  
-**I want to** configure map tile provider, dark mode, and autosave delay from a settings page,  
+**I want to** configure map tile provider and autosave delay from a settings page,  
 **So that** I can adapt the platform to different deployment environments.  
 **Story Points**: 1  
 **Status**: Done

@@ -10,39 +10,38 @@ skinparam ActivityStartColor #000000
 skinparam ActivityEndColor #000000
 skinparam ArrowColor #444444
 skinparam ArrowThickness 1.2
-skinparam NoteBackgroundColor #FFFDE7
-skinparam NoteBorderColor #AAAAAA
+skinparam ArrowFontSize 10
 skinparam BackgroundColor #FFFFFF
 skinparam shadowing false
 
-title <size:13><b>Activity Diagram — Perhitungan Jadwal Kaskade</b></size>
+title <size:13><b>Activity Diagram — Kelola Trip & Jadwal: Perhitungan Jadwal Kaskade (UCS-05)</b></size>
 
 start
 
-:Penjadwal membuka halaman pengelolaan Trip;
-:Pilih trip yang akan dijadwalkan;
-:Ubah waktu tiba/berangkat pada Halte ke-N;
-:Hitung selisih waktu\ndelta = waktu_baru - waktu_lama;
-:Inisialisasi indeks iterasi i = N + 1;
+:Pengelola Data membuka menu Trip pada rute;
+:Sistem menampilkan daftar trip;
 
-while (i <= jumlah halte?) is (Ya)
-  :Ambil data Halte ke-i;
-  :waktu_tiba[i] = waktu_berangkat[i-1] + durasi_perjalanan[i];
-  :waktu_berangkat[i] = waktu_tiba[i] + durasi_berhenti[i];
-  :Perbarui state React untuk Halte ke-i;
-  :i = i + 1;
-endwhile (Tidak)
-
-:Semua waktu halte diperbarui di state;
-:Tampilkan waktu baru di antarmuka pengguna;
-
-if (Simpan perubahan?) then (Ya)
-  :Kirim PUT /api/trips/:id/stops\n{ stops: [...array lengkap] };
-  :Backend simpan dalam transaksi database;
-  :Catat ActivityLog: "Trip updated";
-  :Respons 200 — konfirmasi tersimpan;
-else (Tidak)
-endif
+switch (Pilih aksi?)
+case (Tambah Trip)
+  :Pengelola Data mengisi informasi trip;
+  :Pengelola Data menambahkan halte secara berurutan;
+  if (Data trip valid?) then (Ya)
+    :Sistem menyimpan data trip;
+    :Sistem memperbarui daftar trip;
+  else (Tidak)
+    :Sistem menampilkan pesan kesalahan;
+  endif
+case (Atur Jadwal)
+  :Pengelola Data memilih trip;
+  if (Trip memiliki halte?) then (Ya)
+    :Pengelola Data menetapkan waktu keberangkatan halte pertama;
+    :Sistem memperbarui waktu halte berikutnya secara kaskade;
+    :Pengelola Data menyesuaikan waktu halte bila perlu;
+    :Sistem menyimpan jadwal trip;
+  else (Tidak)
+    :Sistem menampilkan pesan agar halte ditambahkan terlebih dahulu;
+  endif
+endswitch
 
 stop
 @enduml

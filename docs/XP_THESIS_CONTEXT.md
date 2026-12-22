@@ -277,7 +277,7 @@ Extreme Programming dipilih karena karakteristik proyek ini sangat sesuai dengan
 | US-21 View Routes on Map | 2 | Done |
 | US-22 Focus Single Route | 2 | Done |
 | US-23 Search Stops/Routes | 2 | Done |
-| US-24 Toggle Dark Mode | 1 | Done |
+| US-24 Toggle Dark Mode | 1 | Done, lalu dihapus (2026-11-03) |
 | **Total R3** | **12** | |
 
 **Total Keseluruhan: 51 Poin — 27 User Stories**
@@ -409,7 +409,7 @@ Extreme Programming dipilih karena karakteristik proyek ini sangat sesuai dengan
 - Poll GTFS Realtime feed tiap 5 detik
 - Lerp (linear interpolation) animasi posisi kendaraan
 - Rotasi ikon sesuai bearing
-- Focus/filter rute, search, dark mode
+- Focus/filter rute, search, dark mode (dark mode kemudian dihapus pada 2026-11-03)
 
 **Deliverable**: Penumpang dapat melihat armada bergerak di peta publik.
 
@@ -692,7 +692,7 @@ Stories diukur dalam XP story points: **1 = ½ hari, 2 = 1 hari, 3 = 2 hari**.
 **Sebagai** Penumpang,  
 **Saya ingin** beralih antara tema peta terang dan gelap,  
 **Sehingga** peta nyaman dibaca di malam hari.  
-**Story Points**: 1 | **Status**: Done
+**Story Points**: 1 | **Status**: Dihapus (2026-11-03) — dark mode dihapus dari Web Viewer dan CMS; keduanya selalu memakai tema terang.
 
 ---
 
@@ -708,7 +708,7 @@ Stories diukur dalam XP story points: **1 = ½ hari, 2 = 1 hari, 3 = 2 hari**.
 
 #### US-26 — Pengaturan Aplikasi
 **Sebagai** Administrator,  
-**Saya ingin** mengonfigurasi penyedia tile peta, dark mode, dan delay autosave dari halaman settings,  
+**Saya ingin** mengonfigurasi penyedia tile peta dan delay autosave dari halaman settings,  
 **Sehingga** saya dapat menyesuaikan platform dengan lingkungan deployment berbeda.  
 **Story Points**: 1 | **Status**: Done
 
@@ -973,14 +973,9 @@ Setiap kriteria ditulis dalam format **Given/When/Then** dan merupakan gate bine
 
 ---
 
-### AC-24 — Toggle Dark Mode (US-24)
+### AC-24 — Toggle Dark Mode (US-24) — Dihapus
 
-**Given** Web Viewer atau CMS terbuka  
-**When** pengguna mengalihkan dark mode  
-**Then**:
-- Layer tile peta beralih ke varian gelap.
-- UI chrome (panel, teks) beralih ke skema warna gelap.
-- Preferensi dipertahankan di seluruh reload halaman.
+Dihapus pada 2026-11-03: dark mode tidak lagi ada di Web Viewer maupun CMS; keduanya selalu memakai tema terang. Tidak ada tombol tema, varian peta gelap, maupun setting `dark_mode`.
 
 ---
 
@@ -1014,7 +1009,7 @@ Setiap kriteria ditulis dalam format **Given/When/Then** dan merupakan gate bine
 - Ukuran font dasar adalah 11px atau kelas Tailwind text-xs/text-sm.
 - Sidebar tetap di 320px; tidak ada scrollbar horizontal.
 - Peta menempati sisa ruang horizontal.
-- Palet warna berbasis zinc (monokromatik), dengan dukungan dark mode.
+- Palet warna berbasis zinc (monokromatik).
 
 ---
 
@@ -1375,7 +1370,7 @@ Acceptance tests adalah pengujian biner (lulus/gagal) yang dijalankan terhadap s
 │   ┌─────────────────────────┐    ┌───────────────────────────────┐  │
 │   │    CMS Dashboard        │    │       Web Viewer              │  │
 │   │  React 19 + Tailwind    │    │   React 18 + Mantine UI       │  │
-│   │     Port 5173           │    │        Port 3000              │  │
+│   │     Port 5173           │    │        Port 3001              │  │
 │   └────────────┬────────────┘    └──────────────┬────────────────┘  │
 │                │ REST JSON (Axios)               │ REST JSON +       │
 │                │                                │ Protobuf (binary) │
@@ -1415,7 +1410,7 @@ Acceptance tests adalah pengujian biner (lulus/gagal) yang dijalankan terhadap s
 |---------|------|-----|
 | Backend API | 8080 | http://localhost:8080/api |
 | CMS Dashboard | 5173 | http://localhost:5173 |
-| Web Viewer | 3000 | http://localhost:3000 |
+| Web Viewer | 3001 | http://localhost:3001 |
 | PostgreSQL (local) | 5432 | — |
 | PostgreSQL (Docker) | 5433 | — |
 
@@ -1609,7 +1604,7 @@ Penyimpanan konfigurasi key-value.
 
 | Kolom | Tipe | Catatan |
 |-------|------|---------|
-| key | VARCHAR PK | Identifier setting (contoh: "dark_mode", "map_provider") |
+| key | VARCHAR PK | Identifier setting (contoh: "autosave_delay", "map_provider") |
 | value | TEXT | Nilai setting sebagai string |
 
 ---
@@ -1637,7 +1632,7 @@ Pengguna/Klien
      │
      ├─── CMS Dashboard (5173) ──► REST JSON ──►  Backend API (8080)
      │                                                     │
-     └─── Web Viewer (3000) ──► REST JSON ──►             │
+     └─── Web Viewer (3001) ──► REST JSON ──►             │
                             └─► Protobuf ──►              │
                                                           │
                                                    GORM ORM Layer
@@ -1880,7 +1875,7 @@ Pengguna klik "Export GTFS Bundle"
 
 #### Pengaturan Sistem (FR-32 – FR-34)
 - **FR-32**: Konfigurasi penyedia tile peta (OSM, satelit, dll.).
-- **FR-33**: Toggle dark mode.
+- **FR-33**: ~~Toggle dark mode.~~ Dihapus pada 2026-11-03; aplikasi hanya memakai tema terang.
 - **FR-34**: Konfigurasi delay autosave.
 
 #### Activity Log (FR-35 – FR-36)

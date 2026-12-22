@@ -3,7 +3,7 @@
 **Project**: GTFS-Web  
 **Database**: PostgreSQL 15  
 **ORM**: GORM (Go)  
-**Last Updated**: 2026-05-26
+**Last Updated**: 2026-11-03
 
 ---
 
@@ -189,7 +189,7 @@ Key-value configuration store.
 
 | Column | Type | Notes |
 |--------|------|-------|
-| key | VARCHAR PK | Setting identifier (e.g. "dark_mode", "map_provider") |
+| key | VARCHAR PK | Setting identifier (e.g. "autosave_delay", "map_provider") |
 | value | TEXT | Setting value as string |
 
 ---

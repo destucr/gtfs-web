@@ -10,8 +10,7 @@ skinparam ActivityStartColor #000000
 skinparam ActivityEndColor #000000
 skinparam ArrowColor #444444
 skinparam ArrowThickness 1.2
-skinparam NoteBackgroundColor #FFFDE7
-skinparam NoteBorderColor #AAAAAA
+skinparam ArrowFontSize 10
 skinparam BackgroundColor #FFFFFF
 skinparam shadowing false
 
@@ -19,33 +18,16 @@ title <size:13><b>Activity Diagram — Lihat Posisi Kendaraan Real-Time (UCS-12)
 
 start
 
-fork
-  group Simulation Engine (Go Goroutine)
-    while (Siklus berjalan?) is (Ya)
-      :Tunggu 60 detik;
-      :SELECT trips + shape_points\nuntuk trip aktif dari PostgreSQL;
-      :Interpolasi posisi tiap kendaraan\nberdasarkan waktu dalam siklus;
-      :Hitung bearing (sudut arah)\nberdasarkan segmen jalur saat ini;
-      :Perbarui posisi & bearing\ndi in-memory vehicle state;
-    endwhile (Dihentikan)
-  end group
-fork again
-  group Web Viewer (Penumpang)
-    :Penumpang membuka Web Viewer;
-    :Sistem memuat peta dan polyline rute;
-    while (Tab browser terbuka?) is (Ya)
-      :Tunggu 5 detik;
-      :Kirim GET /api/realtime/vehicles ke backend;
-      :Backend membaca posisi kendaraan\ndari in-memory state;
-      :Backend membangun FeedMessage (protobuf)\nsesuai GTFS Realtime 2.0;
-      :Respons binary protobuf diterima;
-      :Decode protobuf menggunakan protobufjs;
-      :Bandingkan posisi baru dengan posisi lama,\nhitung vektor interpolasi;
-      :Animasi ikon bus menggunakan\nlerp interpolation per frame;
-      :Rotasi ikon bus ke sudut bearing;
-    endwhile (Tab ditutup)
-  end group
-end fork
+:Penumpang membuka Web Viewer;
+
+if (Feed kendaraan tersedia?) then (Ya)
+  :Sistem menampilkan posisi kendaraan pada peta;
+  :Sistem memperbarui posisi secara berkala;
+  :Sistem menggerakkan ikon kendaraan sesuai arah;
+else (Tidak)
+  :Sistem menampilkan posisi terakhir kendaraan;
+  :Sistem menampilkan notifikasi feed tidak tersedia;
+endif
 
 stop
 @enduml

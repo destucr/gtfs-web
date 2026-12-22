@@ -10,8 +10,7 @@ skinparam ActivityStartColor #000000
 skinparam ActivityEndColor #000000
 skinparam ArrowColor #444444
 skinparam ArrowThickness 1.2
-skinparam NoteBackgroundColor #FFFDE7
-skinparam NoteBorderColor #AAAAAA
+skinparam ArrowFontSize 10
 skinparam BackgroundColor #FFFFFF
 skinparam shadowing false
 
@@ -19,42 +18,30 @@ title <size:13><b>Activity Diagram — Kelola Halte (UCS-02)</b></size>
 
 start
 
-:Pengelola Data membuka menu Stops di CMS;
-:Sistem menampilkan peta beserta daftar halte yang ada;
+:Pengelola Data membuka menu Halte;
+:Sistem menampilkan peta dan daftar halte;
 
-if (Pilih aksi?) then (Tambah)
-  :Klik tombol "Tambah Halte";
-  :Klik titik lokasi pada peta;
-  :Sistem otomatis mengisi koordinat\n(latitude, longitude) dari klik peta;
-  note right
-    Koordinat diambil dari
-    event click Leaflet Map
-  end note
-  :Pengelola mengisi nama halte;
-  if (Nama halte valid dan tidak kosong?) then (Ya)
-    :Kirim POST /api/stops\n{ name, lat, lon };
-    :Backend INSERT ke tabel stops;
-    :Backend INSERT ke activity_logs\n"Created Stop: [nama]";
-    :Respons 201 — halte baru tersimpan;
-    :Marker halte baru muncul di peta;
+switch (Pilih aksi?)
+case (Tambah)
+  :Pengelola Data mengklik lokasi halte pada peta;
+  :Sistem mengisi koordinat secara otomatis;
+  :Pengelola Data mengisi nama halte;
+  if (Data halte valid?) then (Ya)
+    :Sistem menyimpan data halte;
+    :Sistem memperbarui peta dan daftar halte;
   else (Tidak)
-    :Tampilkan pesan error:\n"Nama halte tidak boleh kosong";
+    :Sistem menampilkan pesan kesalahan;
   endif
-else (Ubah)
-  :Pilih halte dari daftar atau klik marker di peta;
-  :Sistem membuka panel edit dengan data halte saat ini;
-  if (Pilih metode edit?) then (Ubah Nama)
-    :Pengelola mengedit nama halte;
-  else (Geser Marker)
-    :Pengelola drag marker halte ke lokasi baru;
-    :Sistem memperbarui koordinat di formulir;
+case (Ubah)
+  :Pengelola Data memilih halte pada peta atau daftar;
+  :Pengelola Data mengubah nama atau posisi halte;
+  if (Data halte valid?) then (Ya)
+    :Sistem memperbarui data halte;
+    :Sistem memperbarui peta dan daftar halte;
+  else (Tidak)
+    :Sistem menampilkan pesan kesalahan;
   endif
-  :Kirim PUT /api/stops/{id}\n{ name, lat, lon };
-  :Backend UPDATE tabel stops;
-  :Backend INSERT ke activity_logs\n"Updated Stop: [nama]";
-  :Respons 200 — data halte diperbarui;
-  :Marker dan daftar halte diperbarui di peta;
-endif
+endswitch
 
 stop
 @enduml

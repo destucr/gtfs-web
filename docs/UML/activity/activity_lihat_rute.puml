@@ -10,8 +10,7 @@ skinparam ActivityStartColor #000000
 skinparam ActivityEndColor #000000
 skinparam ArrowColor #444444
 skinparam ArrowThickness 1.2
-skinparam NoteBackgroundColor #FFFDE7
-skinparam NoteBorderColor #AAAAAA
+skinparam ArrowFontSize 10
 skinparam BackgroundColor #FFFFFF
 skinparam shadowing false
 
@@ -19,36 +18,20 @@ title <size:13><b>Activity Diagram — Lihat Semua Rute di Peta (UCS-09)</b></si
 
 start
 
-:Penumpang membuka URL Web Viewer di browser;
-:Sistem memuat antarmuka peta Leaflet;
-:Kirim GET /api/routes ke backend;
-:Backend SELECT routes beserta shape_points;
-:Respons 200 — daftar rute dengan data geometri;
-:Render polyline setiap rute di peta\nmenggunakan warna rute masing-masing;
-note right
-  Setiap polyline diberi
-  warna sesuai field color
-  pada tabel routes
-end note
+:Penumpang membuka Web Viewer;
+:Sistem memuat peta;
 
-if (Penumpang mengklik rute di peta?) then (Ya)
-  :Sorot polyline rute yang dipilih;
-  :Redup (fade) polyline rute lain;
-  :Extend ke UCS-11 — Lihat Detail Rute;
+if (Rute tersedia?) then (Ya)
+  :Sistem menampilkan semua rute aktif pada peta;
+  if (Penumpang memilih rute?) then (Ya)
+    :Sistem menyorot rute terpilih;
+    :Sistem memudarkan rute lainnya;
+    :Sistem menampilkan detail rute;
+  else (Tidak)
+  endif
 else (Tidak)
-endif
-
-if (Penumpang ingin fokus pada satu rute?) then (Ya)
-  :Klik ikon fokus atau toggle pada panel rute;
-  :Semua rute lain disembunyikan dari peta;
-  :Peta menyesuaikan zoom ke batas polyline rute;
-else (Tidak)
-endif
-
-if (Penumpang mengklik rute yang difokus untuk melepas?) then (Ya)
-  :Tampilkan kembali semua rute di peta;
-  :Kembalikan zoom ke posisi semula;
-else (Tidak)
+  :Sistem menampilkan peta kosong
+dan pesan "Belum ada rute aktif";
 endif
 
 stop

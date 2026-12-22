@@ -2,7 +2,7 @@
 
 **Project**: GTFS-Web  
 **Methodology**: Extreme Programming (XP)  
-**Last Updated**: 2026-05-26
+**Last Updated**: 2026-11-03
 
 Use cases describe end-to-end workflows. Each maps to one or more User Stories.
 
@@ -77,11 +77,6 @@ All 8 stop times are updated in under 1 second with zero manual arithmetic.
 ### Outcome
 Passenger knows which bus to take and can track its approach in real time.
 
-### Alternative Flow — Night Use
-1. Passenger taps the dark mode toggle (moon icon).
-2. Map tiles switch to a dark variant; panel background darkens.
-3. Experience is comfortable in low-light conditions.
-
 ---
 
 ## UC-04: Export and Validate GTFS Data
@@ -134,10 +129,9 @@ Administrator confirms that all expected changes were made and can identify any 
 ### Main Flow
 1. Administrator navigates to **Settings** in the CMS.
 2. Changes **Map Tile Provider** from OSM to a satellite URL.
-3. Changes **Dark Mode** to enabled by default.
-4. Sets **Autosave Delay** to 2000 ms.
-5. Saves settings.
-6. All connected CMS clients update to the new tile layer within 10 seconds (polling interval).
+3. Sets **Autosave Delay** to 2000 ms.
+4. Saves settings.
+5. All connected CMS clients update to the new tile layer within 10 seconds (polling interval).
 
 ### Outcome
 The map switches to satellite view across all active browser sessions.

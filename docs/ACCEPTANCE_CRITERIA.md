@@ -2,7 +2,7 @@
 
 **Project**: GTFS-Web  
 **Methodology**: Extreme Programming (XP)  
-**Last Updated**: 2026-05-26
+**Last Updated**: 2026-11-03
 
 Each section maps to a User Story in `USER_STORIES.md`. Criteria are written as testable conditions using Given/When/Then format.
 
@@ -252,14 +252,9 @@ Each section maps to a User Story in `USER_STORIES.md`. Criteria are written as 
 
 ---
 
-## AC-24 — Toggle Dark Mode (US-24)
+## AC-24 — Toggle Dark Mode (US-24) — Removed
 
-**Given** the Web Viewer or CMS is open  
-**When** the user toggles dark mode  
-**Then**  
-- The map tile layer switches to a dark variant.  
-- UI chrome (panels, text) switches to a dark color scheme.  
-- The preference is persisted across page reloads.
+Removed on 2026-11-03: dark mode no longer exists in the Web Viewer or the CMS. Both always use the light theme. There is no theme toggle, no dark map variant, and no `dark_mode` setting.
 
 ---
 
@@ -293,4 +288,4 @@ Each section maps to a User Story in `USER_STORIES.md`. Criteria are written as 
 - Base font size is 11px or text-xs/text-sm Tailwind classes.  
 - The sidebar is fixed at 320px; no horizontal scrollbar appears.  
 - The map occupies the remaining horizontal space.  
-- Color palette is zinc-based (monochromatic), with dark mode support.
+- Color palette is zinc-based (monochromatic).

@@ -6,7 +6,7 @@ GTFS-Web is a full-stack transit data management platform built as a final thesi
 
 - `backend/` — Go 1.24 + Gin + GORM + PostgreSQL 15
 - `frontend/cms/` — React 19 + TypeScript + Vite + Tailwind CSS v4 (CMS Dashboard, port 5173)
-- `frontend/web/` — React 18 + TypeScript + Vite + Mantine UI (Public Web Viewer, port 3000)
+- `frontend/web/` — React 18 + TypeScript + Vite + Mantine UI (Public Web Viewer, port 3001)
 - `docs/` — Living documentation (see below)
 
 ---
@@ -19,7 +19,7 @@ Use the table below to determine which documents to update:
 
 | What Changed | Document(s) to Update |
 |-------------|----------------------|
-| New or modified API endpoint | `docs/PRD.md` (Functional Requirements) + `docs/DATA_FLOW.md` |
+| New or modified API endpoint | `docs/PRD.md` (Functional Requirements) + `docs/DATA_FLOW.md` + `bruno/` collection |
 | New or changed database model, column, or relationship | `docs/ERD.md` |
 | New user-facing feature or changed feature behavior | `docs/USER_STORIES.md` + `docs/ACCEPTANCE_CRITERIA.md` |
 | New or changed end-to-end workflow | `docs/USE_CASES.md` |

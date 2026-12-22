@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GTFS-Web CLI — Panduan Perintah</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --card: #ffffff;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #e4e4e7;
+      --code-bg: #f4f4f5;
+      --accent: #18181b;
+      --ok: #166534;
+      --warn: #92400e;
+      --danger: #991b1b;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 28px; }
+    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    h1 { font-size: 30px; line-height: 1.15; margin: 8px 0 10px; letter-spacing: -.02em; }
+    h2 { font-size: 18px; margin: 34px 0 12px; letter-spacing: -.01em; }
+    h3 { font-size: 13px; margin: 22px 0 8px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+    p { margin: 0 0 12px; color: var(--muted); }
+    a { color: var(--text); }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    code { background: var(--code-bg); border: 1px solid var(--border); border-radius: 5px; padding: 1px 5px; font-size: 12.5px; }
+    code.copyable { cursor: pointer; }
+    code.copyable:hover { border-color: #a1a1aa; }
+    code.copied { background: #dcfce7; border-color: #86efac; }
+    pre { background: #18181b; color: #fafafa; border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 10px 0 14px; font-size: 12.5px; line-height: 1.6; }
+    pre code { background: transparent; border: 0; padding: 0; color: inherit; font-size: inherit; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+    .card h3 { margin-top: 0; }
+    .card p:last-child { margin-bottom: 0; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin: 10px 0 16px; }
+    th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { background: #f4f4f5; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+    tr:last-child td { border-bottom: 0; }
+    td:first-child { white-space: nowrap; }
+    .cmd-cell { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .cmd-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      cursor: pointer;
+    }
+    .btn:hover:not(:disabled) { background: var(--code-bg); border-color: #a1a1aa; }
+    .btn:disabled { opacity: .45; cursor: not-allowed; }
+    .btn-sm { padding: 2px 7px; font-size: 11px; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: #27272a; border-color: #27272a; }
+    .btn-copy.copied { background: #dcfce7; border-color: #86efac; color: var(--ok); }
+    .btn-danger { color: var(--danger); }
+    .raw-cmd { margin-top: 5px; color: var(--muted); font-size: 12px; }
+    .raw-cmd span { font-weight: 600; }
+    .raw-cmd code { background: transparent; border: 0; padding: 0; color: var(--muted); }
+    .muted { color: var(--muted); }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); font-size: 11px; color: var(--muted); margin-right: 6px; }
+    .ok { color: var(--ok); }
+    .warn { color: var(--warn); }
+    .error { color: var(--danger); }
+    .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .steps li { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px 12px 46px; position: relative; }
+    .steps li::before { counter-increment: step; content: counter(step); position: absolute; left: 14px; top: 12px; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+    .steps strong { display: block; margin-bottom: 2px; }
+    .steps span { color: var(--muted); font-size: 13px; }
+    .note { border-left: 3px solid var(--accent); background: var(--card); border-radius: 0 8px 8px 0; padding: 10px 14px; color: var(--muted); margin: 12px 0; }
+    .terminal-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 12px 0 8px; }
+    .terminal-head #run-status { flex: 1 1 220px; font-size: 12.5px; }
+    .terminal {
+      background: #18181b;
+      color: #e4e4e7;
+      border-radius: 10px;
+      border: 1px solid #27272a;
+      padding: 14px 16px;
+      margin: 0 0 14px;
+      min-height: 130px;
+      max-height: 360px;
+      overflow: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">GTFS-Web Developer CLI</div>
+      <h1>Panduan perintah <code>gtfs</code></h1>
+      <p>Halaman ini menjelaskan fungsi setiap perintah <code>gtfs</code>: cara menjalankan server, membuka CMS &amp; Web Viewer, melakukan seeding, serta menjalankan load test dan stress test.</p>
+      <p class="muted">
+        <span class="pill">Backend :8080</span>
+        <span class="pill">CMS :5173</span>
+        <span class="pill">Web Viewer :3001</span>
+        <span class="pill">PostgreSQL :5433</span>
+      </p>
+    </header>
+
+    <h2>Alur cepat</h2>
+    <ol class="steps">
+      <li><strong>Jalankan database + backend</strong><span><code>gtfs start</code> — menyalakan PostgreSQL dan backend Go lewat Docker Compose.</span></li>
+      <li><strong>(Opsional) Isi data contoh</strong><span><code>gtfs seed</code> — memuat data Purbalingga ke PostgreSQL Docker.</span></li>
+      <li><strong>Buka antarmuka web</strong><span><code>gtfs web</code> untuk Web Viewer publik, atau <code>gtfs cms</code> untuk CMS Dashboard.</span></li>
+      <li><strong>Uji performa API</strong><span><code>gtfs loadtest</code> atau <code>gtfs stress</code> — backend harus sudah berjalan.</span></li>
+    </ol>
+
+    <h2>Terminal lokal</h2>
+    <p>Halaman ini dilayani oleh <code>gtfs info</code>. Setiap perintah punya tombol <strong>Copy</strong> untuk disalin ke terminal. Tombol <strong>Run</strong> menjalankan perintah yang sama di terminal melalui server lokal (hanya perintah yang diizinkan) dan menampilkan outputnya di bawah.</p>
+    <div class="terminal-head">
+      <span id="run-status" class="muted">Belum ada perintah dijalankan.</span>
+      <button id="stop-run" class="btn btn-danger" type="button" disabled>Stop</button>
+      <button id="clear-output" class="btn" type="button">Bersihkan</button>
+    </div>
+    <pre id="terminal" class="terminal" aria-live="polite">Pilih perintah lalu klik Run, atau klik Copy untuk menjalankan manual di terminal.</pre>
+
+    <h2>Raw command terminal</h2>
+    <p>Semua perintah mentah di bawah ini dijalankan dari root project. Jika terminal sedang berada di folder lain, masuk dulu ke folder project:</p>
+    <pre><code>cd ~/Projects/GTFS-Web</code></pre>
+    <table>
+      <thead><tr><th>Perintah gtfs</th><th>Raw command untuk terminal</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>gtfs start</code></td>
+          <td><div class="cmd-cell"><code>docker compose up -d postgres backend</code><button class="btn btn-sm btn-copy" type="button" data-copy="docker compose up -d postgres backend">Copy</button></div></td>
+        </tr>
+        <tr>
+          <td><code>gtfs start --local</code></td>
+          <td><div class="cmd-cell"><code>cd backend &amp;&amp; go run main.go</code><button class="btn btn-sm btn-copy" type="button" data-copy="cd backend && go run main.go">Copy</button></div></td>
+        </tr>
+        <tr>
+          <td><code>gtfs stop</code></td>
+          <td><div class="cmd-cell"><code>docker compose stop</code><button class="btn btn-sm btn-copy" type="button" data-copy="docker compose stop">Copy</button></div></td>
+        </tr>
+        <tr>
+          <td><code>gtfs status</code></td>
+          <td><div class="cmd-cell"><code>curl -fsS http://localhost:8080/api/agencies &amp;&amp; docker compose ps &amp;&amp; lsof -nP -iTCP:8080 -iTCP:5173 -iTCP:3001 -iTCP:5433 -sTCP:LISTEN</code><button class="btn btn-sm btn-copy" type="button" data-copy="curl -fsS http://localhost:8080/api/agencies &amp;&amp; docker compose ps &amp;&amp; lsof -nP -iTCP:8080 -iTCP:5173 -iTCP:3001 -iTCP:5433 -sTCP:LISTEN">Copy</button></div></td>
+        </tr>
+        <tr>
+          <td><code>gtfs web</code></td>
+          <td><div class="cmd-cell"><code>npm --prefix frontend/web run dev</code><button class="btn btn-sm btn-copy" type="button" data-copy="npm --prefix frontend/web run dev">Copy</button></div></td>
+        </tr>
+        <tr>
+          <td><code>gtfs cms</code></td>
+          <td><div class="cmd-cell"><code>npm --prefix frontend/cms run dev</code><button class="btn btn-sm btn-copy" type="button" data-copy="npm --prefix frontend/cms run dev">Copy</button></div></td>
+        </tr>
+        <tr>
+          <td><code>gtfs dev</code></td>
+          <td><div class="cmd-cell"><code>npm run dev</code><button class="btn btn-sm btn-copy" type="button" data-copy="npm run dev">Copy</button></div></td>
+        </tr>
+        <tr>
+          <td><code>gtfs seed</code></td>
+          <td><div class="cmd-cell"><code>docker exec -i gtfs_postgres psql -U user -d gtfs_db &lt; backend/seed_purbalingga.sql</code><button class="btn btn-sm btn-copy" type="button" data-copy="docker exec -i gtfs_postgres psql -U user -d gtfs_db < backend/seed_purbalingga.sql">Copy</button></div></td>
+        </tr>
+        <tr>
+          <td><code>gtfs loadtest</code></td>
+          <td><div class="cmd-cell"><code>k6 run testing/scripts/load_test.js</code><button class="btn btn-sm btn-copy" type="button" data-copy="k6 run testing/scripts/load_test.js">Copy</button></div></td>
+        </tr>
+        <tr>
+          <td><code>gtfs stress</code></td>
+          <td><div class="cmd-cell"><code>k6 run testing/scripts/stress_test.js</code><button class="btn btn-sm btn-copy" type="button" data-copy="k6 run testing/scripts/stress_test.js">Copy</button></div></td>
+        </tr>
+        <tr>
+          <td><code>gtfs info</code></td>
+          <td><div class="cmd-cell"><code>python3 scripts/gtfs_info_server.py 4040</code><button class="btn btn-sm btn-copy" type="button" data-copy="python3 scripts/gtfs_info_server.py 4040">Copy</button></div></td>
+        </tr>
+        <tr>
+          <td><code>gtfs guide</code></td>
+          <td><div class="cmd-cell"><code>scripts/gtfs guide</code><button class="btn btn-sm btn-copy" type="button" data-copy="scripts/gtfs guide">Copy</button></div></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Referensi perintah</h2>
+    <table>
+      <thead>
+        <tr><th>Perintah</th><th>Artinya</th><th>Detail</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div class="cmd-cell">
+              <code>gtfs start</code>
+              <button class="btn btn-sm btn-copy" type="button" data-copy="gtfs start">Copy</button>
+              <button class="btn btn-sm btn-primary" type="button" data-run="start">Run</button>
+            </div>
+          </td>
+          <td>Menyalakan <strong>PostgreSQL + backend API</strong>.</td>
+          <td>
+            Menjalankan <code>docker compose up -d postgres backend</code>, lalu menunggu <code>http://localhost:8080/api</code> siap. Tambahkan <code>--build</code> untuk rebuild image backend.
+            <div class="raw-cmd"><span>Raw:</span> <code>docker compose up -d postgres backend</code></div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="cmd-cell">
+              <code>gtfs start --local</code>
+              <button class="btn btn-sm btn-copy" type="button" data-copy="gtfs start --local">Copy</button>
+              <button class="btn btn-sm btn-primary" type="button" data-run="start-local">Run</button>
+            </div>
+          </td>
+          <td>Menjalankan backend <strong>tanpa Docker</strong>.</td>
+          <td>
+            Menjalankan <code>go run main.go</code> di folder <code>backend/</code>; butuh PostgreSQL lokal dan Go terpasang.
+            <div class="raw-cmd"><span>Raw:</span> <code>cd backend && go run main.go</code></div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="cmd-cell">
+              <code>gtfs stop</code>
+              <button class="btn btn-sm btn-copy" type="button" data-copy="gtfs stop">Copy</button>
+              <button class="btn btn-sm btn-primary" type="button" data-run="stop">Run</button>
+            </div>
+          </td>
+          <td>Menghentikan container GTFS-Web.</td>
+          <td>
+            Menjalankan <code>docker compose stop</code>; data PostgreSQL tetap tersimpan di volume Docker.
+            <div class="raw-cmd"><span>Raw:</span> <code>docker compose stop</code></div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="cmd-cell">
+              <code>gtfs status</code>
+              <button class="btn btn-sm btn-copy" type="button" data-copy="gtfs status">Copy</button>
+              <button class="btn btn-sm btn-primary" type="button" data-run="status">Run</button>
+            </div>
+          </td>
+          <td>Mengecek status layanan.</td>
+          <td>
+            Memeriksa health backend, daftar container Compose, dan port yang sedang listen.
+            <div class="raw-cmd"><span>Raw:</span> <code>curl -fsS http://localhost:8080/api/agencies &amp;&amp; docker compose ps &amp;&amp; lsof -nP -iTCP:8080 -iTCP:5173 -iTCP:3001 -iTCP:5433 -sTCP:LISTEN</code></div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="cmd-cell">
+              <code>gtfs web</code>
+              <button class="btn btn-sm btn-copy" type="button" data-copy="gtfs web">Copy</button>
+              <button class="btn btn-sm btn-primary" type="button" data-run="web">Run</button>
+            </div>
+          </td>
+          <td>Menjalankan <strong>Web Viewer publik</strong>.</td>
+          <td>
+            Menjalankan Vite dev server di <code>http://localhost:3001</code>. Jika <code>node_modules</code> belum ada, dependency dipasang dulu.
+            <div class="raw-cmd"><span>Raw:</span> <code>npm --prefix frontend/web run dev</code></div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="cmd-cell">
+              <code>gtfs cms</code>
+              <button class="btn btn-sm btn-copy" type="button" data-copy="gtfs cms">Copy</button>
+              <button class="btn btn-sm btn-primary" type="button" data-run="cms">Run</button>
+            </div>
+          </td>
+          <td>Menjalankan <strong>CMS Dashboard</strong>.</td>
+          <td>
+            Menjalankan Vite dev server di <code>http://localhost:5173</code> untuk mengelola operator, halte, rute, trip, dan jadwal.
+            <div class="raw-cmd"><span>Raw:</span> <code>npm --prefix frontend/cms run dev</code></div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="cmd-cell">
+              <code>gtfs dev</code>
+              <button class="btn btn-sm btn-copy" type="button" data-copy="gtfs dev">Copy</button>
+              <button class="btn btn-sm btn-primary" type="button" data-run="dev">Run</button>
+            </div>
+          </td>
+          <td>Menjalankan CMS + Web Viewer sekaligus.</td>
+          <td>
+            Menjalankan <code>npm run dev</code> dari root project.
+            <div class="raw-cmd"><span>Raw:</span> <code>npm run dev</code></div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="cmd-cell">
+              <code>gtfs seed</code>
+              <button class="btn btn-sm btn-copy" type="button" data-copy="gtfs seed">Copy</button>
+              <button class="btn btn-sm btn-primary" type="button" data-run="seed">Run</button>
+            </div>
+          </td>
+          <td>Mengisi database dengan data contoh.</td>
+          <td>
+            Memuat <code>backend/seed_purbalingga.sql</code> ke container <code>gtfs_postgres</code>. Container harus sudah berjalan.
+            <div class="raw-cmd"><span>Raw:</span> <code>docker exec -i gtfs_postgres psql -U user -d gtfs_db &lt; backend/seed_purbalingga.sql</code></div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="cmd-cell">
+              <code>gtfs loadtest</code>
+              <button class="btn btn-sm btn-copy" type="button" data-copy="gtfs loadtest">Copy</button>
+              <button class="btn btn-sm btn-primary" type="button" data-run="loadtest">Run</button>
+            </div>
+          </td>
+          <td>Menjalankan <strong>load test</strong> dengan k6.</td>
+          <td>
+            Mensimulasikan hingga 50 pengguna virtual selama 3 menit ke endpoint rute, ekspor GTFS, dan realtime feed.
+            <div class="raw-cmd"><span>Raw:</span> <code>k6 run testing/scripts/load_test.js</code></div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="cmd-cell">
+              <code>gtfs stress</code>
+              <button class="btn btn-sm btn-copy" type="button" data-copy="gtfs stress">Copy</button>
+              <button class="btn btn-sm btn-primary" type="button" data-run="stress">Run</button>
+            </div>
+          </td>
+          <td>Menjalankan <strong>stress test</strong> dengan k6.</td>
+          <td>
+            Menaikkan beban 25 → 200 pengguna virtual dalam 7 fase untuk mencari batas kapasitas sistem.
+            <div class="raw-cmd"><span>Raw:</span> <code>k6 run testing/scripts/stress_test.js</code></div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="cmd-cell">
+              <code>gtfs info</code>
+              <button class="btn btn-sm btn-copy" type="button" data-copy="gtfs info">Copy</button>
+            </div>
+          </td>
+          <td>Membuka halaman panduan ini.</td>
+          <td>
+            Menyalakan server lokal dan membuka halaman ini di browser. Opsi: <code>--port 4040</code>, <code>--no-open</code>.
+            <div class="raw-cmd"><span>Raw:</span> <code>python3 scripts/gtfs_info_server.py 4040</code></div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="cmd-cell">
+              <code>gtfs guide</code>
+              <button class="btn btn-sm btn-copy" type="button" data-copy="gtfs guide">Copy</button>
+            </div>
+          </td>
+          <td>Menampilkan ringkasan perintah di terminal.</td>
+          <td>
+            Alias: <code>gtfs help</code>.
+            <div class="raw-cmd"><span>Raw:</span> <code>scripts/gtfs guide</code></div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Load test vs stress test</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Load test — <code>gtfs loadtest</code></h3>
+        <div class="cmd-actions">
+          <button class="btn btn-sm btn-copy" type="button" data-copy="gtfs loadtest">Copy</button>
+          <button class="btn btn-sm btn-primary" type="button" data-run="loadtest">Run</button>
+        </div>
+        <p>Mengukur apakah sistem mampu menangani trafik <strong>sesuai ekspektasi</strong> tanpa error.</p>
+        <p><strong>Profil beban:</strong> 10 → 25 → 50 → 0 VU selama 3 menit.</p>
+        <p><strong>Endpoint:</strong> <code>GET /api/routes</code>, <code>GET /api/export/gtfs</code>, <code>GET /api/realtime/vehicles</code>.</p>
+        <p><strong>Batas lulus:</strong> p95 &lt; 2.000 ms dan error rate &lt; 1%.</p>
+        <p class="muted">Script: <code>testing/scripts/load_test.js</code></p>
+        <div class="raw-cmd"><span>Raw:</span> <code>k6 run testing/scripts/load_test.js</code></div>
+      </div>
+      <div class="card">
+        <h3>Stress test — <code>gtfs stress</code></h3>
+        <div class="cmd-actions">
+          <button class="btn btn-sm btn-copy" type="button" data-copy="gtfs stress">Copy</button>
+          <button class="btn btn-sm btn-primary" type="button" data-run="stress">Run</button>
+        </div>
+        <p>Mencari <strong>batas maksimum</strong> pengguna bersamaan sebelum performa turun atau sistem gagal.</p>
+        <p><strong>Profil beban:</strong> 25 → 50 → 75 → 100 → 150 → 200 → 0 VU, 7 fase masing-masing 30 detik.</p>
+        <p><strong>Endpoint:</strong> <code>GET /api/routes</code>, <code>GET /api/realtime/vehicles</code>.</p>
+        <p><strong>Batas lulus:</strong> p95 &lt; 5.000 ms dan error rate &lt; 10%.</p>
+        <p class="muted">Script: <code>testing/scripts/stress_test.js</code></p>
+        <div class="raw-cmd"><span>Raw:</span> <code>k6 run testing/scripts/stress_test.js</code></div>
+      </div>
+    </div>
+
+    <h3>Istilah yang dipakai</h3>
+    <table>
+      <thead><tr><th>Istilah</th><th>Penjelasan</th></tr></thead>
+      <tbody>
+        <tr><td><strong>VU</strong></td><td><em>Virtual User</em> — pengguna simulasi yang dibuat k6. 50 VU berarti 50 pengguna berjalan bersamaan.</td></tr>
+        <tr><td><strong>p95</strong></td><td>Persentil ke-95: 95% request selesai dalam waktu tersebut atau lebih cepat.</td></tr>
+        <tr><td><strong>Error rate</strong></td><td>Persentase request yang gagal (status tidak 200 / error koneksi).</td></tr>
+        <tr><td><strong>Threshold</strong></td><td>Batas lulus/gagal yang ditetapkan di script k6; hasil test ditandai lulus jika semua threshold terpenuhi.</td></tr>
+        <tr><td><strong>Ramp-up</strong></td><td>Peningkatan jumlah VU secara bertahap sampai beban target, lalu diturunkan kembali ke 0.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>File GTFS dan aturan penting</h2>
+    <p>Bundle <code>gtfs_export.zip</code> yang dihasilkan CMS/backend berisi berkas CSV standar GTFS Static. Berikut arti tiap berkas dan aturan utama yang diperiksa validator.</p>
+    <table>
+      <thead><tr><th>Berkas</th><th>Isi</th><th>Kolom / ID penting</th></tr></thead>
+      <tbody>
+        <tr><td><code>agency.txt</code></td><td>Identitas operator/agensi angkutan umum: nama, URL, dan zona waktu.</td><td><code>agency_id</code>, <code>agency_name</code>, <code>agency_url</code>, <code>agency_timezone</code></td></tr>
+        <tr><td><code>stops.txt</code></td><td>Daftar halte beserta koordinat geografisnya.</td><td><code>stop_id</code>, <code>stop_name</code>, <code>stop_lat</code>, <code>stop_lon</code></td></tr>
+        <tr><td><code>routes.txt</code></td><td>Daftar rute yang melayani penumpang: nama, tipe, dan warna.</td><td><code>route_id</code>, <code>agency_id</code>, <code>route_short_name</code>, <code>route_long_name</code>, <code>route_type</code></td></tr>
+        <tr><td><code>trips.txt</code></td><td>Perjalanan (trip) untuk setiap rute dan hari layanan.</td><td><code>trip_id</code>, <code>route_id</code>, <code>service_id</code>, <code>shape_id</code></td></tr>
+        <tr><td><code>stop_times.txt</code></td><td>Jadwal kedatangan/keberangkatan tiap halte dalam sebuah trip.</td><td><code>trip_id</code>, <code>stop_id</code>, <code>arrival_time</code>, <code>departure_time</code>, <code>stop_sequence</code></td></tr>
+        <tr><td><code>shapes.txt</code></td><td>Titik-titik koordinat yang membentuk geometri jalur rute (polyline).</td><td><code>shape_id</code>, <code>shape_pt_lat</code>, <code>shape_pt_lon</code>, <code>shape_pt_sequence</code></td></tr>
+        <tr><td><code>calendar.txt</code></td><td>Hari operasi layanan dan rentang tanggal berlakunya.</td><td><code>service_id</code>, hari <code>monday</code>–<code>sunday</code>, <code>start_date</code>, <code>end_date</code></td></tr>
+      </tbody>
+    </table>
+
+    <h3>Aturan GTFS yang diperiksa validator</h3>
+    <table>
+      <thead><tr><th>Aturan</th><th>Artinya</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Berkas wajib</strong></td><td><code>agency.txt</code>, <code>stops.txt</code>, <code>routes.txt</code>, <code>trips.txt</code>, <code>stop_times.txt</code>, dan <code>calendar.txt</code> (atau <code>calendar_dates.txt</code>) harus ada.</td></tr>
+        <tr><td><strong>Referensi ID</strong></td><td><code>route_id</code>, <code>trip_id</code>, <code>stop_id</code>, <code>service_id</code>, dan <code>shape_id</code> yang dirujuk antarberkas harus ada di berkas sumbernya.</td></tr>
+        <tr><td><strong>Koordinat</strong></td><td><code>stop_lat</code> harus −90..90 dan <code>stop_lon</code> −180..180; shape point juga harus berupa koordinat valid.</td></tr>
+        <tr><td><strong>Nama rute</strong></td><td>Setiap rute minimal memiliki <code>route_short_name</code> atau <code>route_long_name</code>.</td></tr>
+        <tr><td><strong>Waktu</strong></td><td>Format <code>arrival_time</code>/<code>departure_time</code> adalah <code>HH:MM:SS</code> dan <code>stop_sequence</code> unik serta berurutan per trip.</td></tr>
+        <tr><td><strong>Hari layanan</strong></td><td><code>service_id</code> pada <code>trips.txt</code> harus cocok dengan <code>calendar.txt</code>.</td></tr>
+        <tr><td><strong>Berkas rekomendasi</strong></td><td><code>feed_info.txt</code> tidak wajib; jika tidak ada muncul warning <code>missing_recommended_file</code>, bukan error.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Cara validasi cepat</h3>
+    <pre><code># validasi struktur cepat (backend harus jalan)
+npm run validate:gtfs
+
+# validasi resmi MobilityData GTFS Validator via Docker
+npm run validate:official</code></pre>
+    <p class="muted">Validator resmi menulis laporan ke <code>gtfs_report/report.html</code> (dan <code>report.json</code>). Untuk memvalidasi ZIP tertentu, jalankan <code>node scripts/validate_gtfs.js /path/ke/file.zip</code> atau Docker validator dengan volume <code>-v "/path/file.zip":/input/gtfs.zip:ro</code>.</p>
+
+    <h2>Port dan layanan</h2>
+    <table>
+      <thead><tr><th>Layanan</th><th>Port</th><th>URL</th><th>Dijalankan oleh</th></tr></thead>
+      <tbody>
+        <tr><td>Backend API</td><td>8080</td><td><code>http://localhost:8080/api</code></td><td><code>gtfs start</code></td></tr>
+        <tr><td>CMS Dashboard</td><td>5173</td><td><code>http://localhost:5173</code></td><td><code>gtfs cms</code></td></tr>
+        <tr><td>Web Viewer</td><td>3001</td><td><code>http://localhost:3001</code></td><td><code>gtfs web</code></td></tr>
+        <tr><td>PostgreSQL (Docker)</td><td>5433 → 5432</td><td>—</td><td><code>gtfs start</code></td></tr>
+        <tr><td>Halaman info ini</td><td>4040 (default)</td><td><code>http://127.0.0.1:4040/gtfs-cli.html</code></td><td><code>gtfs info</code></td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <strong>Catatan:</strong> <code>gtfs loadtest</code> dan <code>gtfs stress</code> membutuhkan <code>k6</code> serta backend yang aktif. Jika backend belum jalan, jalankan <code>gtfs start</code> dulu. Alias ada di <code>~/.zshrc</code>; jika perintah belum dikenali, jalankan <code>source ~/.zshrc</code>. Tombol <strong>Run</strong> hanya tersedia saat halaman dibuka lewat <code>gtfs info</code>.
+    </div>
+
+    <footer>
+      GTFS-Web — <code>scripts/gtfs</code> · Panduan lengkap juga tersedia di <code>docs/GUIDE.md</code>.
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const terminal = document.getElementById('terminal');
+      const statusEl = document.getElementById('run-status');
+      const stopBtn = document.getElementById('stop-run');
+      const clearBtn = document.getElementById('clear-output');
+      const commandPrefix = /^(gtfs|k6|docker|npm|python3|go run|cd |scripts\/gtfs)\b/;
+
+      let lastOutputLength = 0;
+      let clearedAt = null;
+      let lastStartedAt = null;
+      let runnerAvailable = true;
+
+      function setStatus(text, cls) {
+        statusEl.textContent = text;
+        statusEl.className = cls || 'muted';
+      }
+
+      async function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return;
+        }
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+
+      async function handleCopy(text, feedbackEl) {
+        try {
+          await copyText(text);
+          if (feedbackEl) {
+            const old = feedbackEl.textContent;
+            feedbackEl.textContent = feedbackEl.tagName === 'CODE' ? feedbackEl.textContent : 'Tersalin!';
+            feedbackEl.classList.add('copied');
+            setTimeout(() => {
+              if (feedbackEl.tagName !== 'CODE') feedbackEl.textContent = old;
+              feedbackEl.classList.remove('copied');
+            }, 1200);
+          }
+        } catch (err) {
+          setStatus('Gagal menyalin ke clipboard.', 'error');
+        }
+      }
+
+      document.querySelectorAll('code').forEach((code) => {
+        if (commandPrefix.test(code.textContent.trim())) {
+          code.classList.add('copyable');
+          code.title = 'Klik untuk menyalin';
+        }
+      });
+
+      document.addEventListener('click', (event) => {
+        const copyBtn = event.target.closest('[data-copy]');
+        if (copyBtn) {
+          handleCopy(copyBtn.dataset.copy, copyBtn);
+          return;
+        }
+        const inlineCode = event.target.closest('code.copyable');
+        if (inlineCode) {
+          handleCopy(inlineCode.textContent.trim(), inlineCode);
+          return;
+        }
+        const runBtn = event.target.closest('[data-run]');
+        if (runBtn) {
+          runCommand(runBtn.dataset.run);
+        }
+      });
+
+      async function runCommand(key) {
+        if (!runnerAvailable) {
+          setStatus('Runner tidak tersedia. Buka halaman ini lewat: gtfs info', 'warn');
+          return;
+        }
+        clearedAt = null;
+        try {
+          const res = await fetch('/api/run', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ command: key }),
+          });
+          let data = {};
+          try { data = await res.json(); } catch (err) {}
+          if (!res.ok) {
+            setStatus(data.error || 'Gagal menjalankan perintah.', 'error');
+            terminal.textContent += '\n' + (data.error || 'Gagal menjalankan perintah.') + '\n';
+            terminal.scrollTop = terminal.scrollHeight;
+            return;
+          }
+          renderState(data);
+          terminal.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } catch (err) {
+          runnerAvailable = false;
+          setStatus('Runner tidak tersedia. Buka halaman ini lewat: gtfs info', 'warn');
+        }
+      }
+
+      function renderState(data) {
+        if (!data || !data.key) {
+          stopBtn.disabled = true;
+          return;
+        }
+        const isNewRun = data.startedAt !== lastStartedAt;
+        if (isNewRun) {
+          lastStartedAt = data.startedAt;
+          clearedAt = null;
+        }
+        const output = data.output || '';
+        lastOutputLength = output.length;
+        let visible = output;
+        if (clearedAt !== null) {
+          visible = output.length >= clearedAt ? output.slice(clearedAt) : '';
+        }
+        const cmdLine = '$ ' + (data.commandLine || 'gtfs');
+        let body;
+        if (visible) {
+          body = visible;
+          if (!visible.endsWith('\n')) body += '\n';
+        } else if (data.running) {
+          body = '(menjalankan… belum ada output)\n';
+        } else {
+          body = '(tidak ada output)\n';
+        }
+        terminal.textContent = cmdLine + '\n' + body;
+        terminal.scrollTop = terminal.scrollHeight;
+        stopBtn.disabled = !data.running;
+
+        if (data.running) {
+          const elapsed = data.elapsed ? ` (${data.elapsed} dtk)` : '';
+          setStatus(`Menjalankan ${data.commandLine}${elapsed}…`, 'warn');
+        } else if (data.exitCode === 0) {
+          const elapsed = data.elapsed ? ` dalam ${data.elapsed} dtk` : '';
+          setStatus(`Selesai: ${data.commandLine} (exit 0)${elapsed}.`, 'ok');
+        } else {
+          setStatus(`Selesai: ${data.commandLine} (exit ${data.exitCode}).`, 'error');
+        }
+      }
+
+      async function pollState() {
+        if (!runnerAvailable) return;
+        try {
+          const res = await fetch('/api/state');
+          if (!res.ok) throw new Error('state unavailable');
+          const data = await res.json();
+          renderState(data);
+        } catch (err) {
+          runnerAvailable = false;
+          stopBtn.disabled = true;
+          setStatus('Runner tidak tersedia. Buka halaman ini lewat: gtfs info', 'warn');
+        }
+      }
+
+      stopBtn.addEventListener('click', async () => {
+        stopBtn.disabled = true;
+        try {
+          await fetch('/api/stop', { method: 'POST' });
+        } catch (err) {
+          setStatus('Gagal menghentikan perintah.', 'error');
+        }
+      });
+
+      clearBtn.addEventListener('click', () => {
+        clearedAt = lastOutputLength;
+        pollState();
+      });
+
+      pollState();
+      setInterval(pollState, 700);
+    })();
+  </script>
+</body>
+</html>

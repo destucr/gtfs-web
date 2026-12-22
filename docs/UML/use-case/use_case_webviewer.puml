@@ -27,25 +27,21 @@ rectangle "Web Viewer Publik — Sistem GTFS-Web" {
 
   package "Eksplorasi Rute" {
     usecase "Lihat Semua Rute di Peta" as UC9
-    usecase "Lihat Detail Rute" as UC10
-    usecase "Cari Rute & Halte" as UC11
+    usecase "Cari Rute & Halte" as UC10
+    usecase "Lihat Detail Rute" as UC11
   }
 
   package "Informasi Real-Time" {
     usecase "Lihat Posisi Kendaraan\nReal-Time" as UC12
   }
 
-  package "Preferensi Tampilan" {
-    usecase "Ganti Tema Tampilan\n(Terang / Gelap)" as UC13
-  }
-
-  UC9 ..> UC10 : <<extend>>
+  UC9 ..> UC11 : <<extend>>
+  UC10 ..> UC11 : <<extend>>
 }
 
 PP --> UC9
 PP --> UC10
 PP --> UC11
 PP --> UC12
-PP --> UC13
 
 @enduml

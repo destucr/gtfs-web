@@ -25,8 +25,8 @@ docker run --rm \
   -v "$(pwd)/$ZIP_NAME":/input/gtfs.zip:ro \
   -v "$(pwd)/$OUTPUT_DIR":/output \
   ghcr.io/mobilitydata/gtfs-validator:latest \
-  --input /input/gtfs.zip \
-  --output /output
+  -i /input/gtfs.zip \
+  -o /output
 
 if [ $? -eq 0 ]; then
     echo "✅ Validation Complete!"

@@ -4,7 +4,7 @@
 **Methodology**: Extreme Programming (XP)  
 **Author**: Destu Cikal  
 **Institution**: Final Thesis  
-**Last Updated**: 2026-05-26
+**Last Updated**: 2026-11-03
 
 ---
 
@@ -122,7 +122,7 @@ Small transit agencies often manage route and schedule data in spreadsheets or p
 
 ### 6.8 System Settings
 - FR-32: Configure map tile provider (OSM, satellite, etc.).
-- FR-33: Toggle dark mode.
+- FR-33: ~~Toggle dark mode.~~ Removed on 2026-11-03; the apps use the light theme only.
 - FR-34: Configure autosave delay.
 
 ### 6.9 Activity Log

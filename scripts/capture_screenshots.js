@@ -11,8 +11,8 @@ const PAGES = [
     { name: 'route-studio-info', url: 'http://localhost:5173/routes' },
     { name: 'trip-mapping', url: 'http://localhost:5173/trips' },
     { name: 'micro-interactions', url: 'http://localhost:5173/stops' },
-    { name: 'web-viewer', url: 'http://localhost:3000/' },
-    { name: 'web-viewer-route', url: 'http://localhost:3000/' },
+    { name: 'web-viewer', url: 'http://localhost:3001/' },
+    { name: 'web-viewer-route', url: 'http://localhost:3001/' },
 ];
 
 const OUTPUT_DIR = path.join(__dirname, '..', 'assets', 'screenshots');

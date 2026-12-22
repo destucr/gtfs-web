@@ -27,13 +27,13 @@ rectangle "CMS Dashboard — Sistem GTFS-Web" {
 
   package "Manajemen Data Transit" {
     usecase "Kelola Operator / Agency" as UC1
-    usecase "Kelola Rute" as UC2
-    usecase "Kelola Halte" as UC3
-    usecase "Kelola Trip & Jadwal" as UC4
+    usecase "Kelola Halte" as UC2
+    usecase "Kelola Rute" as UC3
+    usecase "Kelola Trip & Jadwal" as UC5
   }
 
   package "GIS & Integrasi" {
-    usecase "Gambar Jalur Rute\n(Road-Snapping)" as UC5
+    usecase "Gambar Jalur Rute\n(Road-Snapping)" as UC4
     usecase "Ekspor Bundle GTFS" as UC6
   }
 
@@ -42,7 +42,7 @@ rectangle "CMS Dashboard — Sistem GTFS-Web" {
     usecase "Atur Pengaturan Sistem" as UC8
   }
 
-  UC2 ..> UC5 : <<include>>
+  UC3 ..> UC4 : <<include>>
 }
 
 PD --> UC1

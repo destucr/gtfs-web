@@ -60,7 +60,6 @@ The platform follows a natural data lifecycle. For a fully functional network, f
 
 ## 🌐 Public Web Viewer
 
-Accessible at `http://localhost:3000`.
+Accessible at `http://localhost:3001`.
 *   **Real-time Synchronization**: CMS edits are visible to the public within 5 seconds.
-*   **Dark Mode**: High-contrast night viewing support.
 *   **Route Search**: Instant discovery and interactive line highlighting.

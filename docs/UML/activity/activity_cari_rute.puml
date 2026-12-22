@@ -10,8 +10,7 @@ skinparam ActivityStartColor #000000
 skinparam ActivityEndColor #000000
 skinparam ArrowColor #444444
 skinparam ArrowThickness 1.2
-skinparam NoteBackgroundColor #FFFDE7
-skinparam NoteBorderColor #AAAAAA
+skinparam ArrowFontSize 10
 skinparam BackgroundColor #FFFFFF
 skinparam shadowing false
 
@@ -19,30 +18,16 @@ title <size:13><b>Activity Diagram — Cari Rute & Halte (UCS-10)</b></size>
 
 start
 
-:Penumpang mengetik kata kunci di kotak pencarian;
-:Sistem menunggu debounce (300 ms)\nsebelum mengirim permintaan;
-note right
-  Debounce mencegah request
-  berlebihan saat pengguna
-  masih mengetik
-end note
-:Kirim GET /api/search?q=[kata_kunci]\nke backend;
-:Backend query tabel routes (short_name, long_name)\ndan stops (name) dengan ILIKE '%[kata_kunci]%';
+:Penumpang mengetik kata kunci pada kolom pencarian;
 
-if (Ditemukan hasil pencarian?) then (Ya)
-  :Respons 200 — daftar rute dan halte yang cocok;
-  :Sistem menampilkan dropdown hasil pencarian\n(rute dan halte dikelompokkan);
-  if (Penumpang memilih hasil?) then (Rute)
-    :Peta navigasi ke titik tengah polyline rute;
-    :Sorot rute yang dipilih di peta;
-    :Extend ke UCS-11 — Lihat Detail Rute;
-  else (Halte)
-    :Peta navigasi (pan + zoom) ke koordinat halte;
-    :Tampilkan popup informasi halte;
-  endif
+if (Hasil pencarian ditemukan?) then (Ya)
+  :Sistem menampilkan daftar hasil pencarian;
+  :Penumpang memilih hasil pencarian;
+  :Sistem mengarahkan peta ke lokasi terpilih;
+  :Sistem menampilkan detail rute atau halte;
 else (Tidak)
-  :Respons 200 — daftar kosong;
-  :Sistem menampilkan pesan:\n"Tidak ada rute atau halte yang cocok";
+  :Sistem menampilkan pesan
+"Rute atau halte tidak ditemukan";
 endif
 
 stop

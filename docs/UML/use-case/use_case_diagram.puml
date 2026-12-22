@@ -28,9 +28,9 @@ rectangle "Sistem GTFS-Web" {
 
   package "CMS Dashboard" {
     usecase "Kelola Operator / Agency" as UC1
-    usecase "Kelola Rute" as UC2
-    usecase "Gambar Jalur Rute (Road-Snapping)" as UC3
-    usecase "Kelola Halte" as UC4
+    usecase "Kelola Halte" as UC2
+    usecase "Kelola Rute" as UC3
+    usecase "Gambar Jalur Rute (Road-Snapping)" as UC4
     usecase "Kelola Trip & Jadwal" as UC5
     usecase "Ekspor Bundle GTFS" as UC6
     usecase "Lihat Audit Log" as UC7
@@ -39,11 +39,14 @@ rectangle "Sistem GTFS-Web" {
 
   package "Web Viewer Publik" {
     usecase "Lihat Semua Rute di Peta" as UC9
-    usecase "Lihat Detail Rute" as UC10
-    usecase "Cari Rute & Halte" as UC11
+    usecase "Cari Rute & Halte" as UC10
+    usecase "Lihat Detail Rute" as UC11
     usecase "Lihat Posisi Kendaraan Real-Time" as UC12
-    usecase "Ganti Tema Tampilan" as UC13
   }
+
+  UC3 ..> UC4 : <<include>>
+  UC9 ..> UC11 : <<extend>>
+  UC10 ..> UC11 : <<extend>>
 }
 
 PD --> UC1
@@ -59,6 +62,5 @@ PP --> UC9
 PP --> UC10
 PP --> UC11
 PP --> UC12
-PP --> UC13
 
 @enduml
