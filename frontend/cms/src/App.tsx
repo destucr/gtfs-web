@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { HashRouter as Router, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 import Navigation from './components/Navigation';
 import Agencies from './components/Agencies';
 import Stops from './components/Stops';
@@ -101,7 +101,7 @@ const WorkspaceContainer: React.FC = () => {
   const { sidebarOpen, setSidebarOpen } = useWorkspace();
   const navigate = useNavigate();
   
-  // Handle any path that shouldn't be seen by HashRouter (shouldn't happen, but just in case)
+  // Normalize legacy static-file URLs to the SPA root
   React.useEffect(() => {
     const pathname = location.pathname;
     if (pathname.includes('/gtfs-cms/') || pathname.includes('/index.html')) {
@@ -140,17 +140,6 @@ const WorkspaceContainer: React.FC = () => {
 };
 
 function App() {
-  // Handle initial path issues (e.g., when accessing /gtfs-cms/index.html directly)
-  React.useEffect(() => {
-    const path = window.location.pathname;
-    const hash = window.location.hash;
-    // If we're on a path that includes /gtfs-cms/ or /index.html but no hash, redirect to hash-based route
-    if ((path.includes('/gtfs-cms/') || path.includes('/index.html')) && !hash) {
-      // Only redirect if there's no hash already
-      window.location.replace('#/');
-    }
-  }, []);
-
   return (
     <Router>
       <WorkspaceProvider>
