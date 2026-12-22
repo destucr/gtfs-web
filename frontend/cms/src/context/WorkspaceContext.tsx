@@ -2,11 +2,15 @@ import React, { useState, useCallback, useEffect } from 'react';
 import { WorkspaceContext, WorkspaceContextType, WorkspaceStatus } from './Context';
 import { MapLayers } from '../types';
 import api from '../api';
+import { fetchMaintenanceFlag } from '../firebase';
 
 export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [status, setStatus] = useState<WorkspaceStatus | null>(null);
   const [settings, setSettings] = useState<Record<string, string>>({});
+  const [settingsLoaded, setSettingsLoaded] = useState(false);
+  const [maintenance, setMaintenance] = useState(false);
+  const [maintenanceLoaded, setMaintenanceLoaded] = useState(false);
   const [quickMode, setQuickMode] = useState<'add-stop' | 'add-route' | null>(null);
   const [selectedEntityId, setSelectedEntityId] = useState<number | null>(null);
   const [hoveredEntityId, setHoveredEntityId] = useState<number | null>(null);
@@ -48,6 +52,8 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       setSettings(res.data || {});
     } catch (e) {
       console.error('Failed to fetch settings', e);
+    } finally {
+      setSettingsLoaded(true);
     }
   }, []);
 
@@ -56,6 +62,19 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     const interval = setInterval(fetchSettings, 10000);
     return () => clearInterval(interval);
   }, [fetchSettings]);
+
+  useEffect(() => {
+    const refreshMaintenance = () => {
+      fetchMaintenanceFlag()
+        .then(setMaintenance)
+        .catch(() => setMaintenance(false))
+        .finally(() => setMaintenanceLoaded(true));
+    };
+
+    refreshMaintenance();
+    const interval = setInterval(refreshMaintenance, 30000);
+    return () => clearInterval(interval);
+  }, []);
 
   const updateSetting = useCallback(async (key: string, value: string) => {
     try {
@@ -74,7 +93,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     onShapePointDelete, setOnShapePointDelete,
     onShapePointInsert, setOnShapePointInsert,
     status, setStatus,
-    settings, updateSetting,
+    settings, settingsLoaded: settingsLoaded && maintenanceLoaded, maintenance, updateSetting,
     quickMode, setQuickMode,
     selectedEntityId, setSelectedEntityId,
     hoveredEntityId, setHoveredEntityId

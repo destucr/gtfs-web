@@ -266,6 +266,27 @@ The VPS needs the repository cloned at `VPS_APP_DIR`, a configured `.env`, Docke
 
 ---
 
+## Maintenance Mode — Firebase Remote Config
+
+Both CMS Dashboard and Web Viewer use **Firebase Remote Config** parameter `is_maintenance` (Boolean, default `false`).
+
+- Firebase config is initialized in `frontend/cms/src/firebase.ts` and `frontend/web/src/firebase.ts`.
+- Frontends fetch and activate Remote Config on load, then refresh every 30 seconds.
+- When `is_maintenance` is `true` (or `"true"`/`"1"`), both apps render **only** the maintenance page and do not mount the CMS workspace or the Web Viewer map.
+- When set back to `false`, the next refresh restores the normal UI automatically (reload page if needed).
+
+### Set the parameter in Firebase Console
+
+1. Open Firebase project **gtfs-8cd46** → **Remote Config**.
+2. Create parameter `is_maintenance` with type **Boolean**, default value `false`, then **Publish changes**.
+3. To enable maintenance, set its value to `true` and click **Publish changes**.
+4. Wait up to 30 seconds or reload `https://cms.destucikal.site` and `https://gtfs.destucikal.site`.
+5. To disable maintenance, set `is_maintenance` back to `false` and **Publish changes**.
+
+Note: the Firebase web config is a public client configuration (not a server secret); no Firebase service account is needed for Remote Config in the browser.
+
+---
+
 ## Environment Variables Reference
 
 | Variable | Required | Default | Description |

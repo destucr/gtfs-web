@@ -6,6 +6,7 @@ import Stops from './components/Stops';
 import RouteStudio from './components/Routes';
 import Trips from './components/Trips';
 import SettingsPage from './components/SettingsPage';
+import MaintenancePage from './components/MaintenancePage';
 import { Dashboard } from './components/Dashboard';
 import { WorkspaceProvider } from './context/WorkspaceContext';
 import { useWorkspace } from './context/useWorkspace';
@@ -139,17 +140,35 @@ const WorkspaceContainer: React.FC = () => {
   );
 };
 
+const AppContent: React.FC = () => {
+  const { settingsLoaded, maintenance } = useWorkspace();
+
+  if (!settingsLoaded) {
+    return (
+      <div className="flex h-full w-full items-center justify-center bg-zinc-50 text-zinc-500 text-xs font-bold uppercase tracking-widest">
+        Memuat layanan...
+      </div>
+    );
+  }
+
+  if (maintenance) return <MaintenancePage />;
+
+  return (
+    <div className="flex h-full w-full overflow-hidden bg-zinc-50 text-zinc-900 font-sans">
+      <Navigation />
+      <main className="flex-1 flex flex-col min-w-0 overflow-hidden relative">
+        <ShortcutManager />
+        <WorkspaceContainer />
+      </main>
+    </div>
+  );
+};
+
 function App() {
   return (
     <Router>
       <WorkspaceProvider>
-        <div className="flex h-full w-full overflow-hidden bg-zinc-50 text-zinc-900 font-sans">
-          <Navigation />
-          <main className="flex-1 flex flex-col min-w-0 overflow-hidden relative">
-            <ShortcutManager />
-            <WorkspaceContainer />
-          </main>
-        </div>
+        <AppContent />
       </WorkspaceProvider>
     </Router>
   );

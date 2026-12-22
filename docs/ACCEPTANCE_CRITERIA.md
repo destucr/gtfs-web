@@ -289,3 +289,14 @@ Removed on 2026-11-03: dark mode no longer exists in the Web Viewer or the CMS. 
 - The sidebar is fixed at 320px; no horizontal scrollbar appears.  
 - The map occupies the remaining horizontal space.  
 - Color palette is zinc-based (monochromatic).
+
+---
+
+## AC-28 — Maintenance Mode (US-28)
+
+**Given** Firebase Remote Config parameter `is_maintenance` is set to `true` and published  
+**When** the user opens the CMS Dashboard or Web Viewer  
+**Then**
+- Only the maintenance page is displayed (no CMS navigation/workspace and no Web Viewer map are mounted).
+- The maintenance page shows a status message and reload button.
+- When `is_maintenance` is set back to `false` and published, the normal application is shown again on the next refresh/reload.

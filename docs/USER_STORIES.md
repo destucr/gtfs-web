@@ -227,3 +227,10 @@ Stories are sized in XP story points (1 = half day, 2 = one day, 3 = two days).
 **So that** I can work with large datasets without excessive scrolling.  
 **Story Points**: 3  
 **Status**: Done
+
+### US-28 — Maintenance Mode (Remote Config)
+**As an** Administrator,  
+**I want** to enable a maintenance flag from Firebase Remote Config,  
+**So that** both the CMS and public Web Viewer show only a maintenance page while updates are in progress.  
+**Story Points**: 1  
+**Status**: Done

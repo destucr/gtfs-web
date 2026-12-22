@@ -13,6 +13,8 @@ export interface WorkspaceContextType {
   status: WorkspaceStatus | null;
   setStatus: React.Dispatch<React.SetStateAction<WorkspaceStatus | null>>;
   settings: Record<string, string>;
+  settingsLoaded: boolean;
+  maintenance: boolean;
   updateSetting: (key: string, value: string) => Promise<void>;
   quickMode: 'add-stop' | 'add-route' | null;
   setQuickMode: React.Dispatch<React.SetStateAction<'add-stop' | 'add-route' | null>>;
