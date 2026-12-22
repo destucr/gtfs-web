@@ -8,7 +8,8 @@ export default defineConfig({
     target: 'esnext'
   },
   server: {
-    port: 3000,
+    port: 3001,
+    strictPort: true,
   },
   resolve: {
     dedupe: ['react', 'react-dom'],

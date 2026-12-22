@@ -55,11 +55,10 @@ const MapEvents: React.FC = () => {
 };
 
 const UnifiedMap: React.FC = () => {
-  const { mapLayers, onShapePointMove, onShapePointDelete, onShapePointInsert, onMapClick, settings } = useWorkspace();
-  const isDark = settings['dark_mode'] === 'true';
+  const { mapLayers, onShapePointMove, onShapePointDelete, onShapePointInsert, onMapClick } = useWorkspace();
 
   return (
-    <div className="w-full h-full relative bg-zinc-100 dark:bg-zinc-900">
+    <div className="w-full h-full relative bg-zinc-100">
       <MapContainer
         center={[-7.393, 109.360] as [number, number]}
         zoom={14}
@@ -70,11 +69,8 @@ const UnifiedMap: React.FC = () => {
         <MapController />
         <MapEvents />
         <TileLayer
-          url={isDark 
-            ? "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-            : "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
-          }
-          attribution="&copy; CARTO"
+          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         />
 
         {/* Halo Layer */}

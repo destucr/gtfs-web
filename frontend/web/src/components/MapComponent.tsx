@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { MapContainer, TileLayer, Marker, Polyline, useMap, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
-import { Search, Sun, Moon, Target, Locate, X, Loader2 } from 'lucide-react';
+import { Search, Target, Locate, X, Loader2 } from 'lucide-react';
 import {
     Box,
     Paper,
@@ -160,7 +160,6 @@ const MapComponent: React.FC = () => {
     const [selectedStopSchedule, setSelectedStopSchedule] = useState<TripStop[]>([]);
     const [scheduleLoading, setScheduleLoading] = useState(false);
     const [scheduleError, setScheduleError] = useState<string | null>(null);
-    const [isDarkMode, setIsDarkMode] = useState(false);
     const [loading, setLoading] = useState(true);
     const [systemStatus, setSystemStatus] = useState<'online' | 'offline'>('online');
     const [protoRoot, setProtoRoot] = useState<protobuf.Root | null>(null);
@@ -313,15 +312,15 @@ const MapComponent: React.FC = () => {
                     width: 360, // Fixed 360px width
                     borderRadius: '0px',
                     boxShadow: '4px 0 16px rgba(0,0,0,0.1)',
-                    backgroundColor: isDarkMode ? '#111' : '#fff',
-                    borderRight: `1px solid ${isDarkMode ? '#333' : '#ddd'}`,
+                    backgroundColor: '#fff',
+                    borderRight: `1px solid #ddd`,
                     height: '100vh',
                     display: 'flex',
                     flexDirection: 'column'
                 }}
             >
                 {/* 1. Header Area: Masthead Style */}
-                <Stack gap={0} bg={isDarkMode ? '#18181b' : '#000'} py={16} px={16}>
+                <Stack gap={0} bg="#000" py={16} px={16}>
                     <Group justify="space-between" align="start">
                         <Stack gap={4}>
                             <Text fw={900} size="24px" c="white" style={{ letterSpacing: '-0.5px', lineHeight: 1 }}>
@@ -337,18 +336,11 @@ const MapComponent: React.FC = () => {
                                 {systemStatus === 'online' ? "System Online" : "Offline"}
                             </Badge>
                         </Stack>
-                        <ActionIcon
-                            size="lg" radius="xs" variant="transparent" color="white"
-                            onClick={() => setIsDarkMode(!isDarkMode)}
-                            style={{ border: '1px solid #333' }}
-                        >
-                            {isDarkMode ? <Sun size={18} /> : <Moon size={18} />}
-                        </ActionIcon>
                     </Group>
                 </Stack>
 
                 {/* 2. Integrated Search */}
-                <Box px={16} py={12} style={{ borderBottom: `1px solid ${isDarkMode ? '#27272a' : '#eee'}` }}>
+                <Box px={16} py={12} style={{ borderBottom: `1px solid #eee` }}>
                     <TextInput
                         placeholder="Find a route or stop..."
                         leftSection={<Search size={14} strokeWidth={3} />}
@@ -358,7 +350,7 @@ const MapComponent: React.FC = () => {
                         onChange={(e) => setSearchQuery(e.currentTarget.value)}
                         styles={{
                             input: {
-                                backgroundColor: isDarkMode ? '#27272a' : '#f4f4f4',
+                                backgroundColor: '#f4f4f4',
                                 border: 'none',
                                 fontWeight: 600,
                                 fontSize: '12px',
@@ -386,8 +378,8 @@ const MapComponent: React.FC = () => {
                                     py={12}
                                     px={16}
                                     style={{
-                                        backgroundColor: isSelected ? (isDarkMode ? '#27272a' : '#f8f9fa') : 'transparent',
-                                        borderBottom: `1px solid ${isDarkMode ? '#27272a' : '#f0f0f0'}`,
+                                        backgroundColor: isSelected ? '#f8f9fa' : 'transparent',
+                                        borderBottom: `1px solid #f0f0f0`,
                                         transition: 'background-color 0.1s ease'
                                     }}
                                 >
@@ -396,7 +388,7 @@ const MapComponent: React.FC = () => {
                                             <RouteSign route={route} size="md" />
                                             {/* Text Info */}
                                             <Stack gap={0}>
-                                                <Text fw={700} size="14px" c={isDarkMode ? 'white' : 'black'} style={{ lineHeight: 1.2 }}>
+                                                <Text fw={700} size="14px" c="black" style={{ lineHeight: 1.2 }}>
                                                     {route.long_name}
                                                 </Text>
                                                 <Text size="11px" fw={500} c="dimmed" mt={2}>
@@ -415,8 +407,8 @@ const MapComponent: React.FC = () => {
                 {/* 4. Pinned Status Footer */}
                 <Box
                     p={16}
-                    bg={isDarkMode ? '#18181b' : '#f8f9fa'}
-                    style={{ borderTop: `1px solid ${isDarkMode ? '#27272a' : '#ddd'}` }}
+                    bg="#f8f9fa"
+                    style={{ borderTop: `1px solid #ddd` }}
                 >
                     <Group justify="space-between" align="center" mb={4}>
                         <Text size="11px" fw={800} c="dimmed" tt="uppercase" style={{ letterSpacing: '0.5px' }}>
@@ -429,7 +421,7 @@ const MapComponent: React.FC = () => {
                             </Text>
                         </Group>
                     </Group>
-                    <Text size="12px" fw={500} c={isDarkMode ? 'gray.3' : 'gray.7'} style={{ lineHeight: 1.4 }}>
+                    <Text size="12px" fw={500} c="gray.7" style={{ lineHeight: 1.4 }}>
                         {loading ? 'Updating feeds...' : (
                             systemStatus === 'online'
                                 ? `Live updates active. ${routes.length} routes available.`
@@ -448,11 +440,8 @@ const MapComponent: React.FC = () => {
                 <MapController focusedPoints={selectedStop ? [[selectedStop.lat, selectedStop.lon]] : activeShape} />
                 <MapEvents onMapClick={() => setSelectedStop(null)} />
                 <TileLayer
-                    url={isDarkMode
-                        ? "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-                        : "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
-                    }
-                    attribution='&copy; CARTO'
+                    url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+                    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                 />
 
                 {trips.map(trip => {
@@ -464,9 +453,9 @@ const MapComponent: React.FC = () => {
                             key={trip.id}
                             positions={shapes[trip.shape_id]}
                             pathOptions={{
-                                color: (selectedRouteId === null || isSelected) ? `#${route?.color || '007AFF'}` : (isDarkMode ? '#444' : '#ccc'),
+                                color: (selectedRouteId === null || isSelected) ? `#${route?.color || '007AFF'}` : '#ccc',
                                 weight: isSelected ? 6 : (selectedRouteId === null ? 4 : 3),
-                                opacity: (selectedRouteId === null || isSelected) ? (isDarkMode ? 0.8 : 0.8) : 0.3,
+                                opacity: (selectedRouteId === null || isSelected) ? 0.8 : 0.3,
                                 lineCap: 'round',
                                 lineJoin: 'round'
                             }}
@@ -514,16 +503,16 @@ const MapComponent: React.FC = () => {
                         width: 320,
                         borderRadius: '12px',
                         boxShadow: '0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04)',
-                        backgroundColor: isDarkMode ? '#18181b' : '#fff',
-                        border: `1px solid ${isDarkMode ? '#27272a' : '#eee'}`,
+                        backgroundColor: '#fff',
+                        border: `1px solid #eee`,
                         overflow: 'hidden'
                     }}
                 >
                     <Stack gap={0}>
-                        <Box p={16} bg={isDarkMode ? '#27272a' : '#f8f9fa'} style={{ borderBottom: `1px solid ${isDarkMode ? '#333' : '#eee'}` }}>
+                        <Box p={16} bg="#f8f9fa" style={{ borderBottom: `1px solid #eee` }}>
                             <Group justify="space-between" align="start" wrap="nowrap">
                                 <Stack gap={2}>
-                                    <Text fw={900} size="16px" c={isDarkMode ? 'white' : 'black'} style={{ lineHeight: 1.2, letterSpacing: '-0.5px' }}>
+                                    <Text fw={900} size="16px" c="black" style={{ lineHeight: 1.2, letterSpacing: '-0.5px' }}>
                                         {selectedStop.name.toUpperCase()}
                                     </Text>
                                     <Text size="10px" fw={800} c="dimmed" tt="uppercase" style={{ letterSpacing: '1px' }}>
@@ -558,7 +547,7 @@ const MapComponent: React.FC = () => {
                                 )}
                             </Group>
 
-                            <Divider my={16} color={isDarkMode ? '#27272a' : '#eee'} />
+                            <Divider my={16} color="#eee" />
 
                             <Text size="11px" fw={700} c="dimmed" tt="uppercase" mb={10} style={{ letterSpacing: '0.5px' }}>
                                 Daily Schedule
@@ -575,7 +564,7 @@ const MapComponent: React.FC = () => {
                                     selectedStopSchedule.map((item, i) => {
                                         const route = routes.find(r => r.id === item.trip?.route_id);
                                         return (
-                                            <Paper key={i} p={8} bg={isDarkMode ? 'rgba(255,255,255,0.03)' : '#fcfcfc'} withBorder style={{ borderColor: isDarkMode ? '#27272a' : '#eee' }}>
+                                            <Paper key={i} p={8} bg="#fcfcfc" withBorder style={{ borderColor: '#eee' }}>
                                                 <Group justify="space-between" wrap="nowrap">
                                                     <Group gap={8} wrap="nowrap">
                                                         <Box w={4} h={16} style={{ backgroundColor: `#${route?.color || 'ddd'}`, borderRadius: 2 }} />
@@ -597,16 +586,16 @@ const MapComponent: React.FC = () => {
                                 )}
                             </Stack>
 
-                            <Divider my={16} color={isDarkMode ? '#27272a' : '#eee'} />
+                            <Divider my={16} color="#eee" />
 
                             <Group justify="space-between">
                                 <Stack gap={0}>
                                     <Text size="10px" fw={800} c="dimmed" tt="uppercase">Location</Text>
-                                    <Text size="11px" fw={600} c={isDarkMode ? 'gray.4' : 'gray.7'} style={{ fontFamily: 'monospace' }}>
+                                    <Text size="11px" fw={600} c="gray.7" style={{ fontFamily: 'monospace' }}>
                                         {selectedStop.lat.toFixed(6)}, {selectedStop.lon.toFixed(6)}
                                     </Text>
                                 </Stack>
-                                <Target size={16} className={isDarkMode ? 'text-zinc-600' : 'text-zinc-300'} />
+                                <Target size={16} className="text-zinc-300" />
                             </Group>
                         </Box>
                     </Stack>

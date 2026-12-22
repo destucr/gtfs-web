@@ -3,11 +3,32 @@ package main
 import (
 	"gtfs-cms/database"
 	"gtfs-cms/handlers"
+	"os"
+	"strings"
 	"time"
 
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 )
+
+func allowedOrigins() []string {
+	origins := []string{
+		"http://localhost:5173",
+		"http://localhost:3000",
+		"http://localhost:3001",
+		"https://gtfs.destucikal.site",
+		"https://cms.destucikal.site",
+	}
+	if raw := strings.TrimSpace(os.Getenv("CORS_ALLOWED_ORIGINS")); raw != "" {
+		origins = nil
+		for _, origin := range strings.Split(raw, ",") {
+			if trimmed := strings.TrimSpace(origin); trimmed != "" {
+				origins = append(origins, trimmed)
+			}
+		}
+	}
+	return origins
+}
 
 func main() {
 	database.Connect()
@@ -16,7 +37,7 @@ func main() {
 
 	// CORS Setup
 	r.Use(cors.New(cors.Config{
-		AllowOrigins:     []string{"http://localhost:5173", "http://localhost:3000"}, // Vite default port
+		AllowOrigins:     allowedOrigins(),
 		AllowMethods:     []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
 		AllowHeaders:     []string{"Origin", "Content-Type", "Accept"},
 		ExposeHeaders:    []string{"Content-Length"},
@@ -36,12 +57,12 @@ func main() {
 
 		api.GET("/stops", handlers.GetStops)
 		api.POST("/stops", handlers.CreateStop)
-		             api.PUT("/stops/:id", handlers.UpdateStop)
-		             api.DELETE("/stops/:id", handlers.DeleteStop)
-		             api.GET("/stops/:id/routes", handlers.GetStopRoutes)
-		             api.GET("/stops/:id/times", handlers.GetStopTimes)
-		             api.GET("/stop-routes", handlers.GetAllStopRoutes)
-		
+		api.PUT("/stops/:id", handlers.UpdateStop)
+		api.DELETE("/stops/:id", handlers.DeleteStop)
+		api.GET("/stops/:id/routes", handlers.GetStopRoutes)
+		api.GET("/stops/:id/times", handlers.GetStopTimes)
+		api.GET("/stop-routes", handlers.GetAllStopRoutes)
+
 		api.PUT("/stops/:id/routes", handlers.UpdateStopRoutes)
 
 		api.GET("/routes", handlers.GetRoutes)
@@ -58,13 +79,12 @@ func main() {
 		api.PUT("/trips/:id", handlers.UpdateTrip)
 		api.DELETE("/trips/:id", handlers.DeleteTrip)
 
-		             api.GET("/shapes/:shape_id", handlers.GetShape)
+		api.GET("/shapes/:shape_id", handlers.GetShape)
 
-		             api.GET("/shapes", handlers.GetUniqueShapes)
+		api.GET("/shapes", handlers.GetUniqueShapes)
 
-		             api.POST("/shapes/bulk", handlers.GetBulkShapes)
+		api.POST("/shapes/bulk", handlers.GetBulkShapes)
 
-		
 		api.POST("/shapes", handlers.CreateShape)
 		api.PUT("/shapes/:shape_id", handlers.UpdateShape)
 		api.DELETE("/shapes/:shape_id", handlers.DeleteShape)
