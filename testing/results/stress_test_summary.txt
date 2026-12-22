@@ -1,6 +1,7 @@
-=== STRESS TEST SUMMARY — GTFS-Web API ===
+=== STRESS TEST SUMMARY — GTFS-Web API (VPS) ===
 Tool   : k6 v1.7.1
-Date   : 2026-06-02
+Date   : 2026-12-23
+Target : https://api.destucikal.site (VPS)
 Stages : 25→50→75→100→150→200→0 VU (7 fase, masing-masing 30 detik)
 
 Endpoints diuji:
@@ -9,21 +10,34 @@ Endpoints diuji:
 
 THRESHOLDS             STATUS
 ─────────────────────────────────────────
-p(95) http_req_duration  ✓  26.90 ms  (threshold: < 5000 ms)
+p(95) http_req_duration  ✓  633.46 ms  (threshold: < 5000 ms)
 error rate               ✓  0.00%     (threshold: < 10%)
 
 HASIL
 ─────────────────────────────────────────
-Total requests         : 59120
-Requests per second    : 280.90 req/s
+Total requests         : 43352
+Requests per second    : 206.21 req/s
 Peak concurrent VU     : 200
-Checks passed          : 100% (59120/59120)
+Checks passed          : 100% (43352/43352)
 Failed checks          : 0
 
-Response Time (semua endpoint, semua fase):
-  avg=3.45ms  min=0.24ms  med=0.74ms  p90=4.55ms  p95=26.90ms  max=57.37ms
+Response Time per Tahap:
+  Tahap 1 (Beban Normal)    25–50  avg=20.10ms  p95=39.00ms  max=844.28ms
+  Tahap 2 (Beban Tinggi)   75–150  avg=106.37ms  p95=185.63ms  max=17973.11ms
+  Tahap 3 (Beban Puncak)      200  avg=191.33ms  p95=1019.76ms  max=1859.06ms
+
+Response Time per Phase (target VU):
+   25 VU  avg=26.92ms  p95=70.13ms  max=844.28ms  n=1167
+   50 VU  avg=17.83ms  p95=29.63ms  max=125.72ms  n=3513
+   75 VU  avg=53.35ms  p95=228.54ms  max=1241.26ms  n=5245
+  100 VU  avg=53.14ms  p95=106.00ms  max=13663.93ms  n=3982
+  150 VU  avg=151.68ms  p95=194.89ms  max=17973.11ms  n=10814
+  200 VU  avg=191.33ms  p95=1019.76ms  max=1859.06ms  n=10592
+
+Overall:
+  avg=113.21ms  min=11.07ms  med=17.98ms  p90=159.68ms  p95=633.46ms  max=17973.11ms
 
 KESIMPULAN: Sistem LULUS stress test hingga 200 pengguna bersamaan
-tanpa satu pun error. p95 tetap di bawah 27ms — jauh di bawah
-threshold 5 detik. Tidak ditemukan titik kegagalan (breaking point)
-pada rentang pengujian 0-200 VU.
+tanpa satu pun error. p95 tetap di bawah threshold 5.000 ms —
+jauh di bawah batas. Tidak ditemukan titik kegagalan (breaking point)
+pada rentang pengujian 0–200 VU.

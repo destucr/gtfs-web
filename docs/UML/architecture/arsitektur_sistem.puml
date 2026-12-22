@@ -22,7 +22,7 @@ title Arsitektur Sistem GTFS-Web
 
 package "Lapisan Klien (Browser)" {
   [CMS Dashboard\nReact 19 + Vite\nTailwind CSS v4\nPort :5173] as CMS
-  [Web Viewer Publik\nReact 18 + Mantine UI\nPort :3000] as WEB
+  [Web Viewer Publik\nReact 18 + Mantine UI\nPort :3001] as WEB
 }
 
 package "Lapisan Backend — Go + Gin (Port :8080)" {

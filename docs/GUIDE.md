@@ -1,6 +1,6 @@
 # Startup Guide
 
-**Last Updated**: 2026-12-22
+**Last Updated**: 2026-12-23
 
 GTFS-Web is a full-stack transit data management platform. This guide covers how to start each service for local development.
 
@@ -60,7 +60,7 @@ gtfs loadtest
 
 Notes:
 - `gtfs start` uses Docker Compose (`postgres` + `backend`). Use `gtfs start --build` to rebuild the backend image, or `gtfs start --local` to run `go run main.go` in `backend/` instead.
-- `gtfs loadtest` and `gtfs stress` require `k6` and a running backend. Their scripts live in `testing/scripts/load_test.js` and `testing/scripts/stress_test.js`.
+- `gtfs loadtest` and `gtfs stress` require `k6` and a running backend. Their scripts live in `testing/scripts/load_test.js` and `testing/scripts/stress_test.js`. Set `BASE_URL=https://api.destucikal.site` to run them against the VPS production API (default is `http://localhost:8080`).
 - The CLI reads database credentials from `.env` for `gtfs seed`; Docker Compose reads `.env` automatically for `gtfs start`.
 - Full command list is available via `gtfs guide` (or `gtfs help`). `gtfs guide` and the `gtfs info` page now also explain each exported GTFS file (`agency.txt`, `stops.txt`, `routes.txt`, `trips.txt`, `stop_times.txt`, `shapes.txt`, `calendar.txt`) and the key GTFS validation rules.
 

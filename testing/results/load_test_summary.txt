@@ -1,6 +1,7 @@
-=== LOAD TEST SUMMARY — GTFS-Web API ===
+=== LOAD TEST SUMMARY — GTFS-Web API (VPS) ===
 Tool   : k6 v1.7.1
-Date   : 2026-06-02
+Date   : 2026-12-23
+Target : https://api.destucikal.site (VPS)
 Stages : 10 VU → 25 VU → 50 VU → 0 VU (total 3 menit)
 
 Endpoints diuji:
@@ -10,23 +11,23 @@ Endpoints diuji:
 
 THRESHOLDS             STATUS
 ─────────────────────────────────────────
-p(95) http_req_duration  ✓  21.56 ms  (threshold: < 2000 ms)
-error rate               ✓  0.00%     (threshold: < 1%)
+p(95) http_req_duration  ✓  236.56 ms  (threshold: < 2000 ms)
+error rate               ✓  0.00%      (threshold: < 1%)
 
 HASIL
 ─────────────────────────────────────────
-Total requests         : 8271
-Requests per second    : 45.68 req/s
-Checks passed          : 100% (8271/8271)
+Total requests         : 7419
+Requests per second    : 40.92 req/s
+Checks passed          : 100% (7419/7419)
 Failed checks          : 0
 
 Response Time per Endpoint:
-  /api/routes        avg=2.44ms  p95=5.54ms   max=46.86ms
-  /api/export/gtfs   avg=15.17ms p95=40.03ms  max=68.54ms
-  /api/realtime/...  avg=1.22ms  p95=3.62ms   max=11.65ms
+  /api/routes        avg=56.67ms  p95=213.65ms  max=1060.50ms
+  /api/export/gtfs   avg=90.18ms  p95=295.36ms  max=1518.12ms
+  /api/realtime/...  avg=46.65ms  p95=166.86ms  max=898.25ms
 
 Overall:
-  avg=6.27ms  min=0.23ms  med=1.57ms  p95=21.56ms  max=68.54ms
+  avg=64.50ms  min=11.37ms  med=27.20ms  p95=236.56ms  max=1518.12ms
 
-KESIMPULAN: Sistem LULUS load test. Semua endpoint merespons jauh
-di bawah threshold 2 detik bahkan pada 50 pengguna bersamaan.
+KESIMPULAN: Sistem LULUS load test pada VPS. Semua endpoint merespons
+jauh di bawah threshold 2 detik bahkan pada 50 pengguna bersamaan.

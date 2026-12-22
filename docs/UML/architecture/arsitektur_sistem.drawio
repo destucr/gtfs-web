@@ -19,7 +19,7 @@
     </mxCell>
 
     <!-- Web Viewer -->
-    <mxCell id="WEB" value="Web Viewer Publik&#xa;React 18 + Mantine UI&#xa;Port :3000" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;" vertex="1" parent="layer_client">
+    <mxCell id="WEB" value="Web Viewer Publik&#xa;React 18 + Mantine UI&#xa;Port :3001" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;" vertex="1" parent="layer_client">
       <mxGeometry x="730" y="50" width="280" height="100" as="geometry" />
     </mxCell>
 

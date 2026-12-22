@@ -2,10 +2,11 @@
  * Stress Test — GTFS-Web API
  * Tool : k6  (https://k6.io)
  * Usage: k6 run testing/scripts/stress_test.js
+ *        BASE_URL=https://api.destucikal.site k6 run testing/scripts/stress_test.js
  *
  * Skenario: Menaikkan beban bertahap dari 25 → 200 VU dalam 7 fase
  * Tujuan  : Menemukan batas maksimum concurrent user sebelum degradasi
- * Sesuai BAB IV tabel 4.12
+ * Sesuai BAB IV tabel 4.23
  */
 import http from 'k6/http';
 import { check, sleep } from 'k6';
@@ -29,7 +30,7 @@ export const options = {
   },
 };
 
-const BASE_URL = 'http://localhost:8080';
+const BASE_URL = __ENV.BASE_URL || 'http://localhost:8080';
 
 export default function () {
   // Fokus pada endpoint paling berat: ekspor GTFS dan realtime feed

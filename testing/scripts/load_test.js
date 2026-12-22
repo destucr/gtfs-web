@@ -2,9 +2,10 @@
  * Load Test — GTFS-Web API
  * Tool : k6  (https://k6.io)
  * Usage: k6 run testing/scripts/load_test.js
+ *        BASE_URL=https://api.destucikal.site k6 run testing/scripts/load_test.js
  *
  * Skenario: 50 Virtual Users (VU) ditingkatkan secara bertahap selama 3 menit
- * Menguji 3 endpoint utama sesuai BAB IV tabel 4.11
+ * Menguji 3 endpoint utama sesuai BAB IV tabel 4.22
  */
 import http from 'k6/http';
 import { check, sleep } from 'k6';
@@ -28,7 +29,7 @@ export const options = {
   },
 };
 
-const BASE_URL = 'http://localhost:8080';
+const BASE_URL = __ENV.BASE_URL || 'http://localhost:8080';
 
 export default function () {
   // Endpoint 1: Daftar Rute
