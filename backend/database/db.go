@@ -160,7 +160,6 @@ func Connect() {
 	if count == 0 {
 		defaultSettings := []models.Setting{
 			{Key: "global_sign_style", Value: "standard"},
-			{Key: "dark_mode", Value: "false"},
 			{Key: "map_provider", Value: "carto"},
 			{Key: "autosave_delay", Value: "2000"},
 		}

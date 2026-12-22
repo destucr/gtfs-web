@@ -1,0 +1,32 @@
+# Production deployment for GTFS-Web on a single VPS.
+#
+# DNS records (A / AAAA -> VPS IP):
+#   gtfs.destucikal.site  -> /var/www/gtfs-web  (Web Viewer)
+#   cms.destucikal.site   -> /var/www/gtfs-cms  (CMS Dashboard)
+#   api.destucikal.site   -> 127.0.0.1:8080     (Go backend)
+#
+# Caddy obtains and renews HTTPS certificates automatically.
+# Install: copy to /etc/caddy/Caddyfile, then run: sudo systemctl reload caddy
+
+gtfs.destucikal.site {
+	root * /var/www/gtfs-web
+	try_files {path} /index.html
+	file_server
+}
+
+cms.destucikal.site {
+	root * /var/www/gtfs-cms
+	try_files {path} /index.html
+	file_server
+
+	# The CMS currently has no built-in login. Generate a hash with:
+	#   caddy hash-password
+	# Then uncomment and replace the hash below to protect the CMS.
+	# basic_auth {
+	# 	admin $2a$14$REPLACE_WITH_CADDY_HASH_PASSWORD_OUTPUT
+	# }
+}
+
+api.destucikal.site {
+	reverse_proxy 127.0.0.1:8080
+}

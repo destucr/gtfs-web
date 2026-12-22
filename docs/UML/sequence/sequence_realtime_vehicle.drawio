@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="1000" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+
+    <mxCell id="2" value="Sequence Diagram — Penyajian Feed Posisi Kendaraan (GTFS Realtime)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="100" y="15" width="1060" height="30" as="geometry" />
+    </mxCell>
+
+    <!-- Lifeline headers -->
+    <mxCell id="L1" value="Simulation Engine&#xa;(Go Goroutine)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="40" y="60" width="140" height="55" as="geometry" />
+    </mxCell>
+    <mxCell id="L2" value="PostgreSQL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="250" y="60" width="130" height="55" as="geometry" />
+    </mxCell>
+    <mxCell id="L3" value="In-Memory&#xa;Vehicle State" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="460" y="60" width="130" height="55" as="geometry" />
+    </mxCell>
+    <mxCell id="L4" value="Backend API&#xa;(Go + Gin)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="670" y="60" width="130" height="55" as="geometry" />
+    </mxCell>
+    <mxCell id="L5" value="Web Viewer&#xa;(React)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="880" y="60" width="130" height="55" as="geometry" />
+    </mxCell>
+    <mxCell id="L6" value="Peta Leaflet" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="1090" y="60" width="130" height="55" as="geometry" />
+    </mxCell>
+
+    <!-- Lifelines -->
+    <mxCell id="ll1" value="" style="dashed=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="L1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="110" y="950" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="ll2" value="" style="dashed=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="L2">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="315" y="950" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="ll3" value="" style="dashed=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="L3">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="525" y="950" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="ll4" value="" style="dashed=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="L4">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="735" y="950" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="ll5" value="" style="dashed=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="L5">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="945" y="950" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="ll6" value="" style="dashed=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="L6">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="1155" y="950" as="targetPoint"/></mxGeometry>
+    </mxCell>
+
+    <!-- LOOP 1: Simulation -->
+    <mxCell id="loop1_box" value="loop [setiap 60 detik] — Siklus Simulasi" style="swimlane;startSize=25;fillColor=none;strokeColor=#666;dashed=1;fontSize=10;fontStyle=3;" vertex="1" parent="1">
+      <mxGeometry x="50" y="140" width="1200" height="270" as="geometry" />
+    </mxCell>
+
+    <mxCell id="m1" value="SELECT trips + shape_points untuk trip aktif" style="html=1;endArrow=open;endFill=0;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="110" y="185" as="sourcePoint"/><mxPoint x="315" y="185" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="m2" value="Data rute dan titik jalur" style="html=1;endArrow=open;endFill=0;dashed=1;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="315" y="210" as="sourcePoint"/><mxPoint x="110" y="210" as="targetPoint"/></mxGeometry>
+    </mxCell>
+
+    <mxCell id="n1" value="Interpolasi posisi tiap kendaraan&#xa;berdasarkan waktu dalam siklus" style="callout;whiteSpace=wrap;html=1;fontSize=10;fillColor=#fffde7;strokeColor=#aaa;" vertex="1" parent="1">
+      <mxGeometry x="40" y="225" width="210" height="50" as="geometry" />
+    </mxCell>
+    <mxCell id="n2" value="Hitung bearing (sudut arah)&#xa;berdasarkan segmen jalur" style="callout;whiteSpace=wrap;html=1;fontSize=10;fillColor=#fffde7;strokeColor=#aaa;" vertex="1" parent="1">
+      <mxGeometry x="40" y="285" width="210" height="50" as="geometry" />
+    </mxCell>
+
+    <mxCell id="m3" value="Perbarui posisi &amp; bearing setiap kendaraan" style="html=1;endArrow=open;endFill=0;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="110" y="360" as="sourcePoint"/><mxPoint x="525" y="360" as="targetPoint"/></mxGeometry>
+    </mxCell>
+
+    <!-- LOOP 2: Consumption -->
+    <mxCell id="loop2_box" value="loop [setiap 5 detik] — Siklus Konsumsi Web Viewer" style="swimlane;startSize=25;fillColor=none;strokeColor=#666;dashed=1;fontSize=10;fontStyle=3;" vertex="1" parent="1">
+      <mxGeometry x="50" y="440" width="1200" height="450" as="geometry" />
+    </mxCell>
+
+    <mxCell id="m4" value="GET /api/realtime/vehicles" style="html=1;endArrow=open;endFill=0;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="945" y="485" as="sourcePoint"/><mxPoint x="735" y="485" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="m5" value="Baca posisi kendaraan terkini" style="html=1;endArrow=open;endFill=0;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="735" y="515" as="sourcePoint"/><mxPoint x="525" y="515" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="m6" value="Map [trip_id → {lat, lon, bearing}]" style="html=1;endArrow=open;endFill=0;dashed=1;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="525" y="545" as="sourcePoint"/><mxPoint x="735" y="545" as="targetPoint"/></mxGeometry>
+    </mxCell>
+
+    <mxCell id="n3" value="Bangun FeedMessage (protobuf)&#xa;sesuai GTFS Realtime 2.0" style="callout;whiteSpace=wrap;html=1;fontSize=10;fillColor=#fffde7;strokeColor=#aaa;" vertex="1" parent="1">
+      <mxGeometry x="665" y="560" width="210" height="50" as="geometry" />
+    </mxCell>
+
+    <mxCell id="m7" value="Respons protobuf binary&#xa;Content-Type: application/x-protobuf" style="html=1;endArrow=open;endFill=0;dashed=1;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="735" y="630" as="sourcePoint"/><mxPoint x="945" y="630" as="targetPoint"/></mxGeometry>
+    </mxCell>
+
+    <mxCell id="n4" value="Decode protobuf (protobufjs)" style="callout;whiteSpace=wrap;html=1;fontSize=10;fillColor=#fffde7;strokeColor=#aaa;" vertex="1" parent="1">
+      <mxGeometry x="870" y="645" width="200" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="n5" value="Bandingkan posisi baru vs lama,&#xa;hitung vektor interpolasi" style="callout;whiteSpace=wrap;html=1;fontSize=10;fillColor=#fffde7;strokeColor=#aaa;" vertex="1" parent="1">
+      <mxGeometry x="870" y="695" width="200" height="50" as="geometry" />
+    </mxCell>
+
+    <mxCell id="m8" value="Animasi ikon kendaraan (lerp interpolation per frame)" style="html=1;endArrow=open;endFill=0;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="945" y="760" as="sourcePoint"/><mxPoint x="1155" y="760" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="m9" value="Rotasi ikon ke sudut bearing" style="html=1;endArrow=open;endFill=0;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="945" y="790" as="sourcePoint"/><mxPoint x="1155" y="790" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="m10" value="Peta diperbarui" style="html=1;endArrow=open;endFill=0;dashed=1;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="1155" y="820" as="sourcePoint"/><mxPoint x="945" y="820" as="targetPoint"/></mxGeometry>
+    </mxCell>
+
+  </root>
+</mxGraphModel>

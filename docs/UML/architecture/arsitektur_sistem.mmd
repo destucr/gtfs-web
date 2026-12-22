@@ -1,0 +1,28 @@
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '13px', 'primaryColor': '#f0f0f0', 'primaryBorderColor': '#333', 'lineColor': '#333', 'clusterBkg': '#fafafa', 'clusterBorder': '#999'}}}%%
+flowchart TB
+    subgraph CLIENT["Lapisan Klien (Browser)"]
+        direction LR
+        CMS["**CMS Dashboard**\nReact 19 + Vite\nTailwind CSS v4\nPort :5173"]
+        WEB["**Web Viewer Publik**\nReact 18 + Mantine UI\nPort :3000"]
+    end
+
+    subgraph BACKEND["Lapisan Backend (Go + Gin) — Port :8080"]
+        direction TB
+        API["**REST API Endpoints**\nGET/POST/PUT/DELETE\n/agencies, /routes, /stops\n/trips, /shapes, /export/gtfs\n/settings, /logs"]
+        RT["**GTFS Realtime Endpoint**\nGET /api/realtime/vehicles\nFormat: Protobuf Binary\n(GTFS-RT 2.0)"]
+        SIM["**Simulation Engine**\nGo Goroutine\nInterpolasi posisi kendaraan\nSiklus: 60 detik"]
+        ORM["**GORM ORM Layer**\nQuery builder\nTransaksi database\nCascade delete"]
+    end
+
+    DB[("**PostgreSQL 15**\nagencies · routes\nstops · trips\ntrip_stops · shape_points\nsettings · activity_logs")]
+
+    OSRM["**OSRM API**\n(Layanan Eksternal)\nRoad-Snapping\nwaypoint routing"]
+
+    CMS -- "REST JSON\n(Axios)" --> API
+    WEB -- "REST JSON +\nProtobuf" --> API
+    WEB -- "Protobuf\nbinary poll\n(5 detik)" --> RT
+    API --> ORM
+    RT --> SIM
+    ORM --> DB
+    SIM --> DB
+    CMS -- "GET /route/v1/driving\n(road-snap)" --> OSRM

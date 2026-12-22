@@ -1,0 +1,51 @@
+@startuml use_case_webviewer
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 11
+skinparam ActorBorderColor #333333
+skinparam ActorBackgroundColor #FFFFFF
+skinparam ActorFontSize 11
+skinparam UsecaseBorderColor #555555
+skinparam UsecaseBackgroundColor #FFFDE7
+skinparam UsecaseFontSize 11
+skinparam ArrowColor #444444
+skinparam ArrowThickness 1.2
+skinparam PackageBorderColor #44885A
+skinparam PackageBorderThickness 1.5
+skinparam PackageBackgroundColor #F0FFF4
+skinparam RectangleBorderColor #555555
+skinparam RectangleBorderThickness 2
+skinparam BackgroundColor #FFFFFF
+skinparam shadowing false
+
+left to right direction
+
+title Use Case Diagram — Web Viewer Publik (Penumpang)
+
+actor "Penumpang\n(Publik)" as PP
+
+rectangle "Web Viewer Publik — Sistem GTFS-Web" {
+
+  package "Eksplorasi Rute" {
+    usecase "Lihat Semua Rute di Peta" as UC9
+    usecase "Lihat Detail Rute" as UC10
+    usecase "Cari Rute & Halte" as UC11
+  }
+
+  package "Informasi Real-Time" {
+    usecase "Lihat Posisi Kendaraan\nReal-Time" as UC12
+  }
+
+  package "Preferensi Tampilan" {
+    usecase "Ganti Tema Tampilan\n(Terang / Gelap)" as UC13
+  }
+
+  UC9 ..> UC10 : <<extend>>
+}
+
+PP --> UC9
+PP --> UC10
+PP --> UC11
+PP --> UC12
+PP --> UC13
+
+@enduml

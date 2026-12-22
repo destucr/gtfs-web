@@ -1,0 +1,40 @@
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '13px', 'actorBkg': '#f0f0f0', 'actorBorder': '#333', 'activationBorderColor': '#333', 'activationBkgColor': '#e8e8e8', 'noteBkgColor': '#fffde7', 'noteBorderColor': '#aaa'}}}%%
+sequenceDiagram
+    actor PNP as Penumpang
+    participant WV as Web Viewer<br/>(React)
+    participant BE as Backend API<br/>(Go + Gin)
+    participant DB as PostgreSQL
+    participant MAP as Peta Leaflet
+
+    Note over PNP,MAP: Dipicu oleh UCS-09 (klik polyline)<br/>atau UCS-10 (pilih dari pencarian)
+
+    Note over PNP,MAP: Alur 1 — Muat dan Tampilkan Detail Rute
+    PNP->>WV: Klik rute di peta atau pilih dari pencarian
+    WV->>BE: GET /api/routes/{id}/detail
+    BE->>DB: SELECT * FROM routes WHERE id = ?
+    DB-->>BE: Data rute (nama, warna, dsb.)
+    BE->>DB: SELECT ts.*, s.name, s.lat, s.lon<br/>FROM trip_stops ts<br/>JOIN stops s ON ts.stop_id = s.id<br/>WHERE ts.trip_id IN<br/>(SELECT id FROM trips WHERE route_id = ?)
+    DB-->>BE: Daftar halte beserta koordinat
+    BE->>DB: SELECT stop_id, arrival_time, departure_time<br/>FROM stop_times<br/>WHERE trip_id IN (...)
+    DB-->>BE: Data jadwal per halte
+    BE-->>WV: 200 { route: { id, short_name, long_name,<br/>color }, stops: [...], schedule: [...] }
+    WV-->>PNP: Panel samping ditampilkan:<br/>nama rute, warna, daftar halte, jadwal
+    WV->>MAP: Sorot polyline rute (weight tebal, opacity 1.0)
+    WV->>MAP: Redup (fade) semua polyline rute lain<br/>(opacity 0.2)
+    MAP-->>WV: Tampilan peta diperbarui
+
+    Note over PNP,MAP: Alur 2 — Klik Halte dalam Daftar Panel
+    PNP->>WV: Klik nama halte di daftar panel
+    WV->>MAP: flyTo { lat, lon } halte terpilih
+    MAP-->>WV: Peta berpindah ke lokasi halte
+    WV->>MAP: Perbesar dan highlight marker halte
+    MAP-->>WV: Marker halte ter-highlight
+    WV-->>PNP: Peta menampilkan lokasi halte
+
+    Note over PNP,MAP: Alur 3 — Tutup Panel Detail
+    PNP->>WV: Klik tombol tutup panel detail
+    WV-->>PNP: Panel samping ditutup
+    WV->>MAP: Kembalikan semua polyline ke opacity normal
+    MAP-->>WV: Tampilan peta kembali normal
+    WV->>MAP: Hapus highlight marker halte
+    MAP-->>WV: Semua marker kembali normal

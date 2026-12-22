@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="950" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+
+    <mxCell id="2" value="Sequence Diagram — Mengelola Rute dan Shape" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="200" y="15" width="900" height="30" as="geometry" />
+    </mxCell>
+
+    <!-- Lifeline headers -->
+    <mxCell id="L1" value="«Aktor»&#xa;Pengelola Data" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="60" y="60" width="130" height="55" as="geometry" />
+    </mxCell>
+    <mxCell id="L2" value="CMS Dashboard&#xa;(React + Axios)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="270" y="60" width="140" height="55" as="geometry" />
+    </mxCell>
+    <mxCell id="L3" value="Backend API&#xa;(Go + Gin)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="510" y="60" width="130" height="55" as="geometry" />
+    </mxCell>
+    <mxCell id="L4" value="PostgreSQL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="740" y="60" width="130" height="55" as="geometry" />
+    </mxCell>
+    <mxCell id="L5" value="OSRM API&#xa;(Eksternal)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="980" y="60" width="130" height="55" as="geometry" />
+    </mxCell>
+
+    <!-- Lifelines (dashed vertical lines) -->
+    <mxCell id="ll1" value="" style="dashed=1;endArrow=none;startArrow=none;exitX=0.5;exitY=1;" edge="1" parent="1" source="L1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="125" y="900" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="ll2" value="" style="dashed=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="L2">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="340" y="900" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="ll3" value="" style="dashed=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="L3">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="575" y="900" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="ll4" value="" style="dashed=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="L4">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="805" y="900" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="ll5" value="" style="dashed=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="L5">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="1045" y="900" as="targetPoint"/></mxGeometry>
+    </mxCell>
+
+    <!-- Separator: Alur 1 -->
+    <mxCell id="sep1" value="Alur 1 — Membuat Rute Baru" style="text;html=1;strokeColor=#666;fillColor=#f0f0f0;align=left;verticalAlign=middle;spacingLeft=10;fontSize=11;fontStyle=3;rounded=1;" vertex="1" parent="1">
+      <mxGeometry x="50" y="140" width="1110" height="25" as="geometry" />
+    </mxCell>
+
+    <!-- Messages Alur 1 -->
+    <mxCell id="m1" value="Klik 'Tambah Rute', isi nama dan warna" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="125" y="185" as="sourcePoint"/><mxPoint x="340" y="185" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="m2" value="POST /api/routes { id, short_name, color, ... }" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="340" y="220" as="sourcePoint"/><mxPoint x="575" y="220" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="m3" value="INSERT INTO routes" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="575" y="250" as="sourcePoint"/><mxPoint x="805" y="250" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="m4" value="Route tersimpan" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;dashed=1;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="805" y="275" as="sourcePoint"/><mxPoint x="575" y="275" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="m5" value="INSERT INTO activity_logs" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="575" y="300" as="sourcePoint"/><mxPoint x="805" y="300" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="m6" value="200 { route }" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;dashed=1;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="575" y="330" as="sourcePoint"/><mxPoint x="340" y="330" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="m7" value="Rute baru muncul di daftar dan peta" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;dashed=1;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="340" y="360" as="sourcePoint"/><mxPoint x="125" y="360" as="targetPoint"/></mxGeometry>
+    </mxCell>
+
+    <!-- Separator: Alur 2 -->
+    <mxCell id="sep2" value="Alur 2 — Menggambar Jalur Rute (Shape)" style="text;html=1;strokeColor=#666;fillColor=#f0f0f0;align=left;verticalAlign=middle;spacingLeft=10;fontSize=11;fontStyle=3;rounded=1;" vertex="1" parent="1">
+      <mxGeometry x="50" y="395" width="1110" height="25" as="geometry" />
+    </mxCell>
+
+    <mxCell id="m8" value="Klik titik di peta (mode gambar aktif)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="125" y="440" as="sourcePoint"/><mxPoint x="340" y="440" as="targetPoint"/></mxGeometry>
+    </mxCell>
+
+    <!-- Alt box -->
+    <mxCell id="alt" value="[alt] Road-Snapping Aktif" style="shape=table;startSize=25;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=left;strokeColor=#666;fillColor=#f5f5f5;" vertex="1" parent="1">
+      <mxGeometry x="50" y="460" width="1110" height="130" as="geometry" />
+    </mxCell>
+    <mxCell id="alt_row1" value="Road-Snapping Aktif" style="swimlane;startSize=25;horizontal=0;fontStyle=3;fontSize=10;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="alt">
+      <mxGeometry y="25" width="1110" height="50" as="geometry" />
+    </mxCell>
+    <mxCell id="alt_row2" value="Road-Snapping Nonaktif" style="swimlane;startSize=25;horizontal=0;fontStyle=3;fontSize=10;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="alt">
+      <mxGeometry y="75" width="1110" height="55" as="geometry" />
+    </mxCell>
+
+    <mxCell id="m9" value="GET /route/v1/driving/{waypoints}" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="340" y="480" as="sourcePoint"/><mxPoint x="1045" y="480" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="m10" value="Koordinat mengikuti geometri jalan" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;dashed=1;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="1045" y="500" as="sourcePoint"/><mxPoint x="340" y="500" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="note_alt" value="Pakai koordinat klik langsung" style="text;html=1;fontSize=10;fontStyle=3;" vertex="1" parent="1">
+      <mxGeometry x="290" y="525" width="260" height="25" as="geometry" />
+    </mxCell>
+
+    <mxCell id="m11" value="Tambah titik ke shape points, render ulang polyline" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;entryX=0.5;entryY=0.5;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="340" y="610" as="sourcePoint"/><mxPoint x="340" y="610" as="targetPoint"/></mxGeometry>
+    </mxCell>
+
+    <mxCell id="m12" value="Klik 'Simpan Jalur'" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="125" y="640" as="sourcePoint"/><mxPoint x="340" y="640" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="m13" value="POST /api/shapes { shape_id, points: [...] }" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="340" y="670" as="sourcePoint"/><mxPoint x="575" y="670" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="m14" value="DELETE lama + bulk INSERT shape_points (transaksi)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="575" y="700" as="sourcePoint"/><mxPoint x="805" y="700" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="m15" value="ShapePoints tersimpan" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;dashed=1;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="805" y="730" as="sourcePoint"/><mxPoint x="575" y="730" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="m16" value="200" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;dashed=1;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="575" y="760" as="sourcePoint"/><mxPoint x="340" y="760" as="targetPoint"/></mxGeometry>
+    </mxCell>
+    <mxCell id="m17" value="Konfirmasi jalur tersimpan" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;dashed=1;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="340" y="790" as="sourcePoint"/><mxPoint x="125" y="790" as="targetPoint"/></mxGeometry>
+    </mxCell>
+
+    <!-- Self message note -->
+    <mxCell id="note1" value="Tambah titik ke shape points,&#xa;render ulang polyline di peta" style="callout;whiteSpace=wrap;html=1;fontSize=10;fillColor=#fffde7;strokeColor=#aaa;" vertex="1" parent="1">
+      <mxGeometry x="200" y="600" width="210" height="50" as="geometry" />
+    </mxCell>
+
+  </root>
+</mxGraphModel>

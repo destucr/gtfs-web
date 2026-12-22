@@ -1,0 +1,30 @@
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '13px', 'primaryColor': '#f0f0f0', 'primaryBorderColor': '#333', 'lineColor': '#333', 'clusterBkg': '#fafafa'}}}%%
+flowchart TD
+    Start([Mulai])
+    Start --> A["Pengelola membuka\nRoute Studio di CMS"]
+    A --> B["Pilih rute & aktifkan\nmode gambar jalur"]
+    B --> C{Road-Snapping\naktif?}
+
+    C -- Ya --> D["Pengguna klik titik\ndi atas peta"]
+    D --> E["Kirim waypoints ke\nOSRM API (eksternal)"]
+    E --> F{OSRM\nberhasil?}
+    F -- Ya --> G["Terima koordinat\nmengikuti geometri jalan"]
+    F -- Gagal --> H["Fallback: gunakan\ngaris lurus antar titik"]
+    G --> I["Tambah koordinat ke\ndaftar shape points"]
+    H --> I
+
+    C -- Tidak --> J["Pengguna klik titik\ndi atas peta"]
+    J --> K["Tambah koordinat klik\nlangsung ke shape points"]
+    K --> I
+
+    I --> L["Render ulang polyline\ndi peta dengan warna rute"]
+    L --> M{Lanjut\nmenggambar?}
+    M -- Ya --> C
+    M -- Tidak --> N{Simpan\nsekarang?}
+    N -- Manual --> O["Klik tombol Simpan"]
+    N -- Otomatis --> P["Auto-save setelah\ndebounce timeout"]
+    O --> Q["POST /api/shapes\n{ shape_id, points: [...] }"]
+    P --> Q
+    Q --> R["Backend bulk-insert\nShapePoints ke PostgreSQL"]
+    R --> S["Respons 200 —\njalur tersimpan"]
+    S --> End([Selesai])

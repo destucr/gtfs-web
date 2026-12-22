@@ -1,0 +1,46 @@
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '13px', 'actorBkg': '#f0f0f0', 'actorBorder': '#333', 'activationBorderColor': '#333', 'activationBkgColor': '#e8e8e8', 'noteBkgColor': '#fffde7', 'noteBorderColor': '#aaa'}}}%%
+sequenceDiagram
+    actor PNP as Penumpang
+    participant WV as Web Viewer<br/>(React)
+    participant BE as Backend API<br/>(Go + Gin)
+    participant DB as PostgreSQL
+    participant MAP as Peta Leaflet
+
+    Note over PNP,MAP: Alur 1 — Pencarian dan Pilih Rute
+    PNP->>WV: Mengetik kata kunci di kotak pencarian
+    WV->>WV: Debounce 300 ms<br/>(tunggu pengguna berhenti mengetik)
+    WV->>BE: GET /api/search?q=[kata_kunci]
+    BE->>DB: SELECT id, short_name, long_name<br/>FROM routes<br/>WHERE short_name ILIKE '%q%'<br/>OR long_name ILIKE '%q%'
+    DB-->>BE: Daftar rute yang cocok
+    BE->>DB: SELECT id, name, lat, lon<br/>FROM stops<br/>WHERE name ILIKE '%q%'
+    DB-->>BE: Daftar halte yang cocok
+    BE-->>WV: 200 { routes: [...], stops: [...] }
+    WV-->>PNP: Dropdown hasil pencarian ditampilkan<br/>(rute dan halte dikelompokkan)
+    PNP->>WV: Pilih rute dari hasil pencarian
+    WV->>WV: Pan peta ke titik tengah<br/>polyline rute terpilih
+    WV->>MAP: flyTo koordinat tengah rute,<br/>zoom level disesuaikan
+    MAP-->>WV: Peta berpindah ke lokasi rute
+    WV->>WV: Sorot polyline rute yang dipilih
+
+    Note over PNP,MAP: Extend ke UCS-11 — Detail Rute
+    WV->>BE: GET /api/routes/{id}/detail
+    BE->>DB: SELECT route + trip_stops + stop_times
+    DB-->>BE: Data detail rute
+    BE-->>WV: 200 { route, stops, schedule }
+    WV-->>PNP: Panel detail rute ditampilkan
+
+    Note over PNP,MAP: Alur 2 — Pencarian dan Pilih Halte
+    PNP->>WV: Pilih halte dari hasil pencarian
+    WV->>MAP: flyTo { lat, lon } halte,<br/>zoom level 16
+    MAP-->>WV: Peta berpindah ke lokasi halte
+    WV->>MAP: Tampilkan popup informasi halte
+    MAP-->>WV: Popup ditampilkan
+    WV-->>PNP: Lokasi halte ditampilkan di peta
+
+    Note over PNP,MAP: Alur 3 — Tidak Ada Hasil
+    PNP->>WV: Ketik kata kunci yang tidak cocok
+    WV->>BE: GET /api/search?q=[kata_kunci]
+    BE->>DB: Query routes + stops
+    DB-->>BE: Hasil kosong
+    BE-->>WV: 200 { routes: [], stops: [] }
+    WV-->>PNP: Tampilkan pesan<br/>"Tidak ada rute atau halte yang cocok"

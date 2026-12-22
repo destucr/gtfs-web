@@ -1,0 +1,41 @@
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '14px', 'primaryColor': '#f5f5f5', 'primaryBorderColor': '#333', 'lineColor': '#333'}}}%%
+flowchart LR
+    PD["«Aktor»\nPengelola Data\n(Dinas Perhubungan)"]
+    PP["«Aktor»\nPenumpang\n(Publik)"]
+
+    subgraph SYS["Sistem GTFS-Web"]
+        direction TB
+        subgraph CMS["CMS Dashboard"]
+            direction TB
+            UC1(["Kelola Operator / Agency"])
+            UC2(["Kelola Rute"])
+            UC3(["Gambar Jalur Rute\n(Road-Snapping)"])
+            UC4(["Kelola Halte"])
+            UC5(["Kelola Trip & Jadwal"])
+            UC6(["Ekspor Bundle GTFS"])
+            UC7(["Lihat Audit Log"])
+            UC8(["Atur Pengaturan Sistem"])
+        end
+        subgraph WEB["Web Viewer Publik"]
+            direction TB
+            UC9(["Lihat Semua Rute di Peta"])
+            UC10(["Lihat Detail Rute"])
+            UC11(["Cari Rute & Halte"])
+            UC12(["Lihat Posisi Kendaraan\nReal-Time"])
+            UC13(["Ganti Tema Tampilan"])
+        end
+    end
+
+    PD --> UC1
+    PD --> UC2
+    PD --> UC3
+    PD --> UC4
+    PD --> UC5
+    PD --> UC6
+    PD --> UC7
+    PD --> UC8
+    PP --> UC9
+    PP --> UC10
+    PP --> UC11
+    PP --> UC12
+    PP --> UC13

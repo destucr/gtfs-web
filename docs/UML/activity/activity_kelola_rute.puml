@@ -1,0 +1,70 @@
+@startuml activity_kelola_rute
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 11
+skinparam ActivityBorderColor #333333
+skinparam ActivityBackgroundColor #EAF4FB
+skinparam ActivityBorderThickness 1.5
+skinparam ActivityDiamondBackgroundColor #FFF9C4
+skinparam ActivityDiamondBorderColor #B8860B
+skinparam ActivityStartColor #000000
+skinparam ActivityEndColor #000000
+skinparam ArrowColor #444444
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #FFFDE7
+skinparam NoteBorderColor #AAAAAA
+skinparam BackgroundColor #FFFFFF
+skinparam shadowing false
+
+title <size:13><b>Activity Diagram — Kelola Rute (UCS-03)</b></size>
+
+start
+
+:Pengelola Data membuka menu Routes di CMS;
+:Sistem menampilkan daftar rute yang tersedia;
+
+if (Pilih aksi?) then (Tambah)
+  :Klik tombol "Tambah Rute";
+  :Isi formulir: short_name, long_name, warna rute;
+  if (Formulir valid?) then (Ya)
+    :Kirim POST /api/routes\n{ short_name, long_name, color, agency_id };
+    :Backend INSERT ke tabel routes;
+    :Backend INSERT ke activity_logs\n"Created Route: [short_name]";
+    :Respons 201 — rute baru tersimpan;
+    :Sistem membuka Route Studio\nuntuk rute yang baru dibuat;
+    note right
+      Pengelola dapat langsung
+      menggambar jalur rute
+      di Route Studio
+    end note
+  else (Tidak)
+    :Tampilkan pesan error validasi;
+  endif
+else if (Pilih aksi?) then (Ubah)
+  :Pilih rute dari daftar;
+  :Sistem mengisi formulir dengan data rute saat ini;
+  :Pengelola memodifikasi short_name / long_name / warna;
+  :Kirim PUT /api/routes/{id}\n{ short_name, long_name, color };
+  :Backend UPDATE tabel routes;
+  :Backend INSERT ke activity_logs\n"Updated Route: [short_name]";
+  :Respons 200 — data rute diperbarui;
+  :Daftar dan tampilan polyline diperbarui di CMS;
+else (Hapus)
+  :Pilih rute dari daftar;
+  :Tampilkan dialog konfirmasi:\n"Menghapus rute ini juga menghapus\ntrip dan shape_points terkait";
+  if (Pengelola mengkonfirmasi?) then (Ya)
+    :Kirim DELETE /api/routes/{id};
+    :Backend memulai transaksi database;
+    :DELETE shape_points WHERE route_id = {id};
+    :DELETE trips WHERE route_id = {id};
+    :DELETE routes WHERE id = {id};
+    :Backend INSERT ke activity_logs\n"Deleted Route: [short_name] (cascade)";
+    :Commit transaksi;
+    :Respons 200 — rute beserta data terkait dihapus;
+    :Polyline rute hilang dari peta;
+  else (Batal)
+    :Kembali ke daftar rute;
+  endif
+endif
+
+stop
+@enduml

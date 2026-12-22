@@ -16,16 +16,7 @@ import {
 
 const ShortcutManager: React.FC = () => {
   const navigate = useNavigate();
-  const { setSelectedEntityId, setQuickMode, settings } = useWorkspace();
-
-  // Sync dark mode to document root
-  useEffect(() => {
-    if (settings['dark_mode'] === 'true') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  }, [settings]);
+  const { setSelectedEntityId, setQuickMode } = useWorkspace();
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -121,7 +112,7 @@ const WorkspaceContainer: React.FC = () => {
   const isHome = location.pathname === '/';
   const isSettings = location.pathname === '/settings';
   return (
-    <div className="flex-1 h-full overflow-hidden relative text-zinc-900 dark:text-zinc-100 font-bold bg-zinc-50 dark:bg-zinc-900">
+    <div className="flex-1 h-full overflow-hidden relative text-zinc-900 font-bold bg-zinc-50">
       <FloatingFeedback />
       {!isHome && !isSettings && <><MapHUD /><QuickActionMenu /></>}
       <div className={`absolute inset-0 ${isHome || isSettings ? 'z-30 pointer-events-auto' : 'z-20 pointer-events-none'}`}>
@@ -163,7 +154,7 @@ function App() {
   return (
     <Router>
       <WorkspaceProvider>
-        <div className="flex h-full w-full overflow-hidden bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 font-sans">
+        <div className="flex h-full w-full overflow-hidden bg-zinc-50 text-zinc-900 font-sans">
           <Navigation />
           <main className="flex-1 flex flex-col min-w-0 overflow-hidden relative">
             <ShortcutManager />

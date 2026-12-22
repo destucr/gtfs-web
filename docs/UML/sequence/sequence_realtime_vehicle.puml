@@ -1,0 +1,55 @@
+@startuml sequence_realtime_vehicle
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 11
+skinparam SequenceActorBorderColor #333333
+skinparam SequenceActorBackgroundColor #FFFFFF
+skinparam SequenceParticipantBorderColor #444444
+skinparam SequenceParticipantBackgroundColor #EAF4FB
+skinparam SequenceParticipantFontSize 11
+skinparam SequenceActorFontSize 11
+skinparam SequenceArrowColor #333333
+skinparam SequenceArrowThickness 1.2
+skinparam SequenceLifeLineBorderColor #888888
+skinparam SequenceLifeLineBackgroundColor #F5F5F5
+skinparam SequenceGroupBorderColor #888888
+skinparam SequenceGroupBackgroundColor #FFFDE7
+skinparam NoteBackgroundColor #FFFDE7
+skinparam NoteBorderColor #AAAAAA
+skinparam BackgroundColor #FFFFFF
+skinparam shadowing false
+
+title <size:13><b>Sequence Diagram — Penyajian Feed Posisi Kendaraan (GTFS Realtime)</b></size>
+
+participant "Simulation Engine\n(Go Goroutine)" as SE
+database "PostgreSQL" as DB
+participant "In-Memory\nVehicle State" as MEM
+participant "Backend API\n(Go + Gin)" as BE
+participant "Web Viewer\n(React)" as WV
+participant "Peta Leaflet" as MAP
+
+== Siklus Simulasi — Setiap 60 Detik ==
+
+loop Setiap 60 detik
+  SE -> DB : SELECT trips + shape_points untuk trip aktif
+  DB --> SE : Data rute dan titik jalur
+  SE -> SE : Interpolasi posisi kendaraan\nberdasarkan waktu dalam siklus
+  SE -> SE : Hitung bearing (sudut arah)\nberdasarkan segmen jalur
+  SE -> MEM : Perbarui posisi & bearing setiap kendaraan
+end
+
+== Siklus Konsumsi — Setiap 5 Detik ==
+
+loop Setiap 5 detik
+  WV -> BE : GET /api/realtime/vehicles
+  BE -> MEM : Baca posisi kendaraan terkini
+  MEM --> BE : Map [trip_id → {lat, lon, bearing}]
+  BE -> BE : Bangun FeedMessage (protobuf)\nsesuai GTFS Realtime 2.0
+  BE --> WV : Respons protobuf binary\n(application/x-protobuf)
+  WV -> WV : Decode protobuf (protobufjs)
+  WV -> WV : Bandingkan posisi baru vs lama,\nhitung vektor interpolasi
+  WV -> MAP : Animasi ikon kendaraan (lerp interpolation)
+  WV -> MAP : Rotasi ikon ke sudut bearing
+  MAP --> WV : Peta diperbarui
+end
+
+@enduml

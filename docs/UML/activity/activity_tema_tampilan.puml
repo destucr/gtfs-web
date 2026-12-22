@@ -1,0 +1,44 @@
+@startuml activity_tema_tampilan
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 11
+skinparam ActivityBorderColor #333333
+skinparam ActivityBackgroundColor #EAF4FB
+skinparam ActivityBorderThickness 1.5
+skinparam ActivityDiamondBackgroundColor #FFF9C4
+skinparam ActivityDiamondBorderColor #B8860B
+skinparam ActivityStartColor #000000
+skinparam ActivityEndColor #000000
+skinparam ArrowColor #444444
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #FFFDE7
+skinparam NoteBorderColor #AAAAAA
+skinparam BackgroundColor #FFFFFF
+skinparam shadowing false
+
+title <size:13><b>Activity Diagram — Ganti Tema Tampilan (UCS-13)</b></size>
+
+start
+
+:Penumpang mengklik tombol toggle\nikon matahari / bulan di Web Viewer;
+:Sistem membaca preferensi tema saat ini\ndari localStorage;
+
+if (Tema saat ini?) then (Light)
+  :Tambahkan class "dark" ke root elemen HTML;
+  :Ganti tile layer peta ke URL tema gelap\n(CartoDB Dark Matter);
+  :Simpan nilai "dark" ke localStorage\n(key: "theme");
+else (Dark)
+  :Hapus class "dark" dari root elemen HTML;
+  :Ganti tile layer peta ke URL tema terang\n(OpenStreetMap Standard);
+  :Simpan nilai "light" ke localStorage\n(key: "theme");
+endif
+
+:Antarmuka Web Viewer diperbarui\nke tema baru secara instan;
+note right
+  Tidak ada request ke backend —
+  semua perubahan dilakukan
+  di sisi klien (React state +
+  localStorage)
+end note
+
+stop
+@enduml

@@ -1,0 +1,55 @@
+@startuml activity_audit_log
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 11
+skinparam ActivityBorderColor #333333
+skinparam ActivityBackgroundColor #EAF4FB
+skinparam ActivityBorderThickness 1.5
+skinparam ActivityDiamondBackgroundColor #FFF9C4
+skinparam ActivityDiamondBorderColor #B8860B
+skinparam ActivityStartColor #000000
+skinparam ActivityEndColor #000000
+skinparam ArrowColor #444444
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #FFFDE7
+skinparam NoteBorderColor #AAAAAA
+skinparam BackgroundColor #FFFFFF
+skinparam shadowing false
+
+title <size:13><b>Activity Diagram — Lihat Audit Log (UCS-07)</b></size>
+
+start
+
+:Administrator membuka menu Activity Log di CMS;
+:Kirim GET /api/activity-logs?page=1&limit=50\nke backend;
+:Backend SELECT dari tabel activity_logs\nORDER BY created_at DESC;
+:Respons 200 — daftar log aktivitas;
+:Sistem menampilkan tabel kronologis:\ntimestamp, aktor, jenis operasi, entitas;
+
+if (Administrator ingin memfilter?) then (Ya)
+  if (Filter berdasarkan?) then (Jenis Operasi)
+    :Pilih jenis operasi dari dropdown\n(CREATE / UPDATE / DELETE);
+    :Kirim GET /api/activity-logs?type=CREATE;
+    note right
+      Query parameter
+      diteruskan ke backend
+    end note
+  else (Rentang Tanggal)
+    :Isi tanggal mulai dan tanggal akhir;
+    :Kirim GET /api/activity-logs\n?from=YYYY-MM-DD&to=YYYY-MM-DD;
+  endif
+  :Backend menerapkan filter pada query SQL;
+  :Respons 200 — log terfilter;
+  :Sistem memperbarui tabel dengan hasil filter;
+else (Tidak)
+endif
+
+if (Administrator ingin halaman berikutnya?) then (Ya)
+  :Klik tombol navigasi halaman;
+  :Kirim GET /api/activity-logs?page=N&limit=50;
+  :Backend mengembalikan halaman log berikutnya;
+  :Sistem memperbarui tabel;
+else (Tidak)
+endif
+
+stop
+@enduml

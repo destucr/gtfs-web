@@ -1,0 +1,32 @@
+=== LOAD TEST SUMMARY — GTFS-Web API ===
+Tool   : k6 v1.7.1
+Date   : 2026-06-02
+Stages : 10 VU → 25 VU → 50 VU → 0 VU (total 3 menit)
+
+Endpoints diuji:
+  1. GET /api/routes         (daftar rute)
+  2. GET /api/export/gtfs    (ekspor bundle GTFS)
+  3. GET /api/realtime/vehicles (feed kendaraan)
+
+THRESHOLDS             STATUS
+─────────────────────────────────────────
+p(95) http_req_duration  ✓  21.56 ms  (threshold: < 2000 ms)
+error rate               ✓  0.00%     (threshold: < 1%)
+
+HASIL
+─────────────────────────────────────────
+Total requests         : 8271
+Requests per second    : 45.68 req/s
+Checks passed          : 100% (8271/8271)
+Failed checks          : 0
+
+Response Time per Endpoint:
+  /api/routes        avg=2.44ms  p95=5.54ms   max=46.86ms
+  /api/export/gtfs   avg=15.17ms p95=40.03ms  max=68.54ms
+  /api/realtime/...  avg=1.22ms  p95=3.62ms   max=11.65ms
+
+Overall:
+  avg=6.27ms  min=0.23ms  med=1.57ms  p95=21.56ms  max=68.54ms
+
+KESIMPULAN: Sistem LULUS load test. Semua endpoint merespons jauh
+di bawah threshold 2 detik bahkan pada 50 pengguna bersamaan.

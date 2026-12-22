@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="800" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+
+    <mxCell id="2" value="Arsitektur Sistem GTFS-Web" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="300" y="15" width="600" height="30" as="geometry" />
+    </mxCell>
+
+    <!-- Layer: Klien -->
+    <mxCell id="layer_client" value="Lapisan Klien (Browser)" style="swimlane;startSize=30;fillColor=#f5f5f5;strokeColor=#666;fontSize=13;fontStyle=3;rounded=1;dashed=1;" vertex="1" parent="1">
+      <mxGeometry x="50" y="60" width="1100" height="180" as="geometry" />
+    </mxCell>
+
+    <!-- CMS Dashboard -->
+    <mxCell id="CMS" value="CMS Dashboard&#xa;React 19 + Vite + Tailwind CSS v4&#xa;Port :5173" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;" vertex="1" parent="layer_client">
+      <mxGeometry x="80" y="50" width="280" height="100" as="geometry" />
+    </mxCell>
+
+    <!-- Web Viewer -->
+    <mxCell id="WEB" value="Web Viewer Publik&#xa;React 18 + Mantine UI&#xa;Port :3000" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;" vertex="1" parent="layer_client">
+      <mxGeometry x="730" y="50" width="280" height="100" as="geometry" />
+    </mxCell>
+
+    <!-- Layer: Backend -->
+    <mxCell id="layer_backend" value="Lapisan Backend — Go + Gin (Port :8080)" style="swimlane;startSize=30;fillColor=#fff9e6;strokeColor=#d6b656;fontSize=13;fontStyle=3;rounded=1;" vertex="1" parent="1">
+      <mxGeometry x="50" y="290" width="1100" height="230" as="geometry" />
+    </mxCell>
+
+    <!-- REST API -->
+    <mxCell id="API" value="REST API Endpoints&#xa;GET/POST/PUT/DELETE&#xa;/agencies · /routes · /stops&#xa;/trips · /shapes · /export/gtfs&#xa;/settings · /logs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="layer_backend">
+      <mxGeometry x="50" y="50" width="230" height="140" as="geometry" />
+    </mxCell>
+
+    <!-- Realtime Endpoint -->
+    <mxCell id="RT" value="GTFS Realtime Endpoint&#xa;GET /api/realtime/vehicles&#xa;Format: Protobuf Binary&#xa;(GTFS-RT 2.0)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="layer_backend">
+      <mxGeometry x="320" y="50" width="220" height="120" as="geometry" />
+    </mxCell>
+
+    <!-- Simulation Engine -->
+    <mxCell id="SIM" value="Simulation Engine&#xa;(Go Goroutine)&#xa;Interpolasi posisi kendaraan&#xa;Siklus: 60 detik" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="layer_backend">
+      <mxGeometry x="580" y="50" width="210" height="120" as="geometry" />
+    </mxCell>
+
+    <!-- GORM -->
+    <mxCell id="ORM" value="GORM ORM Layer&#xa;Query builder&#xa;Transaksi database&#xa;Cascade delete" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="layer_backend">
+      <mxGeometry x="830" y="50" width="210" height="120" as="geometry" />
+    </mxCell>
+
+    <!-- Database -->
+    <mxCell id="DB" value="PostgreSQL 15&#xa;agencies · routes&#xa;stops · trips&#xa;trip_stops · shape_points&#xa;settings · activity_logs" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="480" y="580" width="240" height="150" as="geometry" />
+    </mxCell>
+
+    <!-- OSRM -->
+    <mxCell id="OSRM" value="OSRM API&#xa;(Layanan Eksternal)&#xa;Road-Snapping&#xa;Waypoint Routing" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="960" y="120" width="180" height="100" as="geometry" />
+    </mxCell>
+
+    <!-- Arrows -->
+    <!-- CMS → Backend REST -->
+    <mxCell id="a1" value="REST JSON (Axios)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;exitX=0.5;exitY=1;entryX=0.25;entryY=0;" edge="1" parent="1" source="CMS" target="layer_backend">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Web → Backend REST + Protobuf -->
+    <mxCell id="a2" value="REST JSON + Protobuf poll (5s)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;exitX=0.5;exitY=1;entryX=0.75;entryY=0;" edge="1" parent="1" source="WEB" target="layer_backend">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Backend ORM → DB -->
+    <mxCell id="a3" value="SQL (GORM)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="ORM" target="DB">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Simulation → DB -->
+    <mxCell id="a4" value="SELECT trips + shapes" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;" edge="1" parent="1" source="SIM" target="DB">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- CMS → OSRM -->
+    <mxCell id="a5" value="Road-Snap&#xa;GET /route/v1/..." style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;dashed=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="CMS" target="OSRM">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Realtime ↔ Simulation (internal) -->
+    <mxCell id="a6" value="baca memory state" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="layer_backend" source="RT" target="SIM">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- API → ORM (internal) -->
+    <mxCell id="a7" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;" edge="1" parent="layer_backend" source="API" target="ORM">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+  </root>
+</mxGraphModel>

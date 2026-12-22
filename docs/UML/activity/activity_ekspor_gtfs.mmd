@@ -1,0 +1,24 @@
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '13px', 'primaryColor': '#f0f0f0', 'primaryBorderColor': '#333', 'lineColor': '#333'}}}%%
+flowchart TD
+    Start([Mulai])
+    Start --> A["Pengelola klik tombol\nEkspor Bundle GTFS di CMS"]
+    A --> B["CMS mengirim permintaan\nGET /api/export/gtfs"]
+    B --> C["Backend query semua tabel:\nagencies, routes, stops,\ntrips, trip_stops, shape_points"]
+    C --> D["Transformasi data ke\nformat CSV sesuai GTFS Static"]
+
+    D --> E1["Buat agency.txt\n(dari tabel agencies)"]
+    D --> E2["Buat stops.txt\n(dari tabel stops)"]
+    D --> E3["Buat routes.txt\n(dari routes + agencies)"]
+    D --> E4["Buat trips.txt\n(dari trips + routes)"]
+    D --> E5["Buat stop_times.txt\n(dari trip_stops + stops)"]
+    D --> E6["Buat shapes.txt\n(dari shape_points)"]
+    D --> E7["Buat calendar.txt\n(dari service_id unik)"]
+
+    E1 & E2 & E3 & E4 & E5 & E6 & E7 --> F["Kompres semua berkas\nmenjadi gtfs_export.zip\nmenggunakan archive/zip Go"]
+    F --> G{Bundle\nvalid?}
+    G -- Ya --> H["Kirim HTTP Response\nContent-Type: application/zip\nFilename: gtfs_export.zip"]
+    G -- Tidak --> I["Return HTTP 500\npesan error"]
+    H --> J["Browser mengunduh\nfile ZIP secara otomatis"]
+    J --> K["Pengelola menggunakan bundle\nuntuk validasi atau upload\nke platform pihak ketiga"]
+    K --> End([Selesai])
+    I --> End

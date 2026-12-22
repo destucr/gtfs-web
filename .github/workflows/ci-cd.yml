@@ -1,0 +1,135 @@
+name: GTFS-Web CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: gtfs-web-production
+  cancel-in-progress: false
+
+env:
+  VITE_API_BASE_URL: https://api.destucikal.site/api
+
+jobs:
+  build:
+    name: Build backend and frontends
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+
+      - name: Build Go backend
+        working-directory: backend
+        run: go build ./...
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: |
+            frontend/cms/package-lock.json
+            frontend/web/package-lock.json
+
+      - name: Install and build CMS Dashboard
+        working-directory: frontend/cms
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install and build Web Viewer
+        working-directory: frontend/web
+        run: |
+          npm ci
+          npm run build
+
+      - name: Upload CMS build
+        uses: actions/upload-artifact@v4
+        with:
+          name: cms-dist
+          path: frontend/cms/dist
+          if-no-files-found: error
+
+      - name: Upload Web Viewer build
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-dist
+          path: frontend/web/dist
+          if-no-files-found: error
+
+  deploy:
+    name: Deploy to VPS
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download CMS build
+        uses: actions/download-artifact@v4
+        with:
+          name: cms-dist
+          path: dist/cms
+
+      - name: Download Web Viewer build
+        uses: actions/download-artifact@v4
+        with:
+          name: web-dist
+          path: dist/web
+
+      - name: Configure SSH
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts
+
+      - name: Pull latest code and rebuild backend
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_APP_DIR: ${{ secrets.VPS_APP_DIR }}
+        run: |
+          ssh -i ~/.ssh/id_ed25519 "$VPS_USER@$VPS_HOST" "
+            set -e
+            cd '$VPS_APP_DIR'
+            git fetch origin main
+            git reset --hard origin/main
+            docker compose up -d --build
+          "
+
+      - name: Upload CMS Dashboard build
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+        run: |
+          tar -C dist/cms -czf - . | ssh -i ~/.ssh/id_ed25519 "$VPS_USER@$VPS_HOST" "
+            set -e
+            mkdir -p /var/www/gtfs-cms
+            find /var/www/gtfs-cms -mindepth 1 -maxdepth 1 -exec rm -rf {} +
+            tar -xzf - -C /var/www/gtfs-cms
+          "
+
+      - name: Upload Web Viewer build
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+        run: |
+          tar -C dist/web -czf - . | ssh -i ~/.ssh/id_ed25519 "$VPS_USER@$VPS_HOST" "
+            set -e
+            mkdir -p /var/www/gtfs-web
+            find /var/www/gtfs-web -mindepth 1 -maxdepth 1 -exec rm -rf {} +
+            tar -xzf - -C /var/www/gtfs-web
+          "

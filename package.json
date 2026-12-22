@@ -4,6 +4,10 @@
   "description": "A professional, full-stack transit management ecosystem designed for designing, managing, and visualizing General Transit Feed Specification (GTFS) data. The platform features an immersive, GIS-desktop-inspired CMS and a modern public-facing live map.",
   "main": "index.js",
   "scripts": {
+    "dev": "npm run dev:cms & npm run dev:web",
+    "dev:cms": "npm --prefix frontend/cms run dev",
+    "dev:web": "npm --prefix frontend/web run dev",
+    "dev:backend": "cd backend && go run main.go",
     "screenshots": "node scripts/capture_screenshots.js",
     "seed": "docker exec -i gtfs_postgres psql -U ${POSTGRES_USER} -d ${POSTGRES_DB} < backend/seed_purbalingga.sql",
     "build:cms:porto": "node scripts/build-cms-for-porto.js",

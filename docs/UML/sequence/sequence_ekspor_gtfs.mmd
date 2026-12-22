@@ -1,0 +1,40 @@
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '13px', 'actorBkg': '#f0f0f0', 'actorBorder': '#333', 'activationBorderColor': '#333', 'activationBkgColor': '#e8e8e8', 'noteBkgColor': '#fffde7', 'noteBorderColor': '#aaa'}}}%%
+sequenceDiagram
+    actor PD as Pengelola Data
+    participant CMS as CMS Dashboard<br/>(React + Axios)
+    participant BE as Backend API<br/>(Go + Gin)
+    participant DB as PostgreSQL
+
+    Note over PD,DB: Alur 1 — Ekspor Bundle GTFS
+    PD->>CMS: Klik tombol "Ekspor Bundle GTFS"
+    CMS->>BE: GET /api/export/gtfs
+    BE->>DB: SELECT * FROM agencies
+    DB-->>BE: Data agencies
+    BE->>DB: SELECT * FROM routes
+    DB-->>BE: Data routes
+    BE->>DB: SELECT * FROM stops
+    DB-->>BE: Data stops
+    BE->>DB: SELECT * FROM trips
+    DB-->>BE: Data trips
+    BE->>DB: SELECT * FROM trip_stops<br/>JOIN stop_times
+    DB-->>BE: Data trip_stops + stop_times
+    BE->>DB: SELECT * FROM shape_points<br/>ORDER BY shape_id, sequence
+    DB-->>BE: Data shape_points
+    BE->>BE: Transformasi data ke format CSV<br/>sesuai GTFS Static Specification
+    BE->>BE: Buat archive ZIP (agency, routes,<br/>stops, trips, stop_times, shapes, calendar)
+    BE-->>CMS: HTTP 200 — binary stream ZIP<br/>Content-Type: application/zip
+    CMS-->>PD: Browser mengunduh gtfs_export.zip secara otomatis
+
+    Note over PD,DB: Alur 2 — Validasi Bundle GTFS
+    PD->>CMS: Klik tombol "Validasi GTFS"
+    CMS->>BE: GET /api/export/gtfs/validate
+    BE->>DB: Query semua tabel seperti pada Alur 1
+    DB-->>BE: Data lengkap
+    BE->>BE: Jalankan validasi aturan GTFS:<br/>- agency_id tidak kosong<br/>- stop lat/lon dalam rentang valid<br/>- setiap trip memiliki minimal 2 halte<br/>- stop_times urutan tidak terputus
+    alt Validasi lulus
+        BE-->>CMS: 200 { valid: true, warnings: [] }
+        CMS-->>PD: Tampilkan pesan "Bundle GTFS valid"
+    else Validasi gagal
+        BE-->>CMS: 200 { valid: false, errors: [...] }
+        CMS-->>PD: Tampilkan daftar kesalahan validasi
+    end

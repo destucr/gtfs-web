@@ -1,0 +1,54 @@
+@startuml arsitektur_sistem
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 11
+skinparam ComponentBorderColor #444444
+skinparam ComponentBackgroundColor #EAF4FB
+skinparam ComponentFontSize 11
+skinparam PackageBorderColor #666666
+skinparam PackageBorderThickness 1.5
+skinparam PackageBackgroundColor #FAFAFA
+skinparam PackageFontSize 12
+skinparam PackageFontStyle bold
+skinparam DatabaseBorderColor #B8860B
+skinparam DatabaseBackgroundColor #FFF9C4
+skinparam ArrowColor #444444
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #FFFDE7
+skinparam NoteBorderColor #AAAAAA
+skinparam BackgroundColor #FFFFFF
+skinparam shadowing false
+
+title Arsitektur Sistem GTFS-Web
+
+package "Lapisan Klien (Browser)" {
+  [CMS Dashboard\nReact 19 + Vite\nTailwind CSS v4\nPort :5173] as CMS
+  [Web Viewer Publik\nReact 18 + Mantine UI\nPort :3000] as WEB
+}
+
+package "Lapisan Backend — Go + Gin (Port :8080)" {
+  [REST API\n/agencies  /routes  /stops\n/trips  /shapes  /export/gtfs\n/settings  /logs] as API
+  [GTFS Realtime\nGET /api/realtime/vehicles\nFormat: Protobuf Binary] as RT
+  [Simulation Engine\n(Go Goroutine)\nSiklus: 60 detik] as SIM
+  [GORM ORM Layer] as ORM
+}
+
+database "PostgreSQL 15\nagencies · routes\nstops · trips\ntrip_stops · shape_points\nsettings · activity_logs" as DB
+
+[OSRM API\n(Eksternal)\nRoad-Snapping] as OSRM
+
+CMS --> API : REST JSON\n(Axios)
+WEB --> API : REST JSON
+WEB --> RT : Protobuf poll\n(5 detik)
+API --> ORM : query / mutate
+RT --> SIM : baca state
+SIM --> DB : SELECT trips\n+ shapes
+ORM --> DB : SQL
+CMS --> OSRM : GET /route/v1/...\n(road-snap)
+
+note right of RT
+  Content-Type:
+  application/x-protobuf
+  (GTFS-RT 2.0)
+end note
+
+@enduml

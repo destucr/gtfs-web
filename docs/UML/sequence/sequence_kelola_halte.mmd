@@ -1,0 +1,44 @@
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '13px', 'actorBkg': '#f0f0f0', 'actorBorder': '#333', 'activationBorderColor': '#333', 'activationBkgColor': '#e8e8e8', 'noteBkgColor': '#fffde7', 'noteBorderColor': '#aaa'}}}%%
+sequenceDiagram
+    actor PD as Pengelola Data
+    participant CMS as CMS Dashboard<br/>(React + Axios)
+    participant MAP as Peta Leaflet
+    participant BE as Backend API<br/>(Go + Gin)
+    participant DB as PostgreSQL
+
+    Note over PD,DB: Alur 1 — Tambah Halte Baru
+    PD->>CMS: Klik tombol "Tambah Halte"
+    CMS->>MAP: Aktifkan mode klik peta
+    PD->>MAP: Klik titik lokasi di peta
+    MAP-->>CMS: Event click: { lat, lon }
+    CMS-->>PD: Koordinat otomatis terisi di formulir
+    PD->>CMS: Isi nama halte, klik "Simpan"
+    CMS->>BE: POST /api/stops<br/>{ name, lat, lon }
+    BE->>DB: INSERT INTO stops<br/>{ id, name, lat, lon }
+    DB-->>BE: Stop tersimpan
+    BE->>DB: INSERT INTO activity_logs<br/>"Created Stop: [nama]"
+    BE-->>CMS: 201 { stop }
+    CMS->>MAP: Tambah marker halte<br/>di koordinat { lat, lon }
+    CMS-->>PD: Marker halte baru muncul di peta
+
+    Note over PD,DB: Alur 2 — Ubah Halte (Nama)
+    PD->>CMS: Pilih halte dari daftar,<br/>edit nama halte
+    CMS->>BE: PUT /api/stops/{id}<br/>{ name, lat, lon }
+    BE->>DB: UPDATE stops SET name = ?<br/>WHERE id = ?
+    DB-->>BE: Rows affected: 1
+    BE->>DB: INSERT INTO activity_logs<br/>"Updated Stop: [nama]"
+    BE-->>CMS: 200 { stop }
+    CMS->>MAP: Perbarui tooltip marker halte
+    CMS-->>PD: Data halte diperbarui
+
+    Note over PD,DB: Alur 3 — Ubah Halte (Geser Marker)
+    PD->>MAP: Drag marker halte ke lokasi baru
+    MAP-->>CMS: Event dragend: { lat, lon } baru
+    CMS-->>PD: Koordinat baru terisi di formulir
+    PD->>CMS: Klik "Simpan"
+    CMS->>BE: PUT /api/stops/{id}<br/>{ name, lat_baru, lon_baru }
+    BE->>DB: UPDATE stops SET lat = ?, lon = ?<br/>WHERE id = ?
+    DB-->>BE: Rows affected: 1
+    BE->>DB: INSERT INTO activity_logs<br/>"Updated Stop location: [nama]"
+    BE-->>CMS: 200 { stop }
+    CMS-->>PD: Posisi halte diperbarui di peta

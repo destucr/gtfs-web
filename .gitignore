@@ -34,3 +34,9 @@ yarn-debug.log*
 
 # Personal XP Artifacts
 xp-artifacts/
+
+# Large local test outputs / validation artifacts
+testing/results/*_raw.json
+gtfs_report/
+gtfs_export.zip
+scripts/__pycache__/
